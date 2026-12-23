@@ -10,9 +10,9 @@
 #   python/core/mtk.py     (USB helpers: find_mtk(), chip-id routing)
 #   (retired) python/core/flows/{brom,screenlock,mdm}.py (never shipped)
 #
-# Bridge CLI (flashpilot-bridge):
+# Bridge CLI (antroid-ustasi-bridge):
 #   mtk-detect / mtk-da-upload / mtk-frp / mtk-bypass / mtk-brom-exploit
-#   (verify names with `flashpilot-bridge --help`; flows preferred)
+#   (verify names with `antroid-ustasi-bridge --help`; flows preferred)
 #
 # Per-chip DA/loader pairs (helio_g85, dimensity_8020, mt6765, etc.) are
 # picked automatically by python/core/mtk.py based on the chip id reported

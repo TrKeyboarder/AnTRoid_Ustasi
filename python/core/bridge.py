@@ -11,18 +11,18 @@ from pathlib import Path
 def _resolve_bridge():
     """Locate the compiled Rust bridge binary.
 
-    Priority: flashpilot_BRIDGE env override -> in-source `target/release` path
+    Priority: ANTROID_USTASI_BRIDGE env override -> in-source `target/release` path
     (dev) -> installed system paths (packaged .deb layout)."""
-    env = os.environ.get("flashpilot_BRIDGE")
+    env = os.environ.get("ANTROID_USTASI_BRIDGE")
     if env:
         return Path(env)
-    dev = Path(__file__).resolve().parent.parent.parent / "target" / "release" / "flashpilot-bridge"
+    dev = Path(__file__).resolve().parent.parent.parent / "target" / "release" / "antroid-ustasi-bridge"
     if dev.exists():
         return dev
     for cand in (
-        "/usr/lib/flashpilot/flashpilot-bridge",
-        "/usr/libexec/flashpilot/flashpilot-bridge",
-        "/opt/flashpilot/flashpilot-bridge",
+        "/usr/lib/antroid-ustasi/antroid-ustasi-bridge",
+        "/usr/libexec/antroid-ustasi/antroid-ustasi-bridge",
+        "/opt/antroid-ustasi/antroid-ustasi-bridge",
     ):
         if Path(cand).exists():
             return Path(cand)
@@ -218,14 +218,14 @@ def _run(args, timeout=15, env=None):
     # Dry-run (device-less simulation): FLASHPIOT_DRY_RUN=1 short-circuits the
     # bridge entirely so GUI flows can be exercised without hardware or a
     # built binary. Returns {} — callers use .get() throughout.
-    if os.environ.get("FLASHPILOT_DRY_RUN") in ("1", "true", "True"):
-        _forward_log(f"[dry-run] flashpilot-bridge {' '.join(str(a) for a in args)}")
+    if os.environ.get("ANTROID_USTASI_DRY_RUN") in ("1", "true", "True"):
+        _forward_log(f"[dry-run] antroid-ustasi-bridge {' '.join(str(a) for a in args)}")
         return {}
     bridge_path = Path(BRIDGE)
     if not bridge_path.exists():
         raise BinaryNotFoundError(
             f"rust bridge not built at {BRIDGE}. Run `cargo build --release` first.",
-            binary="flashpilot-bridge",
+            binary="antroid-ustasi-bridge",
             paths=[str(bridge_path)]
         )
     proc = subprocess.Popen(
@@ -1208,11 +1208,11 @@ def adb_push(serial, local, remote, timeout=300):
 
 def bundled_mtk_da_dir():
     """The bundled mtkclient DA containers (V5/V6): repo root/tools/mtk (dev
-    tree) or /usr/share/flashpilot/root/tools/mtk (.deb install). Returns ''
+    tree) or /usr/share/antroid-ustasi/root/tools/mtk (.deb install). Returns ''
     when neither exists."""
     here = Path(__file__).resolve().parent.parent.parent
     for p in (here / "root" / "tools" / "mtk",
-              Path("/usr/share/flashpilot/root/tools/mtk")):
+              Path("/usr/share/antroid-ustasi/root/tools/mtk")):
         try:
             if (p / "MTK_DA_V5.bin").exists() or (p / "MTK_DA_V6.bin").exists():
                 return str(p)
@@ -1227,14 +1227,14 @@ def qcom_payload_candidates(here, home):
     the search order is testable without depending on what is installed."""
     return (
         Path(here) / "payloads" / "qcom",
-        Path("/usr/lib/flashpilot/payloads/qcom"),
-        Path(home) / ".local" / "share" / "flashpilot" / "payloads" / "qcom",
+        Path("/usr/lib/antroid-ustasi/payloads/qcom"),
+        Path(home) / ".local" / "share" / "antroid-ustasi" / "payloads" / "qcom",
     )
 
 
 def bundled_qcom_dir():
     """The bundled Qualcomm firehose programmers: repo `payloads/qcom` (dev
-    tree), `/usr/lib/flashpilot/payloads/qcom` (.deb install) or
+    tree), `/usr/lib/antroid-ustasi/payloads/qcom` (.deb install) or
     `~/.local/share/flashpilot/payloads/qcom` (per-user install). The
     programmer is picked by SoC index (`index.json`), so this only has to
     report the directory. Returns '' when none exists."""

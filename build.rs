@@ -1,12 +1,12 @@
 // Copy the bundled EDL payloads next to the built binary so `cargo run`,
 // `cargo build --release`, and the in-source GUI (which uses
-// target/release/flashpilot-bridge) resolve them through
+// target/release/antroid-ustasi-bridge) resolve them through
 // `<exe_dir>/payloads/<engine>`.
 //
 //   payloads/mtk   MediaTek BROM payloads (GPLv3)
 //   payloads/qcom  Qualcomm firehose programmers (+ index.json)
 //
-// The .deb installs its own copy to /usr/lib/flashpilot/payloads/<engine>
+// The .deb installs its own copy to /usr/lib/antroid-ustasi/payloads/<engine>
 // (see packaging/build-deb.sh), and release binaries never bake the build
 // machine's path in.
 use std::path::{Path, PathBuf};

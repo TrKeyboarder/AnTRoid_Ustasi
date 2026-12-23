@@ -1,10 +1,10 @@
 [package]
-name = "flashpilot-bridge"
+name = "antroid-ustasi-bridge"
 version = "1.3.2"  # keep in sync with pyproject.toml (single source of truth)
 edition = "2021"
 
 [[bin]]
-name = "flashpilot-bridge"
+name = "antroid-ustasi-bridge"
 path = "src/main.rs"
 
 [dependencies]

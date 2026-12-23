@@ -37,14 +37,14 @@ Two halves work together:
 
 | Layer | Location | Language | Role |
 |---|---|---|---|
-| **Core / protocol engine** | `src/` | Rust | Raw USB, all bootloader protocols (`flashpilot-bridge` CLI) |
+| **Core / protocol engine** | `src/` | Rust | Raw USB, all bootloader protocols (`antroid-ustasi-bridge` CLI) |
 | **Flow registry** | `src/flows.rs` | Rust | `flow!` macro rows → `FLOWS` / `JOBS` / `MODES` (source of truth) |
 | **Flow shim** | `python/core/core.py` | Python | Thin `_RustFlow` wrappers + `JOBS` fallback; delegates to `bridge flow-run` |
 | **Device identity** | `python/core/devices.py` | Python | Stable keys, device list, target re-resolution, thread scope |
 | **FRP surface** | `python/core/frp.py` | Python | FRP-only re-export (name == responsibility) |
 | **GUI studio** | `python/gui/` | Python / PyQt6 | Workbench (`qt_app.py`), pages (`devices.py`), theme, animations |
 
-Python never talks to USB directly. It shells out to `target/release/flashpilot-bridge`
+Python never talks to USB directly. It shells out to `target/release/antroid-ustasi-bridge`
 (the Rust binary), which returns JSON/text. The GUI only listens to signals from
 worker threads — never touch widgets from a background thread.
 
@@ -59,7 +59,7 @@ No coding? No problem:
 - **Firmware / DA / combo archives** — pointers to legitimate, freely available binaries.
 - **Translations & themes** — the GUI is themable; new accent packs are easy wins.
 - **UI/UX** — mockups, accessibility passes, keyboard-shortcut design.
-- **Bug reports** — use the [bug report template](https://github.com/TrKeyboarder/flashpilot/issues/new?labels=bug&template=bug_report.yml): steps, logs, `flashpilot-bridge detect` output, device model + firmware version.
+- **Bug reports** — use the [bug report template](https://github.com/TrKeyboarder/AnTRoid_Ustasi/issues/new?labels=bug&template=bug_report.yml): steps, logs, `antroid-ustasi-bridge detect` output, device model + firmware version.
 - **Code** — see below.
 
 > 💡 **New here?** Look for the **`good first issue`** label on the issue tracker —
@@ -206,7 +206,7 @@ click button
   → per-device _flow_start(key) + device_scope(key) + ctx["device_key"]
   → core.flow_for(...) -> Flow (list of Steps)
   → each Step runs in a worker thread, calling bridge._run([...])
-  → bridge spawns target/release/flashpilot-bridge ...
+  → bridge spawns target/release/antroid-ustasi-bridge ...
   → Rust does USB I/O, prints JSON/text
   → Python parses + emits _ui.line() signals (tagged [device-key])
   → GUI updates console / status / progress safely
@@ -224,7 +224,7 @@ flow!("my_method", "My method", "Remove FRP", "ADB"),
 
 The key is short snake_case (no `flow_` prefix). Python auto-discovers it via
 `bridge.flow_list()` and the GUI's job/mode/method drill-down picks it up
-automatically; execution runs through `flashpilot-bridge flow-run my_method`.
+automatically; execution runs through `antroid-ustasi-bridge flow-run my_method`.
 
 Then (only if new low-level protocol work is needed) add the bridge command in
 `src/<concern>.rs` + `src/main.rs`. Job/mode wiring is already in the flow row.

@@ -18,7 +18,7 @@ import pytest
 from python.gui import qt_app
 
 KEY = "usb:0e8d:2000:1-1.2"
-DA = "/opt/flashpilot/root/tools/mtk"
+DA = "/opt/antroid-ustasi/root/tools/mtk"
 META = {"engine": "mtk", "model": "Redmi Note 8", "vid": "0e8d"}
 BRAND = "Xiaomi"
 LABEL = "Xiaomi Redmi Note 8"

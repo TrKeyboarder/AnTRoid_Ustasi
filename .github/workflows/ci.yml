@@ -64,17 +64,17 @@ jobs:
         run: bash packaging/build-deb.sh
       - name: Extract .deb for smoke test
         run: |
-          DEB=$(ls dist/flashpilot_*.deb | head -1)
+          DEB=$(ls dist/antroid-ustasi_*.deb | head -1)
           dpkg-deb -x "$DEB" /tmp/flashpilot-pkg
       - name: Smoke test bridge
-        run: /tmp/flashpilot-pkg/usr/lib/flashpilot/flashpilot-bridge detect
+        run: /tmp/flashpilot-pkg/usr/lib/antroid-ustasi/antroid-ustasi-bridge detect
       - name: Smoke test GUI (offscreen)
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          /tmp/flashpilot-pkg/usr/lib/flashpilot/venv/bin/python -c "
+          /tmp/flashpilot-pkg/usr/lib/antroid-ustasi/venv/bin/python -c "
           import sys
-          sys.path.insert(0, '/tmp/flashpilot-pkg/usr/share/flashpilot')
+          sys.path.insert(0, '/tmp/flashpilot-pkg/usr/share/antroid-ustasi')
           from PyQt6.QtWidgets import QApplication
           app = QApplication([])
           from python.gui.qt_app import FrpWindow

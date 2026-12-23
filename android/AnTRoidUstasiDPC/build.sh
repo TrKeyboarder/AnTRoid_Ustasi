@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build FlashPilotDPC.apk with the Android SDK command-line tools only
+# Build AnTRoidUstasiDPC.apk with the Android SDK command-line tools only
 # (no Gradle): aapt2 -> javac -> d8 -> zipalign -> apksigner.
 # Usage: ./build.sh   (reads ANDROID_SDK_ROOT or ~/.android-sdk)
 set -e
@@ -11,15 +11,15 @@ for f in "$BT/aapt2" "$BT/d8" "$BT/zipalign" "$BT/apksigner" "$AJAR"; do
     [ -e "$f" ] || { echo "missing: $f (install: platforms;android-28 + build-tools;34.0.0)"; exit 1; }
 done
 OUT="$HERE/build"
-APK_OUT="${APK_OUT:-$HERE/../../mdm_qr/serve/flashpilot-dpc.apk}"
+APK_OUT="${APK_OUT:-$HERE/../../mdm_qr/serve/antroid-ustasi-dpc.apk}"
 # Access email baked into the app (the gate in MainActivity).
 # SECURITY NOTE: this is a UX gate only — anyone can extract the address
 # from the APK. It is NOT authentication.
-# Override per build: FP_ACCESS_EMAIL=tech@shop.example ./build.sh
-ACCESS_EMAIL="${FP_ACCESS_EMAIL:-flashpilot@local}"
-rm -rf "$OUT"; mkdir -p "$OUT/classes" "$OUT/resflat" "$OUT/gen/org/flashpilot/dpc"
-cat > "$OUT/gen/org/flashpilot/dpc/AccessConfig.java" <<EOF
-package org.flashpilot.dpc;
+# Override per build: ANTROID_USTASI_ACCESS_EMAIL=tech@shop.example ./build.sh
+ACCESS_EMAIL="${ANTROID_USTASI_ACCESS_EMAIL:-antroid-ustasi@local}"
+rm -rf "$OUT"; mkdir -p "$OUT/classes" "$OUT/resflat" "$OUT/gen/org/antroidustasi/dpc"
+cat > "$OUT/gen/org/antroidustasi/dpc/AccessConfig.java" <<EOF
+package org.antroidustasi.dpc;
 final class AccessConfig {
     static final String ACCESS_EMAIL = "$ACCESS_EMAIL";
 }
@@ -29,7 +29,7 @@ echo "access email: $ACCESS_EMAIL"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$AJAR" \
     --manifest "$HERE/AndroidManifest.xml" "$OUT/resflat.zip"
 javac --release 8 -cp "$AJAR" -d "$OUT/classes" \
-    "$HERE/src/org/flashpilot/dpc/"*.java "$OUT/gen/org/flashpilot/dpc/AccessConfig.java"
+    "$HERE/src/org/antroidustasi/dpc/"*.java "$OUT/gen/org/antroidustasi/dpc/AccessConfig.java"
 "$BT/d8" --output "$OUT" $(find "$OUT/classes" -name "*.class")
 cp "$OUT/base.apk" "$OUT/unaligned.apk"
 (cd "$OUT" && zip -q -j unaligned.apk classes.dex)

@@ -146,7 +146,7 @@ def test_dragging_the_panel_resizes_the_page_and_persists(win):
     win._on_body_splitter_moved()
     chosen = splitter.sizes()[0]
     win.settings.sync()
-    fresh = QSettings("FlashPilot", "FlashingTool")
+    fresh = QSettings("AnTRoid_Ustasi", "FlashingTool")
     assert int(fresh.value("layout/device_panel_width")) == chosen
     assert win._body_user_moved is True
 

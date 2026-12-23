@@ -75,7 +75,7 @@ def _motion_enabled():
     animation toggles.
     """
     try:
-        s = QSettings("FlashPilot", "FlashingTool")
+        s = QSettings("AnTRoid_Ustasi", "FlashingTool")
         if not s.value("animations", "true", type=bool):
             return False
         if not s.value("anim_toast", "true", type=bool):

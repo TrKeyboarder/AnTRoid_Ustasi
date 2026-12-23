@@ -1080,7 +1080,7 @@ pub fn flow_moto_frp_fastboot(
     out.push("  The device boots with the injected initramfs - its ADB daemon".to_string());
     out.push("  runs as root (uid 0) and does not ask for authorization. Wait for".to_string());
     out.push("  ADB, then run:".to_string());
-    out.push("      flashpilot-bridge flow-run moto_frp_adb".to_string());
+    out.push("      antroid-ustasi-bridge flow-run moto_frp_adb".to_string());
     out.push("  which wipes the FRP partition (dd if=/dev/zero of=<frp block>) and".to_string());
     out.push("  resets the wizard state over the root ADB session.".to_string());
     out.push("Done.".to_string());
@@ -1963,7 +1963,7 @@ pub fn flow_oem_unlock_guide(_serial_want: &str, out: &mut Vec<String>) -> Resul
     out.push("XIAOMI: Mi Unlock binds the account to the device (server-side) and".to_string());
     out.push("  enforces a waiting period - this tool cannot skip it.".to_string());
     out.push("GENERIC (Motorola/Pixel/etc.): the fastboot path -".to_string());
-    out.push("  `flashpilot-bridge flow-run moto_frp_fastboot` / the portal flow.".to_string());
+    out.push("  `antroid-ustasi-bridge flow-run moto_frp_fastboot` / the portal flow.".to_string());
     Ok(())
 }
 
@@ -3219,7 +3219,7 @@ fn flow_dpc_choice(flag: &str, key_default: &str) -> String {
 }
 
 /// `frp_fake_login` — FRP bypass via setup-wizard QR provisioning with a
-/// chosen DPC: `ours` (android/FlashPilotDPC, performs the fake login
+/// chosen DPC: `ours` (android/AnTRoidUstasiDPC, performs the fake login
 /// itself), `testdpc` (Google's sample), or `adp` (Android Device Policy).
 /// The QR enrolls the DPC as device owner; ours marks setup complete +
 /// enables ADB by itself, then this flow clears the FRP flags once ADB is
@@ -3251,8 +3251,8 @@ pub fn flow_frp_fake_login(
             "https://play.google.com/store/apps/details?id=com.google.android.apps.work.oobconfig",
         ),
         _ => (
-            "org.flashpilot.dpc/.FpAdminReceiver",
-            "mdm_qr/serve/flashpilot-dpc.apk",
+            "org.antroidustasi.dpc/.FpAdminReceiver",
+            "mdm_qr/serve/antroid-ustasi-dpc.apk",
             "fakelogin",
             "",
         ),
@@ -3289,7 +3289,7 @@ pub fn flow_frp_fake_login(
     let apk_name = std::path::Path::new(&apk)
         .file_name()
         .map(|s| s.to_string_lossy().to_string())
-        .unwrap_or_else(|| "flashpilot-dpc.apk".to_string());
+        .unwrap_or_else(|| "antroid-ustasi-dpc.apk".to_string());
     let url = std::env::var("FRP_DPC_APK_URL")
         .unwrap_or_default()
         .trim()
@@ -3315,12 +3315,12 @@ pub fn flow_frp_fake_login(
 
     // Extras bundle: ours pre-fills the access-email gate in the app.
     if dpc == "ours" {
-        let mail = std::env::var("FP_ACCESS_EMAIL")
+        let mail = std::env::var("ANTROID_USTASI_ACCESS_EMAIL")
             .unwrap_or_default()
             .trim()
             .to_string();
         let mail = if mail.is_empty() {
-            "flashpilot@local".to_string()
+            "antroid-ustasi@local".to_string()
         } else {
             mail
         };
@@ -3347,7 +3347,7 @@ pub fn flow_frp_fake_login(
         out.push(String::new());
         out.push(format!("  WARNING: DPC APK not found: {apk}"));
         out.push("  The QR above will not download until it is built:".to_string());
-        out.push("    android/FlashPilotDPC/build.sh".to_string());
+        out.push("    android/AnTRoidUstasiDPC/build.sh".to_string());
         out.push("    (needs ANDROID_SDK_ROOT with platforms;android-28 +".to_string());
         out.push("     build-tools;34.0.0), then re-run with --file <apk>.".to_string());
         out.push("  Or use the TestDPC / Device Policy tiles - those download".to_string());
@@ -4436,6 +4436,11 @@ mod tests {
     fn fake_login_cert_checksum_matches_known_testdpc() {
         // TestDPC 9.0.12's v1 signing cert (extracted the same way
         // build.sh does) — guards the openssl/unzip chain.
+        // The APK is a local build artifact (gitignored, not in the repo);
+        // in a clean checkout there is nothing to verify against.
+        if !std::path::Path::new("mdm_qr/serve/testdpc.apk").exists() {
+            return;
+        }
         let got = dpc_cert_checksum_b64url("mdm_qr/serve/testdpc.apk");
         assert_eq!(got, "gJD2YwtOiWJHkSMkkIfLRlj-quNqG1fb6v100QmzM9w");
     }

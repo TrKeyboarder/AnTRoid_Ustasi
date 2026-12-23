@@ -1045,7 +1045,7 @@ class ConnectionScene(QWidget):
             # Phone connect → bubble splash + subtle cable jolt (respect toggles)
             try:
                 from PyQt6.QtCore import QSettings
-                s = QSettings("FlashPilot", "FlashingTool")
+                s = QSettings("AnTRoid_Ustasi", "FlashingTool")
                 master = s.value("animations", "true", type=bool)
                 if master:
                     if s.value("anim_bubble", "true", type=bool):
@@ -1436,7 +1436,7 @@ class ConnectionScene(QWidget):
         _cable_on = True
         try:
             from PyQt6.QtCore import QSettings
-            _cable_on = QSettings("FlashPilot", "FlashingTool").value("anim_cable", "true", type=bool)
+            _cable_on = QSettings("AnTRoid_Ustasi", "FlashingTool").value("anim_cable", "true", type=bool)
         except Exception:
             pass
         if self._connected and self._anim and _cable_on:
@@ -1465,7 +1465,7 @@ class ConnectionScene(QWidget):
         _bubble_on = True
         try:
             from PyQt6.QtCore import QSettings
-            _bubble_on = QSettings("FlashPilot", "FlashingTool").value("anim_bubble", "true", type=bool)
+            _bubble_on = QSettings("AnTRoid_Ustasi", "FlashingTool").value("anim_bubble", "true", type=bool)
         except Exception:
             pass
         if self._bubbles and _bubble_on:

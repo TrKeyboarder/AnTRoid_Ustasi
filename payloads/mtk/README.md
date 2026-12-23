@@ -3,7 +3,7 @@
 These files are MediaTek BootROM (BROM) exploit payloads taken from the
 [`bkerler/mtkclient`](https://github.com/bkerler/mtkclient) project
 (upstream source: <https://github.com/bkerler/mtkclient/tree/main/payloads>).
-They are aggregated here so `flashpilot-bridge` can resolve and upload them at
+They are aggregated here so `antroid-ustasi-bridge` can resolve and upload them at
 runtime through `BypassUtility` on pre-2020 SoCs where kamakiri2 does not apply.
 
 ## Licensing
@@ -11,7 +11,7 @@ runtime through `BypassUtility` on pre-2020 SoCs where kamakiri2 does not apply.
 * mtkclient is distributed under the **GNU General Public License v3.0**
   (GPLv3). See <https://github.com/bkerler/mtkclient/blob/main/LICENSE> and
   <https://www.gnu.org/licenses/gpl-3.0.html>.
-* The `flashpilot-bridge` crate itself is MIT-licensed. These payload binaries
+* The `antroid-ustasi-bridge` crate itself is MIT-licensed. These payload binaries
   are **separate works**: they are neither compiled into nor linked with the
   crate. They are shipped as standalone data files, invoked as opaque blobs at
   runtime, and remain covered by GPLv3.

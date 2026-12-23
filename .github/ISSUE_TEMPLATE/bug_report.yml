@@ -20,13 +20,13 @@ What should have happened instead.
 
 **Diagnostics (run these and paste the output)**
 ```
-./target/release/flashpilot-bridge detect
-./target/release/flashpilot-bridge <affected command> ...
+./target/release/antroid-ustasi-bridge detect
+./target/release/antroid-ustasi-bridge <affected command> ...
 ```
 
 - **Device:** model + firmware/Android version
 - **Mode:** ADB / Download / BROM / EDL / BSL / MTP
-- **Bridge version:** `./target/release/flashpilot-bridge --version` (or `cargo` rev)
+- **Bridge version:** `./target/release/antroid-ustasi-bridge --version` (or `cargo` rev)
 
 **Environment**
 - OS / distro:

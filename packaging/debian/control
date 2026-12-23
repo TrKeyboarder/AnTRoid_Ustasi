@@ -1,10 +1,10 @@
-Package: flashpilot
+Package: antroid-ustasi
 Version: @VERSION@
 Section: utils
 Priority: optional
 Architecture: @ARCH@
-Maintainer: FlashPilot <legendary-flashpilotforous@users.noreply.github.com>
-Homepage: https://github.com/TrKeyboarder/flashpilot
+Maintainer: AnTRoid_Ustası <flashpilot@users.noreply.github.com>
+Homepage: https://github.com/TrKeyboarder/AnTRoid_Ustasi
 Depends: @PYTHON_DEP@
 Recommends: adb, lz4
 Description: Open-source FRP reset and firmware flashing toolbox
@@ -19,13 +19,13 @@ Description: Open-source FRP reset and firmware flashing toolbox
     UNISOC BSL, plus ADB/MTP/AT plumbing.
   * FRP bypass, screen-lock removal, MDM unlock, partition backup, network and
     battery repair, carrier-lock status checks.
-  * Native Rust core (flashpilot-bridge) with vendored libusb - no system USB
+  * Native Rust core (antroid-ustasi-bridge) with vendored libusb - no system USB
     dependencies beyond the shipped udev rules.
   * Bundled Python venv (PyQt6 + segno) - only the matching python3 minor is
     required, no distro Qt packages.
  .
  The Samsung download-mode flashing is fully native (Rust Odin protocol in
- flashpilot-bridge) - no proprietary odin4 binary is used or shipped.
+ antroid-ustasi-bridge) - no proprietary odin4 binary is used or shipped.
  .
  WARNING: this tool talks directly to bootloaders and can wipe data or brick a
  device. Use only on devices you own or are authorized to service.

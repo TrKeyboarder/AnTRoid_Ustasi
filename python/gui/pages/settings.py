@@ -523,7 +523,7 @@ class SettingsPageMixin:
 
         bl = self._settings_box("ENGINE", lay)
         rows = [
-            ("Engine", "Rust core (flashpilot-bridge) + PyQt6 shell"),
+            ("Engine", "Rust core (antroid-ustasi-bridge) + PyQt6 shell"),
             ("Bridge binary", str(bridge.BRIDGE)),
             ("Bridge built", "yes" if bridge.BRIDGE.exists()
              else "no (run `cargo build --release`)"),

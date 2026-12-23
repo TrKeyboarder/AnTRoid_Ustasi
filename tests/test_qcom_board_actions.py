@@ -23,7 +23,7 @@ KEY = "usb:05c6:9008:1-1.3"
 META = {"engine": "qcom", "model": "Moto G7 Power", "vid": "05c6"}
 BRAND = "Motorola"
 LABEL = "Motorola Moto G7 Power"
-QCOM_DIR = "/opt/flashpilot/payloads/qcom"
+QCOM_DIR = "/opt/antroid-ustasi/payloads/qcom"
 
 
 class _Rec:
@@ -369,6 +369,6 @@ def test_qcom_payload_candidates_prefer_dev_tree():
     home = os.path.join("/home", "someone")
     cands = [str(p) for p in bridge.qcom_payload_candidates(here, home)]
     assert cands[0] == os.path.join("/repo", "payloads", "qcom")
-    assert cands[1] == "/usr/lib/flashpilot/payloads/qcom"
+    assert cands[1] == "/usr/lib/antroid-ustasi/payloads/qcom"
     assert cands[2] == os.path.join(home, ".local", "share", "flashpilot",
                                     "payloads", "qcom")

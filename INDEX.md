@@ -10,8 +10,8 @@ folder, what it does, and where to start.
 python main.py
 
 # CLI (bridge) — same protocol, no GUI
-./target/release/flashpilot-bridge detect-all
-./target/release/flashpilot-bridge spd-detect
+./target/release/antroid-ustasi-bridge detect-all
+./target/release/antroid-ustasi-bridge spd-detect
 ```
 
 ## Root layout (17 entries)
@@ -20,7 +20,7 @@ python main.py
 |---|---|---|
 | `main.py` | The app entry point. Adds the repo to `sys.path` and calls `python.gui.qt_app.main()`. | To change how the app boots. |
 | `pyproject.toml` | Python package metadata (name=flashpilot, deps, build backend). | To add a Python dep or bump the version. |
-| `Cargo.toml` / `Cargo.lock` | Rust core (the `flashpilot-bridge` binary). | To change the bridge CLI or add a new protocol. |
+| `Cargo.toml` / `Cargo.lock` | Rust core (the `antroid-ustasi-bridge` binary). | To change the bridge CLI or add a new protocol. |
 | `python/` | Thin Python layer over the Rust engine: `python/core/` (shim + GUI helpers) and `python/gui/` (PyQt6). All flows live in `src/flows.rs`. | GUI and device plumbing. |
 | `src/` | Rust sources. Mirrored layout to `python/core/`. | When you add a new bridge command or change a USB protocol. |
 | `tests/` | pytest suite (362 tests; bridge-dependent tests skip when the Rust binary is not built; the full GUI suite takes minutes). | Run with `.venv/bin/python -m pytest tests/ -q`. |
@@ -48,7 +48,7 @@ python/
 │   └── supported_devices.json  <- The database of which model gets which action
 └── core/                   <- Thin Python layer (no Qt deps; delegates to Rust bridge)
     ├── core.py             <- FLOWS/JOBS/MODES mirror (hardcoded cache + Rust flow_list())
-    ├── bridge.py           <- Talks to the Rust `flashpilot-bridge` binary
+    ├── bridge.py           <- Talks to the Rust `antroid-ustasi-bridge` binary
     ├── flow.py             <- Flow/Step primitives + cancellation
     ├── jobs.py             <- FlashJob lifecycle (isolated job layer)
     ├── cancel.py           <- Cooperative cancellation registry

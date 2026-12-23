@@ -60,7 +60,7 @@ opencode.json
 
 # Generated device reports (may contain serials/device data — never commit)
 mdm_reports/
-# Built DPC APK (rebuild via android/FlashPilotDPC/build.sh; the provisioning
+# Built DPC APK (rebuild via android/AnTRoidUstasiDPC/build.sh; the provisioning
 # checksum is tied to the signing keystore, so the binary is not source)
 mdm_qr/serve/*.apk
 # Agent workspace scaffolding (local only)

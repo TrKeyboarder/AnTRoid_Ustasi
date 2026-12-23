@@ -19,7 +19,7 @@ try:
     from importlib.metadata import version as _pkg_version
 
     try:
-        APP_VERSION = _pkg_version("flashpilot")
+        APP_VERSION = _pkg_version("antroid-ustasi")
     except Exception:
         APP_VERSION = _source_version()
 except Exception:
@@ -27,7 +27,7 @@ except Exception:
 
 # Canonical GitHub repo — update checks and links must go through this,
 # never a hard-coded owner string scattered across the GUI.
-GITHUB_REPO = "TrKeyboarder/flashpilot"
+GITHUB_REPO = "TrKeyboarder/AnTRoid_Ustasi"
 GITHUB_API_RELEASES = f"https://api.github.com/repos/{GITHUB_REPO}/releases"
 
 __all__ = ["APP_VERSION", "GITHUB_REPO", "GITHUB_API_RELEASES"]

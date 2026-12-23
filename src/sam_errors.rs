@@ -103,7 +103,7 @@ pub fn explain_error(err: &str) -> Option<Explanation> {
     if lower.contains("permission") || lower.contains("access") && lower.contains("denied") {
         return Some(Explanation {
             why: "Your Linux user has no permission to open the phone's USB device node (udev rules missing or the plugdev group membership is stale).".into(),
-            fix: "Run `sudo bash root/setup-usb.sh` (or reinstall the latest .deb), then replug. Run `flashpilot-bridge setup-check` to diagnose the exact problem.".into(),
+            fix: "Run `sudo bash root/setup-usb.sh` (or reinstall the latest .deb), then replug. Run `antroid-ustasi-bridge setup-check` to diagnose the exact problem.".into(),
         });
     }
     None

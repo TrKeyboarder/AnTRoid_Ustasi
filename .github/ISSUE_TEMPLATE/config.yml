@@ -1,17 +1,17 @@
 blank_issues_enabled: true
 contact_links:
   - name: 💬 Discussions — General
-    url: https://github.com/TrKeyboarder/flashpilot/discussions/categories/general
+    url: https://github.com/TrKeyboarder/AnTRoid_Ustasi/discussions/categories/general
     about: Ask questions, share device-test results, or propose ideas before filing an issue.
   - name: 📱 Discussions — Samsung / Odin
-    url: https://github.com/TrKeyboarder/flashpilot/discussions/categories/samsung-odin
+    url: https://github.com/TrKeyboarder/AnTRoid_Ustasi/discussions/categories/samsung-odin
     about: Samsung flashing, PIT, FRP, and ODIN-mode issues.
   - name: 🔧 Discussions — MediaTek
-    url: https://github.com/TrKeyboarder/flashpilot/discussions/categories/mediatek
+    url: https://github.com/TrKeyboarder/AnTRoid_Ustasi/discussions/categories/mediatek
     about: MediaTek BROM/DA flashing, scatter files, and preloader issues.
   - name: 💾 Discussions — Qualcomm
-    url: https://github.com/TrKeyboarder/flashpilot/discussions/categories/qualcomm
+    url: https://github.com/TrKeyboarder/AnTRoid_Ustasi/discussions/categories/qualcomm
     about: Qualcomm EDL / Sahara / Firehose flashing issues.
   - name: 📟 Discussions — Spreadtrum / UNISOC
-    url: https://github.com/TrKeyboarder/flashpilot/discussions/categories/spreadtrum-unisoc
+    url: https://github.com/TrKeyboarder/AnTRoid_Ustasi/discussions/categories/spreadtrum-unisoc
     about: Spreadtrum / UNISOC BSL download and repair flows.

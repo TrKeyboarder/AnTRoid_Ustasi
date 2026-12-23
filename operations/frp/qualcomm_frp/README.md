@@ -10,4 +10,4 @@
 #
 # Per-chip RAWPROGRAM XML patching lives in src/qualcomm/. EDL flows
 # watch for 05c6:9008 (plus the 9006/900E diag family); the host-side
-# flow hands the device to Rust via flashpilot-bridge.
+# flow hands the device to Rust via antroid-ustasi-bridge.

@@ -150,7 +150,7 @@ def test_spd_adb_import_is_safe_and_refuses():
 
 
 def test_missing_bridge_raises_clear_error(monkeypatch):
-    monkeypatch.setattr(bridge, "BRIDGE", "/nonexistent/flashpilot-bridge")
+    monkeypatch.setattr(bridge, "BRIDGE", "/nonexistent/antroid-ustasi-bridge")
     with pytest.raises(bridge.BridgeError) as exc:
         bridge._run(["detect"])
     assert "rust bridge not built" in str(exc.value)

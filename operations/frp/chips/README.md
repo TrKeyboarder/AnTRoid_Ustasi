@@ -18,7 +18,7 @@
 # To add a chip-specific recipe:
 #   1. Add the chip entry to supported_devices.json (chip + engine)
 #   2. If the engine needs a new flow, register it in src/flows.rs
-#      and verify with `flashpilot-bridge flow-list`
+#      and verify with `antroid-ustasi-bridge flow-list`
 #   3. Drop a research note here only if the device needs a manual
 #      workaround that the generic flow doesn't cover (offset, timing,
 #      pinout). Keep it short and link to the flow.

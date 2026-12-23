@@ -11,7 +11,7 @@
 //! 3. `~/.local/share/flashpilot/payloads/qcom/<soc-or-model>/` (`QCOM_SOC`,
 //!    `QCOM_MODEL`, or the USB product string)
 //! 4. bundled dirs: `<exe_dir>/payloads/qcom`,
-//!    `/usr/lib/flashpilot/payloads/qcom`,
+//!    `/usr/lib/antroid-ustasi/payloads/qcom`,
 //!    `~/.local/share/flashpilot/payloads/qcom`, `./payloads/qcom`,
 //!    `$CARGO_MANIFEST_DIR/payloads/qcom`
 //!
@@ -427,7 +427,7 @@ fn safe_hint(hint: &str) -> Option<&str> {
 }
 
 /// Payload directories, highest priority first:
-/// per-model user dir → `<exe_dir>/payloads/qcom` → `/usr/lib/flashpilot/...`
+/// per-model user dir → `<exe_dir>/payloads/qcom` → `/usr/lib/antroid-ustasi/...`
 /// → `~/.local/share/flashpilot/payloads/qcom` → CWD → `$CARGO_MANIFEST_DIR`.
 fn programmer_dirs(soc: Option<&str>) -> Vec<PathBuf> {
     let mut dirs: Vec<PathBuf> = Vec::new();
@@ -462,7 +462,7 @@ fn programmer_dirs(soc: Option<&str>) -> Vec<PathBuf> {
     }
     push_unique(
         &mut dirs,
-        PathBuf::from("/usr/lib/flashpilot/payloads/qcom"),
+        PathBuf::from("/usr/lib/antroid-ustasi/payloads/qcom"),
     );
     if let Some(base) = &user_base {
         push_unique(&mut dirs, base.clone());
@@ -1758,7 +1758,7 @@ pub fn qcom_backup_v(
     }
 
     let manifest = BackupManifest {
-        tool: "flashpilot-bridge",
+        tool: "antroid-ustasi-bridge",
         version: env!("CARGO_PKG_VERSION"),
         device: target,
         partitions: &entries,
@@ -2550,7 +2550,7 @@ mod tests {
             sha256: "ab".repeat(32),
         }];
         let manifest = BackupManifest {
-            tool: "flashpilot-bridge",
+            tool: "antroid-ustasi-bridge",
             version: "test",
             device: "auto",
             partitions: &entries,

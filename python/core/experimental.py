@@ -5,7 +5,7 @@ eMMC/UFS raw access, etc.) ship in 1.2.1-beta as EXPERIMENTAL behind an
 explicit educational/legal ack. After proven working on HIL, the same code
 flips to stable by removing the EXPR tag — no fork.
 
-Storage: QSettings("FlashPilot","FlashingTool") per-feature per-version ack
+Storage: QSettings("AnTRoid_Ustasi","FlashingTool") per-feature per-version ack
 plus file-based audit log. Mirrors beta gate pattern: qt_app.py:5435
 """
 
@@ -137,7 +137,7 @@ def _settings():
     try:
         from PyQt6.QtCore import QSettings
 
-        return QSettings("FlashPilot", "FlashingTool")
+        return QSettings("AnTRoid_Ustasi", "FlashingTool")
     except Exception:
         return None
 
@@ -170,7 +170,7 @@ def feature_title(feature: str) -> str:
 def audit_log_path() -> str:
     # XDG state: ~/.local/share/flashpilot/audit.jsonl
     base = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
-    d = os.path.join(base, "flashpilot")
+    d = os.path.join(base, "antroid-ustasi")
     try:
         os.makedirs(d, exist_ok=True)
     except Exception:

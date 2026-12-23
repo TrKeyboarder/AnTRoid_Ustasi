@@ -7,7 +7,7 @@
 #                                     SPD ADB-enable now goes through the workbench flash flows)
 #   (retired) python/core/flows/{screenlock,mdm}.py (never shipped; logic lives in the Rust flows)
 #
-# Bridge CLI commands (flashpilot-bridge):
+# Bridge CLI commands (antroid-ustasi-bridge):
 #   spd-detect            (find 1782:4d00 / 4d02 / 4e00)
 #   spd-info              (BootROM handshake + chip-id)
 #   spd-partitions        (FDL2 partition table)

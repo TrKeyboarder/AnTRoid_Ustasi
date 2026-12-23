@@ -73,7 +73,7 @@ _ACTION_META = {
     "moto_fb_frp":           ("Fastboot Staged FRP", "🛠", "Signed stock flash (MD5-verified) → reboot → up to 3 cycles acting per mode seen → ADB wipe when authorized. Needs --firmware-dir"),
     "moto_fb_factory_adb":   ("Factory-Mode ADB Cycle", "🔁", "Moto-M shape: oem fb_mode_set → reboot → act per mode seen (x3) → wipe over authorized ADB → fb_mode_clear restore"),
     "moto_frp":              ("FRP Remove",       "⚡", "Adaptive: ADB FRP remove when ADB is enabled, else the fastboot CVE-2016-10277 chain"),
-    "frp_fake_login":        ("Easy Login · FlashPilot DPC", "🧩", "Own DPC (org.flashpilot.dpc) QR enrollment in the wizard: marks setup complete + enables ADB, then clears FRP"),
+    "frp_fake_login":        ("Easy Login · FlashPilot DPC", "🧩", "Own DPC (org.antroidustasi.dpc) QR enrollment in the wizard: marks setup complete + enables ADB, then clears FRP"),
     "frp_fake_login_testdpc": ("Easy Login · TestDPC", "🧪", "TestDPC QR enrollment in the wizard, then FRP clear over ADB"),
     "frp_fake_login_adp":     ("Easy Login · Device Policy", "🏢", "Android Device Policy QR enrollment in the wizard, then FRP clear over ADB"),
     # Router act (not a flow): opens the QR window. TestDPC is the default
@@ -1180,7 +1180,7 @@ def build_easylogin_hub_page(win):
     lst.addWidget(_tile(
         "frp_fake_login", "🧩", "Easy Login · FlashPilot DPC",
         "Our own app — completes setup + enables ADB by itself",
-        "Needs the APK built (android/FlashPilotDPC/build.sh); warns honestly if missing."))
+        "Needs the APK built (android/AnTRoidUstasiDPC/build.sh); warns honestly if missing."))
     lst.addWidget(_tile(
         "frp_fake_login_testdpc", "🧪", "Easy Login · TestDPC",
         "Google's sample DPC — local APK or Play Store",

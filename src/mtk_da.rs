@@ -630,10 +630,10 @@ pub(crate) fn classify_da_spec(spec: &str) -> Result<DaSource> {
 }
 
 /// Locate the bundled mtkclient DA containers: repository tree, .deb install,
-/// or `FLASHPILOT_MTK_DA_DIR`.
+/// or `ANTROID_USTASI_MTK_DA_DIR`.
 pub(crate) fn bundled_da_dir() -> Option<std::path::PathBuf> {
     let mut candidates: Vec<std::path::PathBuf> = Vec::new();
-    if let Ok(dir) = std::env::var("FLASHPILOT_MTK_DA_DIR") {
+    if let Ok(dir) = std::env::var("ANTROID_USTASI_MTK_DA_DIR") {
         if !dir.is_empty() {
             candidates.push(std::path::PathBuf::from(dir));
         }
@@ -647,7 +647,7 @@ pub(crate) fn bundled_da_dir() -> Option<std::path::PathBuf> {
     }
     candidates.push(std::path::PathBuf::from("root/tools/mtk"));
     candidates.push(std::path::PathBuf::from(
-        "/usr/share/flashpilot/root/tools/mtk",
+        "/usr/share/antroid-ustasi/root/tools/mtk",
     ));
     candidates.push(std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("root/tools/mtk"));
     candidates
@@ -692,7 +692,7 @@ fn resolve_da_payload(source: &DaSource, hw_code: u32) -> Result<DaPayload> {
     let dir = match source {
         DaSource::Bundled => bundled_da_dir().ok_or_else(|| {
             BridgeError::InvalidArgument(
-                "bundled MTK DA containers not found (expected root/tools/mtk/MTK_DA_V5.bin, /usr/share/flashpilot/root/tools/mtk, or FLASHPILOT_MTK_DA_DIR)"
+                "bundled MTK DA containers not found (expected root/tools/mtk/MTK_DA_V5.bin, /usr/share/antroid-ustasi/root/tools/mtk, or ANTROID_USTASI_MTK_DA_DIR)"
                     .to_string(),
             )
         })?,

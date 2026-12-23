@@ -157,10 +157,10 @@ arithmetic is unit-testable without hardware.
   `~/.local/share/flashpilot/payloads/mtk`, no root needed) →
   `<exe_dir>/payloads/mtk`.
 - The `.deb` installs the bundle to
-  `/usr/lib/flashpilot/payloads/mtk`; `build.rs` copies it next to
+  `/usr/lib/antroid-ustasi/payloads/mtk`; `build.rs` copies it next to
   `target/<profile>/` for in-source runs, so release binaries never bake in a
   build-machine path.
-- `flashpilot-bridge mtk-payload-check` lists every bypass chip and whether
+- `antroid-ustasi-bridge mtk-payload-check` lists every bypass chip and whether
   its payload resolves — no device required. On a protected chip a missing
   payload is a hard error (exit 1) naming the file and all three fix paths; an
   unprotected chip still works, because it needs no auth bypass.

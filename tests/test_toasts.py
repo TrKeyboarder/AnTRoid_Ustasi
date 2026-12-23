@@ -41,7 +41,7 @@ def _reset(host):
 
 
 def _settings():
-    return QSettings("FlashPilot", "FlashingTool")
+    return QSettings("AnTRoid_Ustasi", "FlashingTool")
 
 
 # --------------------------------------------------------------------------

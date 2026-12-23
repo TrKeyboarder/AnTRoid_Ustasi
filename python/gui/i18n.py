@@ -1,7 +1,7 @@
 """Lightweight Qt translation loading.
 
 UI strings stay English in source and are looked up via ``QObject.tr()``.
-When a compiled catalog exists at ``translations/flashpilot_<lang>.qm``
+When a compiled catalog exists at ``translations/antroid_ustasi_<lang>.qm``
 (build it with ``lrelease`` from the ``.ts`` sources), it is installed on the
 QApplication and ``tr()`` picks translations up with no code change.
 """
@@ -18,7 +18,7 @@ def install_translator(app, language=None):
     here = os.path.dirname(os.path.abspath(__file__))
     tdir = os.path.join(here, "translations")
     for cand in dict.fromkeys(candidates):
-        qm = os.path.join(tdir, f"flashpilot_{cand}.qm")
+        qm = os.path.join(tdir, f"antroid_ustasi_{cand}.qm")
         if os.path.exists(qm):
             translator = QTranslator(app)
             if translator.load(qm):

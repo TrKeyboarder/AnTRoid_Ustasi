@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "flashpilot"
+name = "antroid-ustasi"
 version = "1.3.2"
 description = "Open-source FRP reset and firmware flashing toolbox for Samsung, MediaTek, Qualcomm and UNISOC devices"
 readme = "README.md"
@@ -19,8 +19,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/TrKeyboarder/flashpilot"
-Repository = "https://github.com/TrKeyboarder/flashpilot"
+Homepage = "https://github.com/TrKeyboarder/AnTRoid_Ustasi"
+Repository = "https://github.com/TrKeyboarder/AnTRoid_Ustasi"
 
 [tool.setuptools]
 packages = ["python"]

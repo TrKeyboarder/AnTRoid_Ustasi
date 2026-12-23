@@ -5,7 +5,7 @@ equivalent of commercial Windows flashing suites. **1.2.0 is a stability +
 advancement release: `cargo check` 0 warnings, `cargo test` 60 + `pytest` 149
 pass, live GitHub release channel, and auditable history.**
 
-A native **Rust** core (`flashpilot-bridge`, ~40,000 lines, vendored libusb)
+A native **Rust** core (`antroid-ustasi-bridge`, ~40,000 lines, vendored libusb)
 speaks bootloader protocols directly — Samsung Odin/HID, MediaTek BROM/DA,
 Qualcomm Sahara/Firehose, Spreadtrum/UNISOC BSL — while a polished **PyQt6**
 studio presents 9 transports, 13 job categories and ~120 operations: flashing,

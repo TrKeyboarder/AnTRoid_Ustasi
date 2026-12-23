@@ -284,10 +284,10 @@ How the app handles exploit-based strategies (framework for future CVEs):
 TestDPC-style flows depend on Google's sample app from the Play Store.
 FlashPilot ships its own minimal device-owner app instead:
 
-- Source: `android/FlashPilotDPC/` (`org.flashpilot.dpc`, minSdk 24,
+- Source: `android/AnTRoidUstasiDPC/` (`org.antroidustasi.dpc`, minSdk 24,
   targetSdk 28 to match the G6 era). No support libs, no resources beyond
   the admin XML — builds with SDK cmdline tools only
-  (`android/FlashPilotDPC/build.sh`: aapt2 -> javac -> d8 ->
+  (`android/AnTRoidUstasiDPC/build.sh`: aapt2 -> javac -> d8 ->
   zipalign -> apksigner).
 - `FpAdminReceiver.completeSetup()` (idempotent) is the "fake login":
   `USER_SETUP_COMPLETE=1` (Secure), `DEVICE_PROVISIONED=1` (Global),
@@ -297,7 +297,7 @@ FlashPilot ships its own minimal device-owner app instead:
   `ACTION_PROFILE_PROVISIONING_COMPLETE` and manually from the
   MainActivity button.
 - Flow `frp_fake_login` (Rust): resolves the APK (`--file` / FRP_DPC_APK
-  env / default `mdm_qr/serve/flashpilot-dpc.apk`, honest error with build
+  env / default `mdm_qr/serve/antroid-ustasi-dpc.apk`, honest error with build
   instructions when absent), computes the v1 signing-cert checksum
   (SHA-256, base64url) for the QR, detects the LAN IP for the download URL
   (FRP_DPC_APK_URL overrides), emits the QR via the shared provisioning
@@ -402,13 +402,13 @@ The software offers three device-owner choices for QR provisioning, all
 routed through one flow (`frp_fake_login`, `--dpc ours|testdpc|adp`,
 FRP_DPC_CHOICE env, one registry row each):
 
-1. **ours** — `org.flashpilot.dpc/.FpAdminReceiver`
-   (`android/FlashPilotDPC/`, APK `mdm_qr/serve/flashpilot-dpc.apk`).
+1. **ours** — `org.antroidustasi.dpc/.FpAdminReceiver`
+   (`android/AnTRoidUstasiDPC/`, APK `mdm_qr/serve/antroid-ustasi-dpc.apk`).
    Performs the fake login itself on enrollment. minSdk 26, targetSdk 28
    (Android 8 through 14): version-guarded calls (suspend with hidden
    fallback, DPM + direct ADB writes, `setUserSetupComplete` only on 28+,
    `android:exported` set for 31+). Email-gated activity: the access email
-   is baked at build time (`FP_ACCESS_EMAIL`, default `flashpilot@local`
+   is baked at build time (`ANTROID_USTASI_ACCESS_EMAIL`, default `antroid-ustasi@local`
    -> generated `AccessConfig.java`); the QR carries it in
    `PROVISIONING_ADMIN_EXTRAS_BUNDLE.fp_email` so the app pre-fills it,
    and entering it unlocks provisioning. Device-owner auto-run skips the

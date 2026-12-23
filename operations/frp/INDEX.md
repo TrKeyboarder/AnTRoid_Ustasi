@@ -57,7 +57,7 @@ Every flow the GUI's FRP actions can call. Keys are Rust registry rows
 ## How a new per-model recipe lands here
 
 1. **Run a real device dump** (see `scripts/dump-connected.sh` for the
-   ADB-side path, or `flashpilot-bridge spd-format` for the BROM-side path
+   ADB-side path, or `antroid-ustasi-bridge spd-format` for the BROM-side path
    on Unisoc). The dump goes to `build/cache/dumps/<model>_<codename>/`.
 
 2. **From the dump, identify** the engine + chip + the FRP partition

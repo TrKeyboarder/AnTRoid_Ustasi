@@ -294,7 +294,7 @@ pub async fn main_bridge() {
         
         // NEW: merged device detection (filters + merges in one call)
         "detect-merged" => {
-            // Usage: flashpilot-bridge detect-merged [--vid 0x04e8]
+            // Usage: antroid-ustasi-bridge detect-merged [--vid 0x04e8]
             // Output: JSON array of DeviceRow (GUI schema, src/devices.rs):
             //   {key, label, transports, vid, pid, bus, address, serial,
             //    is_adb, adb_state}
@@ -504,5 +504,5 @@ A: Only if users switch midway. After Phase 2 stabilizes, the new key format is 
 A: The Rust bridge speaks ADB natively (no external `adb` binary); the ADB probe costs up to ~6s per ADB-mode device, so the GUI monitor should call `detect-merged` on change-detection rather than on every poll.
 
 **Q: How do I test this locally?**  
-A: `cargo build --release` → `./target/release/flashpilot-bridge detect-merged | jq`
+A: `cargo build --release` → `./target/release/antroid-ustasi-bridge detect-merged | jq`
 

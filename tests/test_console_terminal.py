@@ -158,7 +158,7 @@ def test_timestamps_applied_on_construction(test_window, win):
     from PyQt6.QtCore import QSettings
 
     _ = win  # build the module window first so this extra build is isolated
-    settings = QSettings("FlashPilot", "FlashingTool")
+    settings = QSettings("AnTRoid_Ustasi", "FlashingTool")
     settings.setValue("console/timestamps", False)
     settings.setValue("console/regex", True)
     try:

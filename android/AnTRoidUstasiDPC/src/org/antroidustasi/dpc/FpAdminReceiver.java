@@ -1,4 +1,4 @@
-package org.flashpilot.dpc;
+package org.antroidustasi.dpc;
 
 import android.app.admin.DeviceAdminReceiver;
 import android.content.ComponentName;

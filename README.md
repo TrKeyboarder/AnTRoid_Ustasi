@@ -11,9 +11,9 @@
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41cd52)](https://www.riverbankcomputing.com/software/pyqt/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![CI](https://github.com/TrKeyboarder/flashpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/TrKeyboarder/flashpilot/actions)
-[![Good First Issues](https://img.shields.io/github/issues/TrKeyboarder/flashpilot/good%20first%20issue)](https://github.com/TrKeyboarder/flashpilot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-[![Contributors](https://img.shields.io/github/contributors/TrKeyboarder/flashpilot)](https://github.com/TrKeyboarder/flashpilot/graphs/contributors)
+[![CI](https://github.com/TrKeyboarder/AnTRoid_Ustasi/actions/workflows/ci.yml/badge.svg)](https://github.com/TrKeyboarder/AnTRoid_Ustasi/actions)
+[![Good First Issues](https://img.shields.io/github/issues/TrKeyboarder/AnTRoid_Ustasi/good%20first%20issue)](https://github.com/TrKeyboarder/AnTRoid_Ustasi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![Contributors](https://img.shields.io/github/contributors/TrKeyboarder/AnTRoid_Ustasi)](https://github.com/TrKeyboarder/AnTRoid_Ustasi/graphs/contributors)
 
 **What is this?** A Linux-native equivalent of the paid Windows flashing suites — one unified tool that talks straight to the bootloader of **Samsung, MediaTek, Qualcomm and Spreadtrum/UNISOC devices**. Reverse-engineered protocols + native Rust performance + a beautiful PyQt6 GUI = the open alternative to Odin, Heimdall, and expensive commercial tools.
 
@@ -40,7 +40,7 @@ The Android repair world runs on closed, Windows-only commercial tools. Their pr
 - **9 transport modes** — ADB, MTP, Samsung Download mode, Samsung BROM, MTK, MTK BROM, Fastboot, Qualcomm EDL, SPD.
 - **13 job categories** — Flash Firmware, Remove FRP, Remove Screen Lock, Remove MDM, Unlock Carrier, Read Device Info, Detect Devices, Reboot, Repair Settings, plus per-chip EXPERIMENTAL: Knox / Warranty (Samsung), QCN / Modem (Qualcomm), IMEI Repair / Change (MTK/SPD/Qualcomm), eMMC / UFS.
 - **Multi-device** — plug in several phones: the connection bar lists each one, every operation asks which phone it applies to (or runs silently when only one matches), and different phones can run operations in parallel (one op per device, STOP broadcasts to all).
-- **Rust core (`flashpilot-bridge`, ~40k lines) — 0 `cargo check` warnings** — raw USB with *vendored libusb* (no system deps), real protocol implementations (+ 18 wired dead-paths, `-80KB` ltcg trim).
+- **Rust core (`antroid-ustasi-bridge`, ~40k lines) — 0 `cargo check` warnings** — raw USB with *vendored libusb* (no system deps), real protocol implementations (+ 18 wired dead-paths, `-80KB` ltcg trim).
   - **Samsung**: reverse-engineered Odin session protocol (Heimdall-based), HID download-mode payloads, PIT read/write/flash — AT `Context` retained, `EndpointConfig` chunking.
   - **MediaTek**: BROM / preloader / DA handshake, scatter & GPT, BROM exploits, SLA keys — `ProgressReporter` real %.
   - **Qualcomm**: Sahara `ProtocolError` + Firehose `QcomDeviceInfo` wired via `Duration` timeouts.
@@ -140,7 +140,7 @@ target Linux, and that is not changing.
 **But this is an open question, not a verdict.** If you want Windows/macOS
 support — or you want to argue Linux-only forever — tell us:
 
-- 💬 Open a **[Discussion](https://github.com/TrKeyboarder/flashpilot/discussions)**
+- 💬 Open a **[Discussion](https://github.com/TrKeyboarder/AnTRoid_Ustasi/discussions)**
   with your use case (repair shop? lab? which OS? which phones?).
 - 🔧 Code speaks loudest: the plan is a `python/core/platform.py` abstraction
   (`open_file_manager()`, `detach_kernel_drivers()`, `usb_device_path()`,
@@ -155,16 +155,16 @@ No decision will be made without contributor voices. Come and be one of them.
 ### CLI / bridge
 
 ```bash
-./target/release/flashpilot-bridge detect          # all USB + Samsung filter (JSON)
-./target/release/flashpilot-bridge fastboot-devices  # USB devices with a fastboot interface (JSON)
-./target/release/flashpilot-bridge fastboot-cmd 22b8:2e80@2:16 20000 getvar securestate  # one raw fastboot command
-./target/release/flashpilot-bridge mtk-detect      # MediaTek BROM (0e8d:0003) / preloader (0e8d:2000) / DA
-./target/release/flashpilot-bridge mtk-crash-brom <bus:addr>  # crash preloader into held BROM
-./target/release/flashpilot-bridge qcom-detect     # Qualcomm EDL
-./target/release/flashpilot-bridge spd-detect      # Spreadtrum/UNISOC (VID 0x1782)
-./target/release/flashpilot-bridge odin-pit 04e8:xxxx@bus:addr  # read PIT
-./target/release/flashpilot-bridge at-send <t> ATI # AT over CDC ACM
-./target/release/flashpilot-bridge adb-devices     # adb devices -l as JSON
+./target/release/antroid-ustasi-bridge detect          # all USB + Samsung filter (JSON)
+./target/release/antroid-ustasi-bridge fastboot-devices  # USB devices with a fastboot interface (JSON)
+./target/release/antroid-ustasi-bridge fastboot-cmd 22b8:2e80@2:16 20000 getvar securestate  # one raw fastboot command
+./target/release/antroid-ustasi-bridge mtk-detect      # MediaTek BROM (0e8d:0003) / preloader (0e8d:2000) / DA
+./target/release/antroid-ustasi-bridge mtk-crash-brom <bus:addr>  # crash preloader into held BROM
+./target/release/antroid-ustasi-bridge qcom-detect     # Qualcomm EDL
+./target/release/antroid-ustasi-bridge spd-detect      # Spreadtrum/UNISOC (VID 0x1782)
+./target/release/antroid-ustasi-bridge odin-pit 04e8:xxxx@bus:addr  # read PIT
+./target/release/antroid-ustasi-bridge at-send <t> ATI # AT over CDC ACM
+./target/release/antroid-ustasi-bridge adb-devices     # adb devices -l as JSON
 ```
 
 ---
@@ -238,8 +238,8 @@ flashpilot/
 **This project only gets better with you.** We want maintainers, protocol hackers, GUI designers, doc writers, and testers.
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — everything you need to start.
-- **Start with the [`good first issue`](https://github.com/TrKeyboarder/flashpilot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label** — curated, beginner-friendly tasks.
-- Use the **[bug report](https://github.com/TrKeyboarder/flashpilot/issues/new?labels=bug&template=bug_report.yml)** / **[feature request](https://github.com/TrKeyboarder/flashpilot/issues/new?labels=enhancement&template=feature_request.yml)** templates.
+- **Start with the [`good first issue`](https://github.com/TrKeyboarder/AnTRoid_Ustasi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label** — curated, beginner-friendly tasks.
+- Use the **[bug report](https://github.com/TrKeyboarder/AnTRoid_Ustasi/issues/new?labels=bug&template=bug_report.yml)** / **[feature request](https://github.com/TrKeyboarder/AnTRoid_Ustasi/issues/new?labels=enhancement&template=feature_request.yml)** templates.
 - **Beginner-friendly tasks** — every flow row in `src/flows.rs` is an opportunity: add a `flow!(...)` line, tune a command sequence, wire up a new device combo. Python auto-discovers it via `bridge.flow_list()`.
 - **No prior flashing experience required.** The flow framework (`src/flows.rs`) is dead simple — a new method is one line:
 

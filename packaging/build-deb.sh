@@ -6,16 +6,16 @@
 # interpreter is required. A compiled Rust bridge, udev rules, desktop entry
 # and icons complete the layout:
 #
-#   /usr/bin/flashpilot                     launcher
-#   /usr/lib/flashpilot/flashpilot-bridge    compiled Rust bridge
-#   /usr/lib/flashpilot/payloads/mtk/       MediaTek BROM payloads (GPLv3)
-#   /usr/lib/flashpilot/payloads/qcom/      Qualcomm firehose programmers + index
-#   /usr/lib/flashpilot/venv/               bundled Python venv (PyQt6 + segno)
-#   /usr/share/flashpilot/                  python/, main.py, scripts/, root/,
+#   /usr/bin/antroid-ustasi                     launcher
+#   /usr/lib/antroid-ustasi/antroid-ustasi-bridge    compiled Rust bridge
+#   /usr/lib/antroid-ustasi/payloads/mtk/       MediaTek BROM payloads (GPLv3)
+#   /usr/lib/antroid-ustasi/payloads/qcom/      Qualcomm firehose programmers + index
+#   /usr/lib/antroid-ustasi/venv/               bundled Python venv (PyQt6 + segno)
+#   /usr/share/antroid-ustasi/                  python/, main.py, scripts/, root/,
 #                                          pit/, docs/, LICENSE, README
 #   /usr/lib/udev/rules.d/60-odin4.rules   Samsung USB rules (no sudo flashing)
-#   /usr/share/applications/flashpilot.desktop
-#   /usr/share/icons/hicolor/{256,512}x{256,512}/apps/flashpilot.png
+#   /usr/share/applications/antroid-ustasi.desktop
+#   /usr/share/icons/hicolor/{256,512}x{256,512}/apps/antroid-ustasi.png
 #
 # Samsung download-mode flashing is native (Rust Odin protocol) - no
 # proprietary odin4 binary is shipped or needed.
@@ -27,7 +27,7 @@ cd "$ROOT"
 VERSION="$(.venv/bin/python -c "import tomllib,pathlib;print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")"
 ARCH="$(dpkg --print-architecture 2>/dev/null || echo amd64)"
 PYVER="$(/usr/bin/python3 -c 'import sys;print("%d.%d"%sys.version_info[:2])')"
-PKG="flashpilot_${VERSION}_${ARCH}.deb"
+PKG="antroid-ustasi_${VERSION}_${ARCH}.deb"
 STAGE="$ROOT/packaging/_stage"
 DIST="$ROOT/build/dist"
 
@@ -36,42 +36,42 @@ echo "== Packaging FlashPilot ${VERSION} (${ARCH}) with bundled venv (cp${PYVER}
 # 1. Build the Rust bridge (release).
 echo "-- cargo build --release"
 cargo build --release --locked
-[ -x target/release/flashpilot-bridge ] || { echo "bridge build failed"; exit 1; }
+[ -x target/release/antroid-ustasi-bridge ] || { echo "bridge build failed"; exit 1; }
 
 # 2. Clean staging dir.
 rm -rf "$STAGE"
 mkdir -p "$STAGE/DEBIAN"
 mkdir -p "$STAGE/usr/bin"
-mkdir -p "$STAGE/usr/lib/flashpilot"
-mkdir -p "$STAGE/usr/share/flashpilot"
+mkdir -p "$STAGE/usr/lib/antroid-ustasi"
+mkdir -p "$STAGE/usr/share/antroid-ustasi"
 mkdir -p "$STAGE/usr/lib/udev/rules.d"
 mkdir -p "$STAGE/usr/share/applications"
 mkdir -p "$STAGE/usr/share/icons/hicolor/256x256/apps"
 mkdir -p "$STAGE/usr/share/icons/hicolor/512x512/apps"
 
 # 3. Rust bridge.
-install -m 0755 target/release/flashpilot-bridge "$STAGE/usr/lib/flashpilot/flashpilot-bridge"
+install -m 0755 target/release/antroid-ustasi-bridge "$STAGE/usr/lib/antroid-ustasi/antroid-ustasi-bridge"
 
 # 3b. Bundled MediaTek BROM payloads (GPLv3, see payloads/mtk/README.md).
-#     resolve_payload() looks next to the binary: /usr/lib/flashpilot/payloads/mtk.
-mkdir -p "$STAGE/usr/lib/flashpilot/payloads/mtk"
-install -m 0644 payloads/mtk/*.bin "$STAGE/usr/lib/flashpilot/payloads/mtk/"
-install -m 0644 payloads/mtk/README.md "$STAGE/usr/lib/flashpilot/payloads/mtk/README.md"
+#     resolve_payload() looks next to the binary: /usr/lib/antroid-ustasi/payloads/mtk.
+mkdir -p "$STAGE/usr/lib/antroid-ustasi/payloads/mtk"
+install -m 0644 payloads/mtk/*.bin "$STAGE/usr/lib/antroid-ustasi/payloads/mtk/"
+install -m 0644 payloads/mtk/README.md "$STAGE/usr/lib/antroid-ustasi/payloads/mtk/README.md"
 
 # 3c. Bundled Qualcomm firehose programmers (see payloads/qcom/README.md).
 #     Same lookup: <exe_dir>/payloads/qcom/{*.mbn,index.json}.
-mkdir -p "$STAGE/usr/lib/flashpilot/payloads/qcom"
-install -m 0644 payloads/qcom/*.mbn "$STAGE/usr/lib/flashpilot/payloads/qcom/"
-install -m 0644 payloads/qcom/index.json "$STAGE/usr/lib/flashpilot/payloads/qcom/index.json"
-install -m 0644 payloads/qcom/README.md "$STAGE/usr/lib/flashpilot/payloads/qcom/README.md"
+mkdir -p "$STAGE/usr/lib/antroid-ustasi/payloads/qcom"
+install -m 0644 payloads/qcom/*.mbn "$STAGE/usr/lib/antroid-ustasi/payloads/qcom/"
+install -m 0644 payloads/qcom/index.json "$STAGE/usr/lib/antroid-ustasi/payloads/qcom/index.json"
+install -m 0644 payloads/qcom/README.md "$STAGE/usr/lib/antroid-ustasi/payloads/qcom/README.md"
 
 # 4. Bundled venv (PyQt6 + segno + lz4 + samloader + requests + tqdm).
 #    Default: build a FRESH, clean venv from requirements so the .deb is
 #    reproducible and immune to local .venv pollution.
-#    Opt-in: export FLASHPILOT_REUSE_VENV=1 to reuse the repo's .venv instead
+#    Opt-in: export ANTROID_USTASI_REUSE_VENV=1 to reuse the repo's .venv instead
 #    (faster dev builds, but caller must ensure .venv is clean).
-V="$STAGE/usr/lib/flashpilot/venv"
-if [ "${FLASHPILOT_REUSE_VENV:-0}" = "1" ] && [ -x "$ROOT/.venv/bin/python" ] && [ -d "$ROOT/.venv/lib/python$PYVER/site-packages/PyQt6" ]; then
+V="$STAGE/usr/lib/antroid-ustasi/venv"
+if [ "${ANTROID_USTASI_REUSE_VENV:-0}" = "1" ] && [ -x "$ROOT/.venv/bin/python" ] && [ -d "$ROOT/.venv/lib/python$PYVER/site-packages/PyQt6" ]; then
     echo "-- reusing repo .venv (PyQt6 present)"
     cp -a "$ROOT/.venv" "$V"
 else
@@ -89,7 +89,7 @@ else
     fi
 fi
 
-V="$STAGE/usr/lib/flashpilot/venv"
+V="$STAGE/usr/lib/antroid-ustasi/venv"
 SP="$V/lib/python$PYVER/site-packages"
 QT6="$SP/PyQt6"
 
@@ -155,40 +155,40 @@ rm -rf "$QT6/Qt6/plugins/qmltooling" "$QT6/Qt6/plugins/sqldrivers" \
 echo "   venv after strip: $(du -sh "$V" | cut -f1)"
 
 # 5. Application (python + assets).
-cp main.py "$STAGE/usr/share/flashpilot/"
-cp -r python "$STAGE/usr/share/flashpilot/"
-cp -r scripts "$STAGE/usr/share/flashpilot/"
+cp main.py "$STAGE/usr/share/antroid-ustasi/"
+cp -r python "$STAGE/usr/share/antroid-ustasi/"
+cp -r scripts "$STAGE/usr/share/antroid-ustasi/"
 # root/ is copied as-is (the proprietary odin4 path is gone - the native Odin
 # engine replaces it).
-rsync -a root/ "$STAGE/usr/share/flashpilot/root/"
-[ -d pit ] && cp -r pit "$STAGE/usr/share/flashpilot/" || echo "   (no pit/ dir - skipping)"
-cp -r docs "$STAGE/usr/share/flashpilot/"
-cp LICENSE README.md DESCRIPTION.md "$STAGE/usr/share/flashpilot/"
-find "$STAGE/usr/share/flashpilot" -name "__pycache__" -type d -prune -exec rm -rf {} +
-rm -rf "$STAGE/usr/share/flashpilot/tests"
-find "$STAGE/usr/share/flashpilot" -type f ! -name "*.sh" -exec chmod 0644 {} +
-find "$STAGE/usr/share/flashpilot" -type f -name "*.sh" -exec chmod 0755 {} +
-find "$STAGE/usr/share/flashpilot" -type d -exec chmod 0755 {} +
+rsync -a root/ "$STAGE/usr/share/antroid-ustasi/root/"
+[ -d pit ] && cp -r pit "$STAGE/usr/share/antroid-ustasi/" || echo "   (no pit/ dir - skipping)"
+cp -r docs "$STAGE/usr/share/antroid-ustasi/"
+cp LICENSE README.md DESCRIPTION.md "$STAGE/usr/share/antroid-ustasi/"
+find "$STAGE/usr/share/antroid-ustasi" -name "__pycache__" -type d -prune -exec rm -rf {} +
+rm -rf "$STAGE/usr/share/antroid-ustasi/tests"
+find "$STAGE/usr/share/antroid-ustasi" -type f ! -name "*.sh" -exec chmod 0644 {} +
+find "$STAGE/usr/share/antroid-ustasi" -type f -name "*.sh" -exec chmod 0755 {} +
+find "$STAGE/usr/share/antroid-ustasi" -type d -exec chmod 0755 {} +
 
 # 6. Udev rules: Samsung (04e8), MediaTek (0e8d), Spreadtrum/UNISOC (1782)
 #    -> plugdev users get device access without sudo.
 install -m 0644 root/60-odin4.rules "$STAGE/usr/lib/udev/rules.d/60-odin4.rules"
-install -m 0644 root/60-flashpilot-mtk.rules "$STAGE/usr/lib/udev/rules.d/60-flashpilot-mtk.rules"
-install -m 0644 root/60-flashpilot-spd.rules "$STAGE/usr/lib/udev/rules.d/60-flashpilot-spd.rules"
+install -m 0644 root/60-antroid-ustasi-mtk.rules "$STAGE/usr/lib/udev/rules.d/60-antroid-ustasi-mtk.rules"
+install -m 0644 root/60-antroid-ustasi-spd.rules "$STAGE/usr/lib/udev/rules.d/60-antroid-ustasi-spd.rules"
 
 # 7. Launcher.
-install -m 0755 packaging/launcher.sh "$STAGE/usr/bin/flashpilot"
+install -m 0755 packaging/launcher.sh "$STAGE/usr/bin/antroid-ustasi"
 
 # 8. Desktop entry + icons.
-install -m 0644 packaging/flashpilot.desktop "$STAGE/usr/share/applications/flashpilot.desktop"
-install -m 0644 docs/logo_256.png "$STAGE/usr/share/icons/hicolor/256x256/apps/flashpilot.png"
-install -m 0644 docs/logo_512.png "$STAGE/usr/share/icons/hicolor/512x512/apps/flashpilot.png"
+install -m 0644 packaging/antroid-ustasi.desktop "$STAGE/usr/share/applications/antroid-ustasi.desktop"
+install -m 0644 docs/logo_256.png "$STAGE/usr/share/icons/hicolor/256x256/apps/antroid-ustasi.png"
+install -m 0644 docs/logo_512.png "$STAGE/usr/share/icons/hicolor/512x512/apps/antroid-ustasi.png"
 
 # 9. Verify the stripped venv actually builds the real GUI (headless).
 echo "-- smoke test: construct the real main window (QT_QPA_PLATFORM=offscreen)"
 if ! QT_QPA_PLATFORM=offscreen "$V/bin/python" -c "
 import sys
-sys.path.insert(0, '$STAGE/usr/share/flashpilot')
+sys.path.insert(0, '$STAGE/usr/share/antroid-ustasi')
 from PyQt6.QtWidgets import QApplication
 app = QApplication([])
 from python.gui.qt_app import FrpWindow
@@ -221,5 +221,5 @@ echo "== Built: $DIST/$PKG  ($(du -h "$DIST/$PKG" | cut -f1))"
 dpkg-deb --info "$DIST/$PKG" | grep -E "^( Package| Version| Architecture| Depends| Recommends| Installed-Size)"
 echo ""
 echo "Install with:  sudo dpkg -i $DIST/$PKG"
-echo "Then run:      flashpilot"
+echo "Then run:      antroid-ustasi"
 echo "USB rules are applied automatically on install."

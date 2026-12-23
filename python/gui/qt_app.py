@@ -858,7 +858,7 @@ def _fmt_usb_full(d):
         lines.append(f"  Product      : {d['product']}")
     if d.get("serial"):
         lines.append(f"  Serial       : {d['serial']}")
-    # Extended detection fields (populated by flashpilot-bridge): mode hint,
+    # Extended detection fields (populated by antroid-ustasi-bridge): mode hint,
     # USB speed, physical port path (stable across re-enumeration) and
     # configuration count (multi-config MTP devices expose a diag config).
     extras = []
@@ -1348,7 +1348,7 @@ class FlashPilotWindow(
         self._gate_cache = {}
         self._combo_styled = False
         self._anim_enabled = True
-        self.settings = QSettings("FlashPilot", "FlashingTool")
+        self.settings = QSettings("AnTRoid_Ustasi", "FlashingTool")
 
         # apply persisted accent theme before any widget styles are generated
         theme = self.settings.value("theme", "Neon Circuit")
@@ -4983,7 +4983,7 @@ class FlashPilotWindow(
         if not bridge.BRIDGE.exists():
             self._toasts.show_error(
                 "Bridge missing",
-                "flashpilot-bridge not built - run `cargo build --release` "
+                "antroid-ustasi-bridge not built - run `cargo build --release` "
                 "(Settings ▸ Tools ▸ Rebuild bridge).")
             return
         if not _flow_start("MTK preloader dump", destructive=True):
@@ -5677,7 +5677,7 @@ class FlashPilotWindow(
         """Log where the bundled programmers live; never block on it.
 
         `auto` is resolved by the bridge by SoC index and the resolver also
-        honours FLASHPILOT_QCOM_PAYLOADS, so a missing bundle only means the
+        honours ANTROID_USTASI_QCOM_PAYLOADS, so a missing bundle only means the
         environment has to provide the programmers.
         """
         try:
@@ -5691,7 +5691,7 @@ class FlashPilotWindow(
             self.log_line(
                 f"[info] {label}: no bundled Qualcomm programmers "
                 "(payloads/qcom) — the bridge resolves them from "
-                "FLASHPILOT_QCOM_PAYLOADS or an explicit --programmer path")
+                "ANTROID_USTASI_QCOM_PAYLOADS or an explicit --programmer path")
         return qdir
 
     def _qc_frp_choice(self, label):
@@ -6508,7 +6508,7 @@ class FlashPilotWindow(
             "features, or instabilities that can affect flashing and device data.\n\n"
             "• Back up your device and firmware before flashing\n"
             "• Do not use a beta on a primary / daily-driver phone\n"
-            "• Report issues at github.com/TrKeyboarder/flashpilot"
+            "• Report issues at github.com/TrKeyboarder/AnTRoid_Ustasi"
         )
         body.setStyleSheet("color: #e2e8f0; font-size: 12.5px; font-weight: 500; letter-spacing: 0.2px;")
         body.setWordWrap(True)
@@ -7434,7 +7434,7 @@ class FlashPilotWindow(
                 # so a failing import is a real error (not reloaded away).
                 from python.core.spd_adb import enable_adb_via_boot_patch
 
-                backup_dir = os.path.expanduser("~/flashpilot/backups")
+                backup_dir = os.path.expanduser("~/antroid-ustasi/backups")
                 res = enable_adb_via_boot_patch(
                     bridge, tgt, fdl1, a1,
                     fdl2=fdl2 or None,
@@ -7929,7 +7929,7 @@ class FlashPilotWindow(
     def _download_and_prompt_install(self, latest_url, stable_tag):
         import threading
 
-        fpath = os.path.expanduser("~/flashpilot_update.deb")
+        fpath = os.path.expanduser("~/antroid-ustasi_update.deb")
         self.show_toast("Downloading update", f"Downloading AnTRoid_Ustası {stable_tag}...", "info")
         if hasattr(self, "_ui") and self._ui:
             try:
@@ -8037,15 +8037,15 @@ class FlashPilotWindow(
         try:
             from PyQt6.QtCore import QProcess
             from PyQt6.QtWidgets import QApplication
-            # Installed .deb runs via /usr/bin/flashpilot (venv python + /usr/share/flashpilot/main.py).
+            # Installed .deb runs via /usr/bin/antroid-ustasi (venv python + /usr/share/antroid-ustasi/main.py).
             # Prefer relaunching through the launcher so the new install is picked up,
             # instead of re-execing the possibly-stale current interpreter path.
-            launcher = "/usr/bin/flashpilot"
+            launcher = "/usr/bin/antroid-ustasi"
             try:
                 from python.core import APP_VERSION  # noqa: F401  (keeps import cheap/local)
             except Exception:
                 pass
-            using_installed_tree = os.path.exists("/usr/share/flashpilot/main.py")
+            using_installed_tree = os.path.exists("/usr/share/antroid-ustasi/main.py")
             if os.path.exists(launcher) and os.access(launcher, os.X_OK) and using_installed_tree:
                 try:
                     QProcess.startDetached(launcher, [])
@@ -8231,7 +8231,7 @@ class FlashPilotWindow(
                         break
                 if latest_url:
                     if auto_download:
-                        fpath = os.path.expanduser("~/flashpilot_update.deb")
+                        fpath = os.path.expanduser("~/antroid-ustasi_update.deb")
                         try:
                             urllib.request.urlretrieve(latest_url, fpath)
                             if os.path.exists(fpath) and hasattr(self, "_ui") and self._ui:
@@ -8315,7 +8315,7 @@ class FlashPilotWindow(
                         beta_url = None
                     if beta_url and auto_download:
                         try:
-                            fpath = os.path.expanduser("~/flashpilot_update.deb")
+                            fpath = os.path.expanduser("~/antroid-ustasi_update.deb")
                             urllib.request.urlretrieve(beta_url, fpath)
                             if os.path.exists(fpath) and hasattr(self, "_ui") and self._ui:
                                 try:
@@ -8350,7 +8350,7 @@ class FlashPilotWindow(
                                 else:
                                     self._ui.ui.emit(lambda tag=beta_tag, cur=current: self._show_centered_notice(
                                         "Beta update available",
-                                        f"Newer beta {tag} is available (you run {cur}).\n\nBeta may contain bugs — for testing only.\n\nVisit: https://github.com/TrKeyboarder/flashpilot",
+                                        f"Newer beta {tag} is available (you run {cur}).\n\nBeta may contain bugs — for testing only.\n\nVisit: https://github.com/TrKeyboarder/AnTRoid_Ustasi",
                                         pill="BETA", pill_grad=("#f59e0b", "#ea580c"), ok_label="OK"
                                     ))
                             except Exception:
@@ -8375,7 +8375,7 @@ class FlashPilotWindow(
                                 else:
                                     self._ui.ui.emit(lambda tag=beta_tag: self._show_centered_notice(
                                         "Beta version available",
-                                        f"You are on the latest stable version ({current}).\n\nBeta release {tag} is available for testing.\n\nBeta versions may contain bugs and should be used for testing only.\n\nVisit: https://github.com/TrKeyboarder/flashpilot",
+                                        f"You are on the latest stable version ({current}).\n\nBeta release {tag} is available for testing.\n\nBeta versions may contain bugs and should be used for testing only.\n\nVisit: https://github.com/TrKeyboarder/AnTRoid_Ustasi",
                                         pill="BETA", pill_grad=("#f59e0b", "#ea580c"), ok_label="OK"
                                     ))
                             except Exception:
@@ -8906,7 +8906,7 @@ class FlashPilotWindow(
 
     def _save_console(self):
         self._flush_console()
-        default_name = ("flashpilot-console-"
+        default_name = ("antroid-ustasi-console-"
                         + _time.strftime("%Y%m%d-%H%M%S") + ".log")
         path, _ = QFileDialog.getSaveFileName(
             self, "Save console log", default_name,
@@ -9282,8 +9282,8 @@ class FlashPilotWindow(
                     "",
                     "https://play.google.com/store/apps/details?id=com.google.android.apps.work.oobconfig"),
                 "ours": (
-                    "org.flashpilot.dpc/.FpAdminReceiver",
-                    "mdm_qr/serve/flashpilot-dpc.apk",
+                    "org.antroidustasi.dpc/.FpAdminReceiver",
+                    "mdm_qr/serve/antroid-ustasi-dpc.apk",
                     ""),
             }
             component, local_apk, play_url = specs[choice]
@@ -9304,7 +9304,7 @@ class FlashPilotWindow(
             elif play_url:
                 env["FRP_DPC_APK_URL"] = play_url
             if choice == "ours":
-                mail = _os.environ.get("FP_ACCESS_EMAIL", "flashpilot@local")
+                mail = _os.environ.get("ANTROID_USTASI_ACCESS_EMAIL", "antroid-ustasi@local")
                 env["FRP_DPC_EXTRAS_JSON"] = (
                     '{"android.app.extra.PROVISIONING_ADMIN_EXTRAS_BUNDLE":'
                     f'{{"fp_email":"{mail}"}}}}')
@@ -12752,7 +12752,7 @@ FrpWindow = FlashPilotWindow
 def _app_icon():
     """Window / taskbar icon: the packaged logo when present, else a drawn one.
     Resolves docs/logo_256.png in both the dev tree and the installed layout
-    (/usr/share/flashpilot/docs/). When running a beta build the icon is
+    (/usr/share/antroid-ustasi/docs/). When running a beta build the icon is
     always the generated logo with the BETA pill + display version so the
     dock/taskbar itself advertises the channel."""
     if _is_beta_version(APP_VERSION):
@@ -12776,7 +12776,7 @@ def main():
         install_translator(app)
     except Exception:
         pass
-    QApplication.setDesktopFileName("flashpilot")
+    QApplication.setDesktopFileName("antroid-ustasi")
     app.setWindowIcon(_app_icon())
     splash = SplashScreen()
     splash.show()

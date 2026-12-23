@@ -262,7 +262,7 @@ pub fn write_backup_manifest(out_dir: &Path) -> Result<String> {
         })
         .collect();
     let manifest = format!(
-        "{{\n  \"tool\": \"flashpilot-bridge\",\n  \"version\": \"{}\",\n  \"files\": [\n{}\n  ]\n}}\n",
+        "{{\n  \"tool\": \"antroid-ustasi-bridge\",\n  \"version\": \"{}\",\n  \"files\": [\n{}\n  ]\n}}\n",
         env!("CARGO_PKG_VERSION"),
         files_json.join(",\n")
     );
@@ -317,7 +317,7 @@ mod tests {
         let sums = fs::read_to_string(d.join("SHA256SUMS")).unwrap();
         assert!(sums.ends_with("  modemst1.img\n"), "unexpected: {sums}");
         let manifest = fs::read_to_string(d.join("manifest.json")).unwrap();
-        assert!(manifest.contains("\"tool\": \"flashpilot-bridge\""));
+        assert!(manifest.contains("\"tool\": \"antroid-ustasi-bridge\""));
         assert!(manifest.contains("modemst1.img"));
         // Idempotent: second run skips its own outputs, same file set.
         let out2 = write_backup_manifest(&d).unwrap();

@@ -33,9 +33,9 @@ def test_version_single_source():
 def test_github_repo_constant():
     from python.core import GITHUB_API_RELEASES, GITHUB_REPO
 
-    assert GITHUB_REPO == "TrKeyboarder/flashpilot"
+    assert GITHUB_REPO == "TrKeyboarder/AnTRoid_Ustasi"
     assert GITHUB_API_RELEASES == (
-        "https://api.github.com/repos/TrKeyboarder/flashpilot/releases"
+        "https://api.github.com/repos/TrKeyboarder/AnTRoid_Ustasi/releases"
     )
 
 
@@ -48,7 +48,7 @@ def test_dead_select_flash_engine_removed():
 def test_dry_run_short_circuits_bridge(monkeypatch):
     from python.core import bridge
 
-    monkeypatch.setenv("FLASHPILOT_DRY_RUN", "1")
+    monkeypatch.setenv("ANTROID_USTASI_DRY_RUN", "1")
     # Even with no built binary present this must not raise BinaryNotFoundError.
     assert bridge._run(["detect-all"]) == {}
 

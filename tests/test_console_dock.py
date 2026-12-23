@@ -141,7 +141,7 @@ def test_dock_persistence_round_trips(win):
     w._on_dock_splitter_moved()
     chosen = w._splitter.sizes()[1]
     w._save_console_state()
-    fresh = QSettings("FlashPilot", "FlashingTool")
+    fresh = QSettings("AnTRoid_Ustasi", "FlashingTool")
     assert fresh.value("console/collapsed", type=bool) is False
     assert fresh.value("console/maximised", type=bool) is False
     width = fresh.value("console/dock_width")

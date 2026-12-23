@@ -1,8 +1,8 @@
 """Test-suite-wide isolation of Qt's persisted settings.
 
-The GUI stores user preferences with ``QSettings("FlashPilot", "FlashingTool")``,
+The GUI stores user preferences with ``QSettings("AnTRoid_Ustasi", "FlashingTool")``,
 which on Linux resolves to ``$XDG_CONFIG_HOME/FlashPilot/FlashingTool.conf``
-(``~/.config/FlashPilot/FlashingTool.conf`` by default). Several tests build the
+(``~/.config/AnTRoid_Ustasi/FlashingTool.conf`` by default). Several tests build the
 real window — and ``test_console_dock.py`` even writes/removes dock keys — so
 without this redirect, simply running the suite mutates the developer's real
 application config (e.g. forcing the console dock to a test window's height).
@@ -41,12 +41,12 @@ def _isolated_qsettings():
     """Fail loudly if QSettings ever stops resolving inside the temp dir.
 
     Regression guard: if this assertion trips, the suite is writing to the
-    developer's real ``~/.config/FlashPilot/FlashingTool.conf`` again, which can
+    developer's real ``~/.config/AnTRoid_Ustasi/FlashingTool.conf`` again, which can
     silently clobber their preferences (the console dock height in particular).
     """
     from PyQt6.QtCore import QSettings
 
-    resolved = QSettings("FlashPilot", "FlashingTool").fileName()
+    resolved = QSettings("AnTRoid_Ustasi", "FlashingTool").fileName()
     expected = os.path.realpath(_TEST_CONFIG_HOME)
     if not os.path.realpath(resolved).startswith(expected + os.sep):
         raise AssertionError(
@@ -55,7 +55,7 @@ def _isolated_qsettings():
             f"  expected under: {_TEST_CONFIG_HOME}\n"
             "The suite would now mutate the user's real application config "
             "(e.g. persist a test window's console dock height into "
-            "~/.config/FlashPilot/FlashingTool.conf). Fix the XDG_CONFIG_HOME "
+            "~/.config/AnTRoid_Ustasi/FlashingTool.conf). Fix the XDG_CONFIG_HOME "
             "redirect in tests/conftest.py before running these tests."
         )
 
@@ -135,7 +135,7 @@ def build_test_window(settings_clear=()):
     if settings_clear:
         from PyQt6.QtCore import QSettings
 
-        settings = QSettings("FlashPilot", "FlashingTool")
+        settings = QSettings("AnTRoid_Ustasi", "FlashingTool")
         for key in settings_clear:
             settings.remove(key)
 

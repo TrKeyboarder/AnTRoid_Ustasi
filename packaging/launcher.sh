@@ -1,11 +1,11 @@
 #!/bin/sh
-# FlashPilot launcher.
-# Runs on the bundled venv (PyQt6 + segno) shipped at /usr/lib/flashpilot/venv;
+# AnTRoid_Ustası launcher.
+# Runs on the bundled venv (PyQt6 + segno) shipped at /usr/lib/antroid-ustasi/venv;
 # the Rust bridge is installed alongside it and python ships read-only in
-# /usr/share/flashpilot/.
-export flashpilot_BRIDGE="${flashpilot_BRIDGE:-/usr/lib/flashpilot/flashpilot-bridge}"
-VENV_PY=/usr/lib/flashpilot/venv/bin/python
+# /usr/share/antroid-ustasi/.
+export ANTROID_USTASI_BRIDGE="${ANTROID_USTASI_BRIDGE:-/usr/lib/antroid-ustasi/antroid-ustasi-bridge}"
+VENV_PY=/usr/lib/antroid-ustasi/venv/bin/python
 if [ -x "$VENV_PY" ]; then
-    exec "$VENV_PY" /usr/share/flashpilot/main.py "$@"
+    exec "$VENV_PY" /usr/share/antroid-ustasi/main.py "$@"
 fi
-exec /usr/bin/python3 /usr/share/flashpilot/main.py "$@"
+exec /usr/bin/python3 /usr/share/antroid-ustasi/main.py "$@"

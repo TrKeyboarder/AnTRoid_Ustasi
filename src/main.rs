@@ -36,7 +36,7 @@ use std::process::exit;
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
-        eprintln!("usage: flashpilot-bridge <command> [args...]");
+        eprintln!("usage: antroid-ustasi-bridge <command> [args...]");
         eprintln!("commands:");
         eprintln!("  detect                 list USB devices (all + Samsung filter)");
         eprintln!("  detect-merged          filter phones + merge USB/ADB into unified rows");
@@ -172,7 +172,7 @@ fn main() {
         "detect-all" => usb::detect(None),
         "claim-test" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge claim-test <bus:address>");
+                eprintln!("usage: antroid-ustasi-bridge claim-test <bus:address>");
                 exit(2);
             }
             usb::claim_test(&args[2])
@@ -180,7 +180,7 @@ fn main() {
         "hid-list" => hid::list_samsung_hid(),
         "hid-open" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge hid-open <path> <hex>");
+                eprintln!("usage: antroid-ustasi-bridge hid-open <path> <hex>");
                 exit(2);
             }
             hid::open_and_send(&args[2], &args[3])
@@ -188,7 +188,7 @@ fn main() {
         "bulk-list" => bulk::list_bulk_targets(),
         "bulk-send" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge bulk-send <vid:pid@bus:addr> <hex> [read_len]");
+                eprintln!("usage: antroid-ustasi-bridge bulk-send <vid:pid@bus:addr> <hex> [read_len]");
                 exit(2);
             }
             let read_len = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(64);
@@ -197,7 +197,7 @@ fn main() {
         "bulk-session" => {
             if args.len() < 4 {
                 eprintln!(
-                    "usage: flashpilot-bridge bulk-session <vid:pid@bus:addr> <w<hex>|r<n>...>"
+                    "usage: antroid-ustasi-bridge bulk-session <vid:pid@bus:addr> <w<hex>|r<n>...>"
                 );
                 exit(2);
             }
@@ -207,42 +207,42 @@ fn main() {
         "mtk-payload-check" => Ok(mtk_exploit::payload_check()),
         "mtk-da-upload" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-da-upload <target> <da_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-da-upload <target> <da_file>");
                 exit(2);
             }
             mtk_da::mtk_da_upload(&args[2], &args[3])
         }
         "mtk-scatter" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge mtk-scatter <scatter_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-scatter <scatter_file>");
                 exit(2);
             }
             mtk_da::mtk_scatter_parse(&args[2])
         }
         "mtk-flash" => {
             if args.len() < 6 {
-                eprintln!("usage: flashpilot-bridge mtk-flash <target> <da_file> <scatter_file> <firmware_dir>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-flash <target> <da_file> <scatter_file> <firmware_dir>");
                 exit(2);
             }
             mtk_da::mtk_flash_firmware(&args[2], &args[3], &args[4], &args[5])
         }
         "mtk-backup" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge mtk-backup <target> <da_file> <scatter_file> <out_dir>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-backup <target> <da_file> <scatter_file> <out_dir>");
                 exit(2);
             }
             mtk_da::mtk_backup(&args[2], &args[3], &args[4], &args[5])
         }
         "mtk-gpt" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-gpt <target> <da_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-gpt <target> <da_file>");
                 exit(2);
             }
             mtk_da::mtk_gpt_cli(&args[2], &args[3])
         }
         "mtk-scatter-gpt" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge mtk-scatter-gpt <target> <da_file> <out_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-scatter-gpt <target> <da_file> <out_file>");
                 exit(2);
             }
             mtk_da::mtk_scatter_gpt_cli(&args[2], &args[3], &args[4])
@@ -250,7 +250,7 @@ fn main() {
         "mtk-flash-part" => {
             // mtk-flash-part <target> <da_file> <partition=file>...
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge mtk-flash-part <target> <da_file> <partition=file>...");
+                eprintln!("usage: antroid-ustasi-bridge mtk-flash-part <target> <da_file> <partition=file>...");
                 exit(2);
             }
             let target = args[2].clone();
@@ -272,7 +272,7 @@ fn main() {
         "mtk-flash-samsung" => {
             if args.len() < 5 {
                 eprintln!(
-                    "usage: flashpilot-bridge mtk-flash-samsung <target> <da_file> <firmware_dir>"
+                    "usage: antroid-ustasi-bridge mtk-flash-samsung <target> <da_file> <firmware_dir>"
                 );
                 exit(2);
             }
@@ -280,7 +280,7 @@ fn main() {
         }
         "mtk-frp-brom" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-frp-brom <target> <da_dir>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-frp-brom <target> <da_dir>");
                 eprintln!("  FRP bypass for ANY MediaTek device via BROM with the bundled");
                 eprintln!("  mtkclient DA containers (V5/V6) - no user-supplied DA needed.");
                 exit(2);
@@ -289,7 +289,7 @@ fn main() {
         }
         "mtk-backup-gpt" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge mtk-backup-gpt <target> <auto|da.bin|da_dir> <out_dir>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-backup-gpt <target> <auto|da.bin|da_dir> <out_dir>");
                 eprintln!("  Dumps every device GPT partition plus <out_dir>/manifest.json");
                 eprintln!("  (name/offset/size/sha256).");
                 exit(2);
@@ -298,7 +298,7 @@ fn main() {
         }
         "mtk-flash-auto" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-flash-auto <target> <folder> [--scatter <path>] [--da <auto|da.bin|da_dir>] [--include-boot-regions] [--format-all] [--erase-userdata]");
+                eprintln!("usage: antroid-ustasi-bridge mtk-flash-auto <target> <folder> [--scatter <path>] [--da <auto|da.bin|da_dir>] [--include-boot-regions] [--format-all] [--erase-userdata]");
                 eprintln!("  Discovers the scatter in <folder> (a *.txt with 'partition_index'");
                 eprintln!("  and 'partition_name') unless --scatter is given; DA defaults to the");
                 eprintln!("  bundled containers. Boot-area entries are skipped unless");
@@ -356,7 +356,7 @@ fn main() {
         }
         "mtk-screen-lock" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-screen-lock <target> <auto|da.bin|da_dir> [--wipe-userdata]");
+                eprintln!("usage: antroid-ustasi-bridge mtk-screen-lock <target> <auto|da.bin|da_dir> [--wipe-userdata]");
                 eprintln!(
                     "  Erases metadata/persistent/keystore/oemkeystore/protect1/protect2/misc"
                 );
@@ -378,7 +378,7 @@ fn main() {
         }
         "mtk-read-part" => {
             if args.len() < 6 {
-                eprintln!("usage: flashpilot-bridge mtk-read-part <target> <da_file> <partition> <out_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-read-part <target> <da_file> <partition> <out_file>");
                 exit(2);
             }
             mtk_da::mtk_read_part_cli(&args[2], &args[3], &args[4], &args[5])
@@ -386,7 +386,7 @@ fn main() {
         "mtk-verify-part" => {
             // mtk-verify-part <target> <da_file> <partition=file>...
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge mtk-verify-part <target> <da_file> <partition=file>...");
+                eprintln!("usage: antroid-ustasi-bridge mtk-verify-part <target> <da_file> <partition=file>...");
                 exit(2);
             }
             let target = args[2].clone();
@@ -404,14 +404,14 @@ fn main() {
         }
         "mtk-frp" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-frp <target> <da_file> <scatter_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-frp <target> <da_file> <scatter_file>");
                 exit(2);
             }
             mtk_da::mtk_frp_bypass(&args[2], &args[3], &args[4])
         }
         "mtk-frp-gpt" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-frp-gpt <target> <da_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-frp-gpt <target> <da_file>");
                 exit(2);
             }
             mtk_da::mtk_frp_bypass_gpt(&args[2], &args[3])
@@ -419,7 +419,7 @@ fn main() {
         "mtk-adb-enable" => {
             if args.len() < 4 {
                 eprintln!(
-                    "usage: flashpilot-bridge mtk-adb-enable <target> <da_file> <scatter_file>"
+                    "usage: antroid-ustasi-bridge mtk-adb-enable <target> <da_file> <scatter_file>"
                 );
                 exit(2);
             }
@@ -427,7 +427,7 @@ fn main() {
         }
         "mtk-reboot" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-reboot <target> <da_file> <mode>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-reboot <target> <da_file> <mode>");
                 exit(2);
             }
             let mode: u8 = args[4].parse().unwrap_or(0);
@@ -435,7 +435,7 @@ fn main() {
         }
         "mtk-factory" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge mtk-factory <target>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-factory <target>");
                 exit(2);
             }
             mtk_da::mtk_enter_factory_mode(&args[2])
@@ -443,7 +443,7 @@ fn main() {
         "mtk-emergency" => mtk_da::mtk_detect_emergency_mode(),
         "mtk-bypass" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-bypass <target> <da_file> <mode> [scatter_file] [skip_auth]");
+                eprintln!("usage: antroid-ustasi-bridge mtk-bypass <target> <da_file> <mode> [scatter_file] [skip_auth]");
                 eprintln!("  modes: standard, brom_exploit, da_auth_bypass, factory, emergency, sla_bypass");
                 exit(2);
             }
@@ -453,21 +453,21 @@ fn main() {
         }
         "mtk-dealer" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-dealer <target> <da_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-dealer <target> <da_file>");
                 exit(2);
             }
             mtk_da::mtk_dealer_mode(&args[2], &args[3])
         }
         "mtk-emergency-mode" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-emergency-mode <target> <da_file>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-emergency-mode <target> <da_file>");
                 exit(2);
             }
             mtk_da::mtk_emergency_mode(&args[2], &args[3])
         }
         "mtk-exploit" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-exploit <target> <type> [payload_file]");
+                eprintln!("usage: antroid-ustasi-bridge mtk-exploit <target> <type> [payload_file]");
                 eprintln!("  types:");
                 eprintln!(
                     "    mtk_bypass     handshake + kamakiri2 + dump+patch preloader (recommended)"
@@ -540,14 +540,14 @@ fn main() {
         }
         "qcom-sahara" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge qcom-sahara <target>");
+                eprintln!("usage: antroid-ustasi-bridge qcom-sahara <target>");
                 exit(2);
             }
             qualcomm::qcom_sahara_handshake(&args[2])
         }
         "qcom-firehose" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge qcom-firehose <target> <programmer|auto> [--storage auto|emmc|ufs]");
+                eprintln!("usage: antroid-ustasi-bridge qcom-firehose <target> <programmer|auto> [--storage auto|emmc|ufs]");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -564,7 +564,7 @@ fn main() {
         }
         "qcom-flash" => {
             if args.len() < 6 {
-                eprintln!("usage: flashpilot-bridge qcom-flash <target> <programmer|auto> <rawprogram.xml> <fw_dir> [--storage auto|emmc|ufs]");
+                eprintln!("usage: antroid-ustasi-bridge qcom-flash <target> <programmer|auto> <rawprogram.xml> <fw_dir> [--storage auto|emmc|ufs]");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -587,7 +587,7 @@ fn main() {
         }
         "qcom-flash-one" => {
             if args.len() < 7 {
-                eprintln!("usage: flashpilot-bridge qcom-flash-one <target> <partition> <image> <start_sector> <num_sectors> [--no-verify]");
+                eprintln!("usage: antroid-ustasi-bridge qcom-flash-one <target> <partition> <image> <start_sector> <num_sectors> [--no-verify]");
                 exit(2);
             }
             let start: u64 = args[5]
@@ -621,7 +621,7 @@ fn main() {
         "qcom-verify-part" => {
             // qcom-verify-part <target> <partition=file>...
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge qcom-verify-part <target> <partition=file>...");
+                eprintln!("usage: antroid-ustasi-bridge qcom-verify-part <target> <partition=file>...");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -662,7 +662,7 @@ fn main() {
         }
         "mtk-crash-brom" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge mtk-crash-brom <bus:addr>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-crash-brom <bus:addr>");
                 exit(2);
             }
             let loc: Vec<&str> = args[2].split(':').collect();
@@ -683,7 +683,7 @@ fn main() {
         }
         "mtk-brom-exploit" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge mtk-brom-exploit <target> <type> [payload]");
+                eprintln!("usage: antroid-ustasi-bridge mtk-brom-exploit <target> <type> [payload]");
                 exit(2);
             }
             let payload = args.get(4).map(|s| s.as_str());
@@ -692,7 +692,7 @@ fn main() {
         "mtk-detect-extended" => mtk_da::mtk_detect_extended(),
         "mtk-mem-probe" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge mtk-mem-probe <target>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-mem-probe <target>");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -705,14 +705,14 @@ fn main() {
         }
         "mtk-reset" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge mtk-reset <target>");
+                eprintln!("usage: antroid-ustasi-bridge mtk-reset <target>");
                 exit(2);
             }
             mtk::mtk_reset_device_cli(&args[2])
         }
         "qcom-backup" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge qcom-backup <target> <programmer|auto> <out_dir> [--storage auto|emmc|ufs]");
+                eprintln!("usage: antroid-ustasi-bridge qcom-backup <target> <programmer|auto> <out_dir> [--storage auto|emmc|ufs]");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -729,28 +729,28 @@ fn main() {
         }
         "qcom-partitions" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge qcom-partitions <target>");
+                eprintln!("usage: antroid-ustasi-bridge qcom-partitions <target>");
                 exit(2);
             }
             qualcomm::qcom_partitions(&args[2])
         }
         "qcom-reboot" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge qcom-reboot <target> <mode>");
+                eprintln!("usage: antroid-ustasi-bridge qcom-reboot <target> <mode>");
                 exit(2);
             }
             qualcomm::qcom_reboot(&args[2], &args[3])
         }
         "qcom-info" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge qcom-info <target>");
+                eprintln!("usage: antroid-ustasi-bridge qcom-info <target>");
                 exit(2);
             }
             qualcomm::qcom_device_info(&args[2])
         }
         "qcom-frp-reset" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge qcom-frp-reset <target> [--programmer <path|auto>] [--wipe-data] [--storage auto|emmc|ufs]");
+                eprintln!("usage: antroid-ustasi-bridge qcom-frp-reset <target> [--programmer <path|auto>] [--wipe-data] [--storage auto|emmc|ufs]");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -773,14 +773,14 @@ fn main() {
         "spd-detect" => spd::spd_detect_cli(),
         "spd-info" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge spd-info <target>");
+                eprintln!("usage: antroid-ustasi-bridge spd-info <target>");
                 exit(2);
             }
             spd::spd_info_cli(&args[2])
         }
         "spd-format" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge spd-format <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr]");
+                eprintln!("usage: antroid-ustasi-bridge spd-format <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr]");
                 exit(2);
             }
             let fdl1_addr = u32::from_str_radix(&args[4].trim_start_matches("0x"), 16)
@@ -796,7 +796,7 @@ fn main() {
         }
         "spd-frp" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge spd-frp <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr]");
+                eprintln!("usage: antroid-ustasi-bridge spd-frp <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr]");
                 exit(2);
             }
             let fdl1_addr = u32::from_str_radix(&args[4].trim_start_matches("0x"), 16)
@@ -812,7 +812,7 @@ fn main() {
         }
         "spd-backup" => {
             if args.len() < 8 {
-                eprintln!("usage: flashpilot-bridge spd-backup <target> <fdl1> <fdl1_addr> <fdl2> <fdl2_addr> <out_dir>");
+                eprintln!("usage: antroid-ustasi-bridge spd-backup <target> <fdl1> <fdl1_addr> <fdl2> <fdl2_addr> <out_dir>");
                 exit(2);
             }
             let fdl1_addr = u32::from_str_radix(&args[4].trim_start_matches("0x"), 16).unwrap_or(0);
@@ -821,7 +821,7 @@ fn main() {
         }
         "spd-partitions" => {
             if args.len() < 7 {
-                eprintln!("usage: flashpilot-bridge spd-partitions <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr]");
+                eprintln!("usage: antroid-ustasi-bridge spd-partitions <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr]");
                 exit(2);
             }
             let target = args[2].clone();
@@ -837,7 +837,7 @@ fn main() {
         }
         "spd-reset" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge spd-reset <target>");
+                eprintln!("usage: antroid-ustasi-bridge spd-reset <target>");
                 exit(2);
             }
             spd::spd_reset_cli(&args[2])
@@ -845,7 +845,7 @@ fn main() {
         "spd-readback" => {
             // spd-readback <t> <fdl1> <fdl1_addr> <fdl2> [fdl2_addr] <out.pac> [part,part]
             if args.len() < 8 {
-                eprintln!("usage: flashpilot-bridge spd-readback <target> <fdl1> <fdl1_addr> <fdl2> [fdl2_addr] <out.pac> [part,part,...]");
+                eprintln!("usage: antroid-ustasi-bridge spd-readback <target> <fdl1> <fdl1_addr> <fdl2> [fdl2_addr] <out.pac> [part,part,...]");
                 exit(2);
             }
             let target = args[2].clone();
@@ -861,7 +861,7 @@ fn main() {
         "spd-spl-patch" => {
             // spd-spl-patch <t> <fdl1> <a1> <fdl2> [a2] <part> <out.img> [--hint 0xA,0xB]
             if args.len() < 9 {
-                eprintln!("usage: flashpilot-bridge spd-spl-patch <target> <fdl1> <fdl1_addr> <fdl2> [fdl2_addr] <part> <out.img> [--hint 0xADDR,...]");
+                eprintln!("usage: antroid-ustasi-bridge spd-spl-patch <target> <fdl1> <fdl1_addr> <fdl2> [fdl2_addr] <part> <out.img> [--hint 0xADDR,...]");
                 exit(2);
             }
             let target = args[2].clone();
@@ -899,7 +899,7 @@ fn main() {
         "spd-magic-pack" => {
             // spd-magic-pack <in.img> <out.img> [--load-base 0xB5000000] --patch off=word ...
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge spd-magic-pack <in.img> <out.img> [--load-base 0xADDR] --patch 0xOFF=0xWORD [--patch ...]");
+                eprintln!("usage: antroid-ustasi-bridge spd-magic-pack <in.img> <out.img> [--load-base 0xADDR] --patch 0xOFF=0xWORD [--patch ...]");
                 exit(2);
             }
             let in_img = args[2].clone();
@@ -944,7 +944,7 @@ fn main() {
                 return;
             }
             if args.len() < 8 {
-                eprintln!("usage: flashpilot-bridge spd-boot <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr] <recovery|fastboot|normal>");
+                eprintln!("usage: antroid-ustasi-bridge spd-boot <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr] <recovery|fastboot|normal>");
                 exit(2);
             }
             let target = args[2].clone();
@@ -970,7 +970,7 @@ fn main() {
         "spd-flash" => {
             // spd-flash <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr] <part=file>...
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge spd-flash <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr] <part=file>...");
+                eprintln!("usage: antroid-ustasi-bridge spd-flash <target> <fdl1> <fdl1_addr> [fdl2] [fdl2_addr] <part=file>...");
                 exit(2);
             }
             let target = args[2].clone();
@@ -1021,7 +1021,7 @@ fn main() {
             // spd-flash-pac <target> <pac> [--mode flash|frp|backup|erase]
             //                [--out <dir>] [--fdl1-addr 0x..] [--fdl2-addr 0x..] [--no-verify]
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge spd-flash-pac <target> <pac> [--mode flash|frp|backup|erase] [--out <dir>] [--frp-image <img>] [--extra part=file]... [--fdl1-addr 0x..] [--fdl2-addr 0x..] [--no-verify]");
+                eprintln!("usage: antroid-ustasi-bridge spd-flash-pac <target> <pac> [--mode flash|frp|backup|erase] [--out <dir>] [--frp-image <img>] [--extra part=file]... [--fdl1-addr 0x..] [--fdl2-addr 0x..] [--no-verify]");
                 exit(2);
             }
             let target = args[2].clone();
@@ -1098,14 +1098,14 @@ fn main() {
         "flow-list" => flows::flow_list_cli(),
         "flow-run" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge flow-run <key> [serial] [--code CODE] [--partition NAME]");
+                eprintln!("usage: antroid-ustasi-bridge flow-run <key> [serial] [--code CODE] [--partition NAME]");
                 exit(2);
             }
             flows::flow_run_cli(&args[2], &args[3..])
         }
         "adb-shell" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge adb-shell <serial|-> <timeout_ms> <cmd...>");
+                eprintln!("usage: antroid-ustasi-bridge adb-shell <serial|-> <timeout_ms> <cmd...>");
                 exit(2);
             }
             let timeout_ms: u64 = match args[3].parse() {
@@ -1120,7 +1120,7 @@ fn main() {
         "adb-shell-server" => {
             if args.len() < 5 {
                 eprintln!(
-                    "usage: flashpilot-bridge adb-shell-server <serial> <timeout_ms> <cmd...>"
+                    "usage: antroid-ustasi-bridge adb-shell-server <serial> <timeout_ms> <cmd...>"
                 );
                 exit(2);
             }
@@ -1136,7 +1136,7 @@ fn main() {
         "adb-pull" => {
             if args.len() != 6 {
                 eprintln!(
-                    "usage: flashpilot-bridge adb-pull <serial|-> <timeout_ms> <remote> <local>"
+                    "usage: antroid-ustasi-bridge adb-pull <serial|-> <timeout_ms> <remote> <local>"
                 );
                 exit(2);
             }
@@ -1152,7 +1152,7 @@ fn main() {
         "adb-push" => {
             if args.len() != 6 {
                 eprintln!(
-                    "usage: flashpilot-bridge adb-push <serial|-> <timeout_ms> <local> <remote>"
+                    "usage: antroid-ustasi-bridge adb-push <serial|-> <timeout_ms> <local> <remote>"
                 );
                 exit(2);
             }
@@ -1168,56 +1168,56 @@ fn main() {
         "fastboot-devices" => fastboot::fastboot_devices_cli(),
         "pit-parse" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge pit-parse <pit_file>");
+                eprintln!("usage: antroid-ustasi-bridge pit-parse <pit_file>");
                 exit(2);
             }
             pit::parse_cli(&args[2])
         }
         "pit-health" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge pit-health <pit_file>");
+                eprintln!("usage: antroid-ustasi-bridge pit-health <pit_file>");
                 exit(2);
             }
             pit::health_cli(&args[2])
         }
         "pit-model" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge pit-model <pit_file>");
+                eprintln!("usage: antroid-ustasi-bridge pit-model <pit_file>");
                 exit(2);
             }
             pit::model_cli(&args[2])
         }
         "pit-find" => {
             if args.len() != 4 {
-                eprintln!("usage: flashpilot-bridge pit-find <pit_file> <name>");
+                eprintln!("usage: antroid-ustasi-bridge pit-find <pit_file> <name>");
                 exit(2);
             }
             pit::find_cli(&args[2], &args[3])
         }
         "pit-overlaps" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge pit-overlaps <pit_file>");
+                eprintln!("usage: antroid-ustasi-bridge pit-overlaps <pit_file>");
                 exit(2);
             }
             pit::overlaps_cli(&args[2])
         }
         "pac-parse" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge pac-parse <pac_file>");
+                eprintln!("usage: antroid-ustasi-bridge pac-parse <pac_file>");
                 exit(2);
             }
             pac::parse_cli(&args[2])
         }
         "pac-extract" => {
             if args.len() != 4 {
-                eprintln!("usage: flashpilot-bridge pac-extract <pac_file> <out_dir>");
+                eprintln!("usage: antroid-ustasi-bridge pac-extract <pac_file> <out_dir>");
                 exit(2);
             }
             pac::extract_cli(&args[2], &args[3])
         }
         "pac-pack" => {
             if args.len() < 4 || args.len() > 5 {
-                eprintln!("usage: flashpilot-bridge pac-pack <in_dir> <out_pac> [product]");
+                eprintln!("usage: antroid-ustasi-bridge pac-pack <in_dir> <out_pac> [product]");
                 exit(2);
             }
             let product = args.get(4).map(|s| s.as_str()).unwrap_or("");
@@ -1225,7 +1225,7 @@ fn main() {
         }
         "boot-info" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge boot-info <boot_img>");
+                eprintln!("usage: antroid-ustasi-bridge boot-info <boot_img>");
                 exit(2);
             }
             imgtools::boot_info_cli(&args[2])
@@ -1233,7 +1233,7 @@ fn main() {
         "boot-patch-adb" => {
             if args.len() < 4 {
                 eprintln!(
-                    "usage: flashpilot-bridge boot-patch-adb <in.img> <out.img> [--prop-file P]"
+                    "usage: antroid-ustasi-bridge boot-patch-adb <in.img> <out.img> [--prop-file P]"
                 );
                 exit(2);
             }
@@ -1251,7 +1251,7 @@ fn main() {
         }
         "vbmeta-patch" => {
             if args.len() < 4 || args.len() > 5 {
-                eprintln!("usage: flashpilot-bridge vbmeta-patch <in> <out> [flags]");
+                eprintln!("usage: antroid-ustasi-bridge vbmeta-patch <in> <out> [flags]");
                 exit(2);
             }
             let flags: u32 = args
@@ -1265,7 +1265,7 @@ fn main() {
         }
         "fastboot-cmd" => {
             if args.len() < 5 {
-                eprintln!("usage: flashpilot-bridge fastboot-cmd <vid:pid@bus:addr> <timeout_ms> <cmd...>");
+                eprintln!("usage: antroid-ustasi-bridge fastboot-cmd <vid:pid@bus:addr> <timeout_ms> <cmd...>");
                 exit(2);
             }
             let timeout_ms: u64 = match args[3].parse() {
@@ -1279,7 +1279,7 @@ fn main() {
         }
         "usb-config" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge usb-config <target> <config_index>");
+                eprintln!("usage: antroid-ustasi-bridge usb-config <target> <config_index>");
                 exit(2);
             }
             let idx: usize = match args[3].parse() {
@@ -1293,14 +1293,14 @@ fn main() {
         }
         "usb-detach-kernel" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge usb-detach-kernel <target>");
+                eprintln!("usage: antroid-ustasi-bridge usb-detach-kernel <target>");
                 exit(2);
             }
             usb::detach_kernel_drivers(&args[2])
         }
         "at-send" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge at-send <target> <cmd> [timeout_ms]");
+                eprintln!("usage: antroid-ustasi-bridge at-send <target> <cmd> [timeout_ms]");
                 exit(2);
             }
             let timeout_ms = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(3000);
@@ -1309,7 +1309,7 @@ fn main() {
         "at-auto-detect" => at::at_auto_detect(),
         "at-kg-unlock" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge at-kg-unlock <target> [timeout_ms]");
+                eprintln!("usage: antroid-ustasi-bridge at-kg-unlock <target> [timeout_ms]");
                 exit(2);
             }
             let timeout_ms = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(4000);
@@ -1317,7 +1317,7 @@ fn main() {
         }
         "at-fuzz" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge at-fuzz <target> <p1,p2,...> [timeout_ms]");
+                eprintln!("usage: antroid-ustasi-bridge at-fuzz <target> <p1,p2,...> [timeout_ms]");
                 exit(2);
             }
             let timeout_ms = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(2000);
@@ -1325,7 +1325,7 @@ fn main() {
         }
         "at-mdm-disable" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge at-mdm-disable <target> [timeout_ms]");
+                eprintln!("usage: antroid-ustasi-bridge at-mdm-disable <target> [timeout_ms]");
                 exit(2);
             }
             let timeout_ms = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(3500);
@@ -1333,7 +1333,7 @@ fn main() {
         }
         "at-carrier-unlock" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge at-carrier-unlock <target> [timeout_ms]");
+                eprintln!("usage: antroid-ustasi-bridge at-carrier-unlock <target> [timeout_ms]");
                 exit(2);
             }
             let timeout_ms = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(3500);
@@ -1341,21 +1341,21 @@ fn main() {
         }
         "unified-flash" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge unified-flash <target> <image>");
+                eprintln!("usage: antroid-ustasi-bridge unified-flash <target> <image>");
                 exit(2);
             }
             at::unified_flash(&args[2], &args[3])
         }
         "ai-fingerprint" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge ai-fingerprint <target>");
+                eprintln!("usage: antroid-ustasi-bridge ai-fingerprint <target>");
                 exit(2);
             }
             at::ai_fingerprint(&args[2])
         }
         "mtp-info" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge mtp-info <target> [timeout_ms]");
+                eprintln!("usage: antroid-ustasi-bridge mtp-info <target> [timeout_ms]");
                 exit(2);
             }
             let timeout_ms = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(6000);
@@ -1363,42 +1363,42 @@ fn main() {
         }
         "odin-connect" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge odin-connect <target>");
+                eprintln!("usage: antroid-ustasi-bridge odin-connect <target>");
                 exit(2);
             }
             sam_download::odin_connect(&args[2])
         }
         "odin-pit" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge odin-pit <target> [outfile]");
+                eprintln!("usage: antroid-ustasi-bridge odin-pit <target> [outfile]");
                 exit(2);
             }
             sam_download::odin_pit(&args[2], args.get(3).map(|s| s.as_str()))
         }
         "odin-pit-mtk" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge odin-pit-mtk <target> [outfile]");
+                eprintln!("usage: antroid-ustasi-bridge odin-pit-mtk <target> [outfile]");
                 exit(2);
             }
             sam_download::odin_pit_mtk(&args[2], args.get(3).map(|s| s.as_str()))
         }
         "odin-info" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge odin-info <target> <pit_file>");
+                eprintln!("usage: antroid-ustasi-bridge odin-info <target> <pit_file>");
                 exit(2);
             }
             sam_download::odin_info(&args[2], &args[3])
         }
         "odin-model" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge odin-model <target>");
+                eprintln!("usage: antroid-ustasi-bridge odin-model <target>");
                 exit(2);
             }
             sam_download::odin_model(&args[2])
         }
         "odin-flash-tar" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge odin-flash-tar <target> <tar> [--allow-unknown] [--reboot]");
+                eprintln!("usage: antroid-ustasi-bridge odin-flash-tar <target> <tar> [--allow-unknown] [--reboot]");
                 exit(2);
             }
             let allow_unknown = args.iter().any(|a| a == "--allow-unknown");
@@ -1407,7 +1407,7 @@ fn main() {
         }
         "odin-flash" => {
             if args.len() < 6 {
-                eprintln!("usage: flashpilot-bridge odin-flash <target> <pit_file> <partition> <image_file>");
+                eprintln!("usage: antroid-ustasi-bridge odin-flash <target> <pit_file> <partition> <image_file>");
                 exit(2);
             }
             let image = &args[5];
@@ -1415,14 +1415,14 @@ fn main() {
         }
         "odin-send-pit" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge odin-send-pit <target> <pit_file>");
+                eprintln!("usage: antroid-ustasi-bridge odin-send-pit <target> <pit_file>");
                 exit(2);
             }
             sam_download::odin_send_pit(&args[2], &args[3])
         }
         "usb-claim-test" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge usb-claim-test <vid:pid@bus:addr>");
+                eprintln!("usage: antroid-ustasi-bridge usb-claim-test <vid:pid@bus:addr>");
                 exit(2);
             }
             usb::claim_test(&args[2])
@@ -1430,7 +1430,7 @@ fn main() {
         "verify-target" => {
             if args.len() < 4 {
                 eprintln!(
-                    "usage: flashpilot-bridge verify-target <vid:pid@bus:addr|bus:addr> <serial|->"
+                    "usage: antroid-ustasi-bridge verify-target <vid:pid@bus:addr|bus:addr> <serial|->"
                 );
                 eprintln!("  Zero-touch identity check: the stored target must still");
                 eprintln!("  belong to the same device (serial match). A different");
@@ -1441,7 +1441,7 @@ fn main() {
         }
         "usb-reset" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge usb-reset <vid:pid@bus:addr>");
+                eprintln!("usage: antroid-ustasi-bridge usb-reset <vid:pid@bus:addr>");
                 exit(2);
             }
             usb::usb_reset(&args[2])
@@ -1455,7 +1455,7 @@ fn main() {
         "apple-info" => apple::apple_info_cli(),
         "detect-merged" => {
             if args.len() > 3 {
-                eprintln!("usage: flashpilot-bridge detect-merged [--vid 0xXXXX]");
+                eprintln!("usage: antroid-ustasi-bridge detect-merged [--vid 0xXXXX]");
                 exit(2);
             }
             let vid_filter = args
@@ -1471,7 +1471,7 @@ fn main() {
         }
         "resolve-transport" => {
             if args.len() != 3 {
-                eprintln!("usage: flashpilot-bridge resolve-transport <device-key>");
+                eprintln!("usage: antroid-ustasi-bridge resolve-transport <device-key>");
                 exit(2);
             }
             match device::StableDeviceIdentity::parse(&args[2]) {
@@ -1484,14 +1484,14 @@ fn main() {
         }
         "odin-agent" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge odin-agent <target>");
+                eprintln!("usage: antroid-ustasi-bridge odin-agent <target>");
                 exit(2);
             }
             sam_download::odin_agent(&args[2])
         }
         "actions-for" => {
             if args.len() < 3 {
-                eprintln!("usage: flashpilot-bridge actions-for <device-key>");
+                eprintln!("usage: antroid-ustasi-bridge actions-for <device-key>");
                 eprintln!(
                     "  device-key: adb:<serial> | usb:<port-path> | usb:<vid>:<pid>@<bus>:<addr>"
                 );
@@ -1501,7 +1501,7 @@ fn main() {
         }
         "validate-action" => {
             if args.len() < 4 {
-                eprintln!("usage: flashpilot-bridge validate-action <device-key> <action-id>");
+                eprintln!("usage: antroid-ustasi-bridge validate-action <device-key> <action-id>");
                 exit(2);
             }
             (|| -> crate::error::Result<String> {
@@ -1517,7 +1517,7 @@ fn main() {
         }
         "odin-flash-multi" => {
             if args.len() < 6 {
-                eprintln!("usage: flashpilot-bridge odin-flash-multi <target> <pit_file> <reboot:0|1> <part=file> [part=file ...]");
+                eprintln!("usage: antroid-ustasi-bridge odin-flash-multi <target> <pit_file> <reboot:0|1> <part=file> [part=file ...]");
                 exit(2);
             }
             let reboot = args[4] == "1";

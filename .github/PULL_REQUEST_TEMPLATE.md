@@ -17,7 +17,7 @@
 
 ## Test evidence
 
-<!-- Paste `flashpilot-bridge detect` output, logs, or pytest results. -->
+<!-- Paste `antroid-ustasi-bridge detect` output, logs, or pytest results. -->
 
 ## Screenshots (if UI)
 

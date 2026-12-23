@@ -386,7 +386,7 @@ class SpdPageMixin:
         adb_info = QLabel(
             "Reads boot_a via BROM/FDL, patches default.prop (ro.adb.secure=0, "
             "persist.sys.usb.config+=adb) cpio+gunzip round-trip, flashes it "
-            "back and reboots. Stock boot saved to ~/flashpilot/backups/ first."
+            "back and reboots. Stock boot saved to ~/antroid-ustasi/backups/ first."
         )
         adb_info.setWordWrap(True)
         adb_info.setStyleSheet(f"color:{C['dim']}; font-size:11px;")

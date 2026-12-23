@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a self-contained .deb package for FlashPilot.
+# Build a self-contained .deb package for AnTRoid_Ustası.
 #
 # The package bundles a full Python venv (with PyQt6 + segno) so it has no
 # dependency on distro PyQt6 packages - only the matching CPython minor
@@ -24,14 +24,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="$(.venv/bin/python -c "import tomllib,pathlib;print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")"
+VERSION="$(/usr/bin/python3 -c "import tomllib,pathlib;print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")"
 ARCH="$(dpkg --print-architecture 2>/dev/null || echo amd64)"
 PYVER="$(/usr/bin/python3 -c 'import sys;print("%d.%d"%sys.version_info[:2])')"
 PKG="antroid-ustasi_${VERSION}_${ARCH}.deb"
 STAGE="$ROOT/packaging/_stage"
 DIST="$ROOT/build/dist"
 
-echo "== Packaging FlashPilot ${VERSION} (${ARCH}) with bundled venv (cp${PYVER})"
+echo "== Packaging AnTRoid_Ustası ${VERSION} (${ARCH}) with bundled venv (cp${PYVER})"
 
 # 1. Build the Rust bridge (release).
 echo "-- cargo build --release"

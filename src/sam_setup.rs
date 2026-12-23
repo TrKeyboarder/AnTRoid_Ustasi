@@ -55,23 +55,18 @@ fn user_in_group(group: &str) -> bool {
     if std::env::var("USER").map(|u| u == "root").unwrap_or(false) {
         return true;
     }
-    for dir in ["/etc/group"] {
-        let content = read_file(dir);
-        for line in content.lines() {
-            if let Some((_name, rest)) = line.split_once(':') {
-                // group:passwd:gid:members
-                let parts: Vec<&str> = line.split(':').collect();
-                if parts.len() >= 4 && parts[0] == group {
-                    let user = std::env::var("USER").unwrap_or_default();
-                    if parts[3].split(',').any(|m| m == user) {
-                        return true;
-                    }
-                }
-                let _ = rest;
-            }
-        }
-    }
-    false
+    let user = std::env::var("USER").unwrap_or_default();
+    etc_group_contains(&read_file("/etc/group"), group, &user)
+}
+
+/// Pure /etc/group membership check: `group:x:gid:member1,member2` lines.
+fn etc_group_contains(content: &str, group: &str, user: &str) -> bool {
+    content.lines().any(|line| {
+        let parts: Vec<&str> = line.split(':').collect();
+        parts.len() >= 4
+            && parts[0] == group
+            && parts[3].split(',').any(|m| m == user)
+    })
 }
 
 /// Diagnose the flashing setup. `with_apple` adds usbmuxd checks.
@@ -152,15 +147,15 @@ mod tests {
 
     #[test]
     fn user_in_group_parses_etc_group() {
-        // plugdev exists on every Debian/Ubuntu system; root always passes.
-        assert!(
-            user_in_group("plugdev")
-                == (std::env::var("USER").map(|u| u == "root").unwrap_or(false) || {
-                    let content = read_file("/etc/group");
-                    content.lines().any(|l| l.starts_with("plugdev:"))
-                })
-                || user_in_group("plugdev")
-        );
+        // Deterministic: synthetic /etc/group content, no host-state reads
+        // (the old version compared against the runner's real /etc/group
+        // and failed wherever $USER was not actually in plugdev).
+        let content = "root:x:0:\nplugdev:x:46:alice,bob\nsudo:x:27:alice\n";
+        assert!(etc_group_contains(content, "plugdev", "alice"));
+        assert!(etc_group_contains(content, "plugdev", "bob"));
+        assert!(!etc_group_contains(content, "plugdev", "carol"));
+        assert!(!etc_group_contains(content, "video", "alice"));
+        assert!(etc_group_contains(content, "sudo", "alice"));
     }
 
     #[test]

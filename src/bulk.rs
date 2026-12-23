@@ -63,29 +63,8 @@ pub fn bulk_session(target: &str, cmds: &[String]) -> Result<String> {
     // improving stability against stale bus/addr vs vid/pid mismatches.
     // Explicit @bus:addr targets may use ANY vendor (MTK/SPD probing etc.);
     // the 0e8d/1782 stacks need raw bulk access too.
+    let (vid, bus, addr) = parse_bulk_target(target)?;
     let devices = usb::collect_devices(None)?;
-    let wanted: Vec<&str> = target.split('@').collect();
-    if wanted.len() != 2 {
-        return Err(BridgeError::InvalidArgument(
-            "target must be vid:pid@bus:addr".into(),
-        ));
-    }
-    let vid = u16::from_str_radix(wanted[0].split(':').next().unwrap_or(""), 16)
-        .map_err(|e| BridgeError::InvalidArgument(format!("bad vid: {e}")))?;
-    let loc: Vec<&str> = wanted[1].split(':').collect();
-    let (bus, addr): (u8, u8) = match (loc.first(), loc.get(1)) {
-        (Some(b), Some(a)) => (
-            b.parse()
-                .map_err(|e| BridgeError::InvalidArgument(format!("bad bus: {e}")))?,
-            a.parse()
-                .map_err(|e| BridgeError::InvalidArgument(format!("bad addr: {e}")))?,
-        ),
-        _ => {
-            return Err(BridgeError::InvalidArgument(
-                "target must be vid:pid@bus:addr".into(),
-            ))
-        }
-    };
 
     let target_dev = devices
         .iter()
@@ -223,13 +202,10 @@ fn find_bulk_iface<'a>(dev: &'a DeviceInfo) -> Option<&'a InterfaceInfo> {
     })
 }
 
-pub fn bulk_send(target: &str, hex: &str, read_len: usize) -> Result<String> {
-    let bytes = hex_decode(hex)?;
-
-    // Actually use collected Samsung devices to validate target before open.
-    // Explicit @bus:addr targets may use ANY vendor (MTK/SPD probing etc.);
-    // the 0e8d/1782 stacks need raw bulk access too.
-    let devices = usb::collect_devices(None)?;
+/// Parse `vid:pid@bus:addr` — pure, no USB access. Validation runs BEFORE
+/// device enumeration so malformed targets deterministically surface as
+/// InvalidArgument even when the host USB stack cannot enumerate (CI).
+fn parse_bulk_target(target: &str) -> Result<(u16, u8, u8)> {
     let wanted: Vec<&str> = target.split('@').collect();
     if wanted.len() != 2 {
         return Err(BridgeError::InvalidArgument(
@@ -252,6 +228,17 @@ pub fn bulk_send(target: &str, hex: &str, read_len: usize) -> Result<String> {
             ))
         }
     };
+    Ok((vid, bus, addr))
+}
+
+pub fn bulk_send(target: &str, hex: &str, read_len: usize) -> Result<String> {
+    let bytes = hex_decode(hex)?;
+
+    // Actually use collected Samsung devices to validate target before open.
+    // Explicit @bus:addr targets may use ANY vendor (MTK/SPD probing etc.);
+    // the 0e8d/1782 stacks need raw bulk access too.
+    let (vid, bus, addr) = parse_bulk_target(target)?;
+    let devices = usb::collect_devices(None)?;
 
     let target_dev = devices
         .iter()

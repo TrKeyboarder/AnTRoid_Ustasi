@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..common import _experimental_banner, _risk_banner
 from ..theme import C, _btn_danger, _btn_ghost, _btn_primary, _card_qss
 from ..widgets import CollapsibleSection, FlowLayout, SectionTitle
@@ -44,12 +45,12 @@ class SpdPageMixin:
         lay.addWidget(info)
 
         det_row = QHBoxLayout()
-        self.spd_detect_btn = QPushButton("Detect SPD")
+        self.spd_detect_btn = QPushButton(tr("Detect SPD"))
         self.spd_detect_btn.setStyleSheet(_btn_primary())
         self.spd_detect_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_detect_btn.clicked.connect(self._spd_detect)
         det_row.addWidget(self.spd_detect_btn)
-        self.spd_brom_watch_btn = QPushButton("👁 Watch for BROM (3 min)")
+        self.spd_brom_watch_btn = QPushButton(tr("👁 Watch for BROM (3 min)"))
         self.spd_brom_watch_btn.setStyleSheet(_btn_ghost())
         self.spd_brom_watch_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_brom_watch_btn.setToolTip(
@@ -60,7 +61,7 @@ class SpdPageMixin:
         )
         self.spd_brom_watch_btn.clicked.connect(self._spd_brom_watch)
         det_row.addWidget(self.spd_brom_watch_btn)
-        self.spd_status = QLabel("No SPD download device detected")
+        self.spd_status = QLabel(tr("No SPD download device detected"))
         self.spd_status.setStyleSheet(f"color:{C['dim']}; font-size:12px;")
         det_row.addWidget(self.spd_status, 1)
         lay.addLayout(det_row)
@@ -77,7 +78,7 @@ class SpdPageMixin:
         brom_lay = QVBoxLayout(brom_box)
         brom_lay.setContentsMargins(12, 10, 12, 10)
         brom_lay.setSpacing(6)
-        brom_title = QLabel("⚡ BROM FACTORY RESET — IMMEDIATE (FIRST)")
+        brom_title = QLabel(tr("⚡ BROM FACTORY RESET — IMMEDIATE (FIRST)"))
         brom_title.setStyleSheet(f"color:#c4b5fd; font-weight:800; font-size:11px; letter-spacing:0.6px;")
         brom_lay.addWidget(brom_title)
         brom_info = QLabel(
@@ -90,7 +91,7 @@ class SpdPageMixin:
         brom_lay.addWidget(brom_info)
         brom_btn_row = QHBoxLayout()
         brom_btn_row.setSpacing(10)
-        self.spd_brom_factory_btn = QPushButton("⚡ Factory Reset (BROM) — 1-Click")
+        self.spd_brom_factory_btn = QPushButton(tr("⚡ Factory Reset (BROM) — 1-Click"))
         self.spd_brom_factory_btn.setStyleSheet(_btn_primary())
         self.spd_brom_factory_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_brom_factory_btn.setToolTip(
@@ -101,10 +102,10 @@ class SpdPageMixin:
         self.spd_brom_factory_btn.clicked.connect(self._spd_brom_factory_reset)
         self._gate_button(self.spd_brom_factory_btn, command="spd-format")
         brom_btn_row.addWidget(self.spd_brom_factory_btn)
-        self.spd_brom_auto_check = QCheckBox("Auto-run when BROM caught")
+        self.spd_brom_auto_check = QCheckBox(tr("Auto-run when BROM caught"))
         self.spd_brom_auto_check.setChecked(False)
         self.spd_brom_auto_check.setStyleSheet(f"QCheckBox {{ color:{C['dim']}; font-size:11px; }}")
-        self.spd_brom_auto_check.setToolTip("If checked, Format will fire automatically the instant BROM is caught — no extra click.")
+        self.spd_brom_auto_check.setToolTip(tr("If checked, Format will fire automatically the instant BROM is caught — no extra click."))
         brom_btn_row.addWidget(self.spd_brom_auto_check)
         brom_btn_row.addStretch(1)
         brom_lay.addLayout(brom_btn_row)
@@ -131,7 +132,7 @@ class SpdPageMixin:
                 f" QLineEdit:hover {{ border:1px solid {C['border_hi']}; }}"
                 f" QLineEdit:focus {{ border:1px solid {C['accent']}; }}"
             )
-            btn = QPushButton("Browse...")
+            btn = QPushButton(tr("Browse..."))
             btn.setStyleSheet(_btn_ghost())
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setFixedWidth(90)
@@ -147,9 +148,9 @@ class SpdPageMixin:
         # FDL base addresses (hex)
         base_row = QHBoxLayout()
         self.spd_fdl1_addr = QLineEdit("0x40004000")
-        self.spd_fdl1_addr.setToolTip("FDL1 base address for your chip")
+        self.spd_fdl1_addr.setToolTip(tr("FDL1 base address for your chip"))
         self.spd_fdl2_addr = QLineEdit("0x14000000")
-        self.spd_fdl2_addr.setToolTip("FDL2 base address for your chip")
+        self.spd_fdl2_addr.setToolTip(tr("FDL2 base address for your chip"))
         for edit in (self.spd_fdl1_addr, self.spd_fdl2_addr):
             edit.setStyleSheet(
                 f"QLineEdit {{ background:{C['inset']}; border:1px solid {C['border']};"
@@ -157,9 +158,9 @@ class SpdPageMixin:
                 f" selection-background-color:{C['accent']}; }}"
                 f" QLineEdit:hover {{ border:1px solid {C['border_hi']}; }}"
             )
-        base_row.addWidget(QLabel("FDL1 base"))
+        base_row.addWidget(QLabel(tr("FDL1 base")))
         base_row.addWidget(self.spd_fdl1_addr, 1)
-        base_row.addWidget(QLabel("FDL2 base"))
+        base_row.addWidget(QLabel(tr("FDL2 base")))
         base_row.addWidget(self.spd_fdl2_addr, 1)
         lay.addLayout(base_row)
 
@@ -200,12 +201,12 @@ class SpdPageMixin:
             }.get(label))
             acts_row2.addWidget(b)
         acts_row2.addStretch(1)
-        self.spd_stop_btn = QPushButton("Stop")
+        self.spd_stop_btn = QPushButton(tr("Stop"))
         self.spd_stop_btn.setEnabled(False)
         self.spd_stop_btn.setStyleSheet(_btn_danger())
         self.spd_stop_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_stop_btn.clicked.connect(self._spd_stop)
-        self.spd_stop_btn.setToolTip("Cancel the running SPD operation")
+        self.spd_stop_btn.setToolTip(tr("Cancel the running SPD operation"))
         acts_row2.addWidget(self.spd_stop_btn)
         self.spd_stop_btn.setVisible(False)
         acts.addLayout(acts_row2)
@@ -247,13 +248,13 @@ class SpdPageMixin:
         adv_lay.setContentsMargins(12, 8, 12, 10)
         adv_lay.setSpacing(6)
 
-        _adv_title = QLabel("MAGIC64 — SIGNATURE-PRESERVING RUNTIME PATCH (FUSED SoC)")
+        _adv_title = QLabel(tr("MAGIC64 — SIGNATURE-PRESERVING RUNTIME PATCH (FUSED SoC)"))
         _adv_title.setStyleSheet(f"color:{C['accent_hi']}; font-weight:800; font-size:11px;")
         adv_lay.addWidget(_adv_title)
 
         # stock image row
         stock_row = QHBoxLayout()
-        stock_lbl = QLabel("Stock image")
+        stock_lbl = QLabel(tr("Stock image"))
         stock_lbl.setStyleSheet(f"color:{C['dim']}; font-weight:600; min-width:90px;")
         stock_row.addWidget(stock_lbl)
         self.spd_magic_stock = QLineEdit()
@@ -266,7 +267,7 @@ class SpdPageMixin:
             f" QLineEdit:focus {{ border:1px solid {C['accent']}; }}"
         )
         stock_row.addWidget(self.spd_magic_stock, 1)
-        stock_btn = QPushButton("Browse...")
+        stock_btn = QPushButton(tr("Browse..."))
         stock_btn.setStyleSheet(_btn_ghost())
         stock_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         stock_btn.setFixedWidth(90)
@@ -295,7 +296,7 @@ class SpdPageMixin:
 
         # patches row
         patch_row = QHBoxLayout()
-        patch_lbl = QLabel("Patches")
+        patch_lbl = QLabel(tr("Patches"))
         patch_lbl.setStyleSheet(f"color:{C['dim']}; font-weight:600; min-width:90px;")
         patch_row.addWidget(patch_lbl)
         self.spd_magic_patches = QLineEdit()
@@ -319,7 +320,7 @@ class SpdPageMixin:
 
         # load base row
         lb_row = QHBoxLayout()
-        lb_lbl = QLabel("Load base")
+        lb_lbl = QLabel(tr("Load base"))
         lb_lbl.setStyleSheet(f"color:{C['dim']}; font-weight:600; min-width:90px;")
         lb_row.addWidget(lb_lbl)
         self.spd_magic_load_base = QLineEdit("0xB5000000")
@@ -339,7 +340,7 @@ class SpdPageMixin:
 
         # actions row
         mpb_row = QHBoxLayout()
-        self.spd_magic_pack_btn = QPushButton("🪄 Pack (no flash)")
+        self.spd_magic_pack_btn = QPushButton(tr("🪄 Pack (no flash)"))
         self.spd_magic_pack_btn.setStyleSheet(_btn_primary())
         self.spd_magic_pack_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_magic_pack_btn.setToolTip(
@@ -350,7 +351,7 @@ class SpdPageMixin:
         self.spd_magic_pack_btn.clicked.connect(self._spd_magic_pack)
         mpb_row.addWidget(self.spd_magic_pack_btn)
 
-        self.spd_magic_flash_btn = QPushButton("Flash Packed Image")
+        self.spd_magic_flash_btn = QPushButton(tr("Flash Packed Image"))
         self.spd_magic_flash_btn.setStyleSheet(_btn_ghost())
         self.spd_magic_flash_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_magic_flash_btn.setToolTip(
@@ -382,7 +383,7 @@ class SpdPageMixin:
         adb_lay = QVBoxLayout(adb_box)
         adb_lay.setContentsMargins(12, 8, 12, 10)
         adb_lay.setSpacing(6)
-        adb_lay.addWidget(QLabel("ENABLE ADB — BOOT PATCH (NO ROOT NEEDED)"))
+        adb_lay.addWidget(QLabel(tr("ENABLE ADB — BOOT PATCH (NO ROOT NEEDED)")))
         adb_info = QLabel(
             "Reads boot_a via BROM/FDL, patches default.prop (ro.adb.secure=0, "
             "persist.sys.usb.config+=adb) cpio+gunzip round-trip, flashes it "
@@ -400,10 +401,10 @@ class SpdPageMixin:
             f"QComboBox {{ background:{C['inset']}; border:1px solid {C['border']};"
             f" border-radius:8px; padding:6px; color:{C['text']}; }}"
         )
-        adb_row.addWidget(QLabel("Part"))
+        adb_row.addWidget(QLabel(tr("Part")))
         adb_row.addWidget(self.spd_adb_part)
         adb_row.addStretch(1)
-        self.spd_adb_btn = QPushButton("🔓 Enable ADB (boot patch)")
+        self.spd_adb_btn = QPushButton(tr("🔓 Enable ADB (boot patch)"))
         self.spd_adb_btn.setStyleSheet(_btn_primary())
         self.spd_adb_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.spd_adb_btn.clicked.connect(self._spd_enable_adb)
@@ -426,9 +427,9 @@ class SpdPageMixin:
             f" QLineEdit:hover {{ border:1px solid {C['border_hi']}; }}"
         )
         fw_row = QHBoxLayout()
-        fw_row.addWidget(QLabel("Firmware dir"), 0)
+        fw_row.addWidget(QLabel(tr("Firmware dir")), 0)
         fw_row.addWidget(self.spd_fw_dir, 1)
-        fw_btn = QPushButton("Browse...")
+        fw_btn = QPushButton(tr("Browse..."))
         fw_btn.setStyleSheet(_btn_ghost())
         fw_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         fw_btn.clicked.connect(self._spd_browse_dir)

@@ -25,6 +25,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from .i18n import tr
 from .widgets.action_row import ActionRow
 
 
@@ -258,7 +259,7 @@ def build_brand_page(win, key):
     lv = QVBoxLayout(list_col)
     lv.setContentsMargins(0, 0, 0, 0)
     lv.setSpacing(6)
-    lhead = QLabel("SUPPORTED DEVICES")
+    lhead = QLabel(tr("SUPPORTED DEVICES"))
     lhead.setStyleSheet(f"color:{C['dim']}; font-size:11px; font-weight:800; letter-spacing:1px;")
     lv.addWidget(lhead)
     lscroll = QScrollArea()
@@ -352,7 +353,7 @@ def _build_model_page(win, brand, m, back):
 
     top = _HL()
     if back is not None:
-        back_btn = QPushButton("← Back")
+        back_btn = QPushButton(tr("← Back"))
         back_btn.setStyleSheet(_btn_ghost())
         back_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         back_btn.setFixedWidth(90)
@@ -572,7 +573,7 @@ def _build_model_page(win, brand, m, back):
         f"color:{C['experimental_hi']}; font-size:11px; font-weight:800; letter-spacing:1px;"
     )
     fl.addWidget(fh)
-    fb = QPushButton("  ⬆  Open Flash workbench (SPD/MTK tab)")
+    fb = QPushButton(tr("  ⬆  Open Flash workbench (SPD/MTK tab)"))
     fb.setCursor(Qt.CursorShape.PointingHandCursor)
     fb.setStyleSheet(
         "QPushButton { color:#fff; background: qlineargradient(x1:0,y1:0,x2:1,y2:0,"
@@ -1121,7 +1122,7 @@ def build_easylogin_hub_page(win):
     v = QVBoxLayout(page)
     v.setContentsMargins(10, 8, 10, 8)
     v.setSpacing(10)
-    head = QLabel("📷  Easy Login — QR provisioning")
+    head = QLabel(tr("📷  Easy Login — QR provisioning"))
     head.setStyleSheet(f"color:{C['text']}; font-size:15px; font-weight:800;")
     v.addWidget(head)
     sub = QLabel(

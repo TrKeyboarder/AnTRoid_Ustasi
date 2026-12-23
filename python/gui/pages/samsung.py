@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..animations import ShimmerBar
 from ..common import _experimental_banner, _risk_banner
 from ..theme import C, _btn_danger, _btn_ghost, _btn_primary, _card_qss
@@ -35,19 +36,19 @@ class SamsungPageMixin:
 
         top_row = QHBoxLayout()
         top_row.setSpacing(10)
-        self.info_btn = QPushButton("Get Device Info")
+        self.info_btn = QPushButton(tr("Get Device Info"))
         self.info_btn.setStyleSheet(_btn_ghost())
         self.info_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.info_btn.clicked.connect(self.refresh_device)
-        self.info_btn.setToolTip("Scan the bus and print full device info to the console")
+        self.info_btn.setToolTip(tr("Scan the bus and print full device info to the console"))
         top_row.addWidget(self.info_btn)
         top_row.addStretch(1)
-        self.stop_btn = QPushButton("Stop")
+        self.stop_btn = QPushButton(tr("Stop"))
         self.stop_btn.setEnabled(False)
         self.stop_btn.setStyleSheet(_btn_danger())
         self.stop_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.stop_btn.clicked.connect(self.on_stop)
-        self.stop_btn.setToolTip("Cancel the running operation")
+        self.stop_btn.setToolTip(tr("Cancel the running operation"))
         top_row.addWidget(self.stop_btn)
         # Legacy per-chip Stop hidden — global STOP in titlebar is the single entry point
         self.stop_btn.setVisible(False)
@@ -221,7 +222,7 @@ class SamsungPageMixin:
         self.shimmer.setVisible(False)
         lay.addWidget(self.shimmer)
 
-        self.status = QLabel("Ready")
+        self.status = QLabel(tr("Ready"))
         self.status.setStyleSheet(f"color:{C['dim']}; font-size:12px;")
         lay.addWidget(self.status)
 
@@ -283,7 +284,7 @@ class SamsungPageMixin:
             edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             edit.setStyleSheet(f"QLineEdit {{ background: {C['inset']}; border: 1px solid {C['border']}; border-radius: 6px; padding: 4px 8px; color: {C['text']}; selection-background-color: {C['accent']}; }} QLineEdit:hover {{ border: 1px solid {C['border_hi']}; }} QLineEdit:focus {{ border: 1px solid {C['accent']}; }}")
             hl.addWidget(edit, 1)
-            btn = QPushButton("Browse")
+            btn = QPushButton(tr("Browse"))
             btn.setStyleSheet(_btn_ghost())
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setFixedWidth(66)
@@ -306,20 +307,20 @@ class SamsungPageMixin:
 
         run_row = QHBoxLayout()
         run_row.setSpacing(8)
-        self.flash_btn = QPushButton("Flash Firmware")
+        self.flash_btn = QPushButton(tr("Flash Firmware"))
         self.flash_btn.setStyleSheet(_btn_primary())
         self.flash_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.flash_btn.setToolTip(
-            "Flash the selected AP/BL/CP/CSC/USERDATA firmware (odin4)"
+            tr("Flash the selected AP/BL/CP/CSC/USERDATA firmware (odin4)")
         )
         self.flash_btn.clicked.connect(self._on_flash_slots)
         self._gate_button(self.flash_btn, job="Flash Firmware", mode="Download mode")
         run_row.addWidget(self.flash_btn)
-        self.check_tar_btn = QPushButton("Check archive")
+        self.check_tar_btn = QPushButton(tr("Check archive"))
         self.check_tar_btn.setStyleSheet(_btn_ghost())
         self.check_tar_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.check_tar_btn.setToolTip(
-            "Validate the firmware archive / PIT with odin4 --check-only (no write)"
+            tr("Validate the firmware archive / PIT with odin4 --check-only (no write)")
         )
         self.check_tar_btn.clicked.connect(
             lambda: self._run_ops_flow(
@@ -351,7 +352,7 @@ class SamsungPageMixin:
         opt_lay.setSpacing(6)
 
         opt_row = FlowLayout(spacing=8)
-        self.allow_unknown_cb = QCheckBox("Allow unknown partitions (bypass PIT check, --allow-unknown)")
+        self.allow_unknown_cb = QCheckBox(tr("Allow unknown partitions (bypass PIT check, --allow-unknown)"))
         self.allow_unknown_cb.setChecked(False)
         self.allow_unknown_cb.setToolTip(
             "OFF by default (safety). Lets odin4 skip archive entries that have no match\n"
@@ -364,7 +365,7 @@ class SamsungPageMixin:
             f" QCheckBox::indicator {{ width:14px; height:14px; }}"
         )
         opt_row.addWidget(self.allow_unknown_cb)
-        self.auto_reboot_cb = QCheckBox("Auto-reboot after flash (--reboot)")
+        self.auto_reboot_cb = QCheckBox(tr("Auto-reboot after flash (--reboot)"))
         self.auto_reboot_cb.setChecked(False)
         self.auto_reboot_cb.setToolTip(
             "OFF by default (safety). Lets odin4 reboot the phone as soon as the flash\n"
@@ -380,7 +381,7 @@ class SamsungPageMixin:
 
         # Advanced options row 2 - always-work repair steps
         opt_row2 = FlowLayout(spacing=8)
-        self.erase_nv_cb = QCheckBox("Erase NVRAM/NVDATA (zero-fill nv* partitions)")
+        self.erase_nv_cb = QCheckBox(tr("Erase NVRAM/NVDATA (zero-fill nv* partitions)"))
         self.erase_nv_cb.setChecked(False)
         self.erase_nv_cb.setToolTip(
             "OFF by default (safety - wipes network calibration). After the flash,\n"
@@ -394,7 +395,7 @@ class SamsungPageMixin:
             f" QCheckBox::indicator {{ width:14px; height:14px; }}"
         )
         opt_row2.addWidget(self.erase_nv_cb)
-        self.check_only_cb = QCheckBox("Validate archives first (--check-only)")
+        self.check_only_cb = QCheckBox(tr("Validate archives first (--check-only)"))
         self.check_only_cb.setChecked(False)
         self.check_only_cb.setToolTip(
             "Run odin4 --check-only over every selected archive BEFORE flashing.\n"
@@ -406,7 +407,7 @@ class SamsungPageMixin:
             f" QCheckBox::indicator {{ width:14px; height:14px; }}"
         )
         opt_row2.addWidget(self.check_only_cb)
-        self.redownload_cb = QCheckBox("Re-download after flash (--redownload)")
+        self.redownload_cb = QCheckBox(tr("Re-download after flash (--redownload)"))
         self.redownload_cb.setChecked(False)
         self.redownload_cb.setToolTip(
             "After flashing, odin4 sends the Redownload command so the phone re-enters\n"
@@ -419,7 +420,7 @@ class SamsungPageMixin:
             f" QCheckBox::indicator {{ width:14px; height:14px; }}"
         )
         opt_row2.addWidget(self.redownload_cb)
-        self.verbose_cb = QCheckBox("Verbose logging (--verbose)")
+        self.verbose_cb = QCheckBox(tr("Verbose logging (--verbose)"))
         self.verbose_cb.setChecked(False)
         self.verbose_cb.setToolTip(
             "Pass --verbose to odin4 so the console shows detailed per-partition\n"
@@ -442,7 +443,7 @@ class SamsungPageMixin:
 
         # BL downgrade override row (native multi-partition flash gate)
         opt_row3 = FlowLayout(spacing=8)
-        self.skip_efs_cb = QCheckBox("Skip EFS backup requirement (ODIN4_SKIP_BACKUP=1)")
+        self.skip_efs_cb = QCheckBox(tr("Skip EFS backup requirement (ODIN4_SKIP_BACKUP=1)"))
         self.skip_efs_cb.setChecked(False)
         self.skip_efs_cb.setToolTip(
             "OFF by default (safety). The flash refuses to run without a recent\n"
@@ -455,7 +456,7 @@ class SamsungPageMixin:
             f" QCheckBox::indicator {{ width:14px; height:14px; }}"
         )
         opt_row3.addWidget(self.skip_efs_cb)
-        self.engine_native_cb = QCheckBox("Use native engine (recommended)")
+        self.engine_native_cb = QCheckBox(tr("Use native engine (recommended)"))
         self.engine_native_cb.setChecked(True)
         self.engine_native_cb.setToolTip(
             "ON  = FlashPilot's own single-session Rust writer.\n"
@@ -468,7 +469,7 @@ class SamsungPageMixin:
             f" QCheckBox::indicator {{ width:14px; height:14px; }}"
         )
         opt_row3.addWidget(self.engine_native_cb)
-        self.force_bl_cb = QCheckBox("Allow BL revision downgrade (ODIN4_FORCE_BL=1)")
+        self.force_bl_cb = QCheckBox(tr("Allow BL revision downgrade (ODIN4_FORCE_BL=1)"))
         self.force_bl_cb.setChecked(False)
         self.force_bl_cb.setToolTip(
             "OFF by default (safety). Lets the native multi-partition flash write a\n"
@@ -485,7 +486,7 @@ class SamsungPageMixin:
 
         # vbmeta auto-patch toggle
         opt_row4 = FlowLayout(spacing=8)
-        self.vbmeta_patch_cb = QCheckBox("Auto-patch vbmeta (disable AVB verification)")
+        self.vbmeta_patch_cb = QCheckBox(tr("Auto-patch vbmeta (disable AVB verification)"))
         self.vbmeta_patch_cb.setChecked(True)
         self.vbmeta_patch_cb.setToolTip(
             "When ON, extracts vbmeta from AP firmware, patches it to disable\n"
@@ -564,12 +565,12 @@ class SamsungPageMixin:
 
         # single partition + image -> one row
         p_row = QHBoxLayout()
-        p_label = QLabel("Single")
+        p_label = QLabel(tr("Single"))
         p_label.setStyleSheet(f"color: {C['accent_hi']}; font-weight: 800; min-width: 52px; font-size: 11px;")
         p_row.addWidget(p_label)
         p_row.addWidget(self.partition_edit, 1)
         p_row.addWidget(self.image_edit, 1)
-        img_btn = QPushButton("Browse...")
+        img_btn = QPushButton(tr("Browse..."))
         img_btn.setStyleSheet(_btn_ghost())
         img_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         img_btn.setFixedWidth(80)
@@ -585,7 +586,7 @@ class SamsungPageMixin:
 
         # sales code -> one row
         sc_row = QHBoxLayout()
-        sc_label = QLabel("Sales Code")
+        sc_label = QLabel(tr("Sales Code"))
         sc_label.setStyleSheet(f"color: {C['accent_hi']}; font-weight: 800; min-width: 70px; font-size: 11px;")
         sc_row.addWidget(sc_label)
         sc_row.addWidget(self.sales_code_edit, 1)
@@ -599,7 +600,7 @@ class SamsungPageMixin:
 
         # multi-partition specs -> one row
         ms_row = QHBoxLayout()
-        ms_label = QLabel("Flash specs")
+        ms_label = QLabel(tr("Flash specs"))
         ms_label.setStyleSheet(f"color: {C['accent_hi']}; font-weight: 800; min-width: 70px; font-size: 11px;")
         ms_row.addWidget(ms_label)
         ms_row.addWidget(self.flash_specs_edit, 1)
@@ -613,11 +614,11 @@ class SamsungPageMixin:
 
 # pit -> one row
         pit_row = QHBoxLayout()
-        pit_label = QLabel("PIT file")
+        pit_label = QLabel(tr("PIT file"))
         pit_label.setStyleSheet(f"color: {C['accent_hi']}; font-weight: 800; min-width: 70px; font-size: 11px;")
         pit_row.addWidget(pit_label)
         pit_row.addWidget(self.pit_file_edit, 1)
-        pit_btn = QPushButton("Browse...")
+        pit_btn = QPushButton(tr("Browse..."))
         pit_btn.setStyleSheet(_btn_ghost())
         pit_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         pit_btn.setFixedWidth(80)
@@ -632,7 +633,7 @@ class SamsungPageMixin:
 
         # vbmeta -> one row
         vb_row = QHBoxLayout()
-        vb_label = QLabel("vbmeta")
+        vb_label = QLabel(tr("vbmeta"))
         vb_label.setStyleSheet(f"color: {C['accent_hi']}; font-weight: 800; min-width: 70px; font-size: 11px;")
         vb_row.addWidget(vb_label)
         self.vbmeta_edit = QLineEdit()
@@ -641,7 +642,7 @@ class SamsungPageMixin:
         self.vbmeta_edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.vbmeta_edit.setStyleSheet(f"QLineEdit {{ background: {C['inset']}; border: 1px solid {C['border']}; border-radius: 8px; padding: 6px 10px; color: {C['text']}; selection-background-color: {C['accent']}; }} QLineEdit:hover {{ border: 1px solid {C['border_hi']}; }} QLineEdit:focus {{ border: 1px solid {C['accent']}; }}")
         vb_row.addWidget(self.vbmeta_edit, 1)
-        vb_img_btn = QPushButton("Browse...")
+        vb_img_btn = QPushButton(tr("Browse..."))
         vb_img_btn.setStyleSheet(_btn_ghost())
         vb_img_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         vb_img_btn.setFixedWidth(80)

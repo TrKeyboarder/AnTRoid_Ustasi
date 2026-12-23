@@ -12,6 +12,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..theme import C, _btn_ghost, _btn_primary, _card_qss
 from ..widgets import SectionTitle
 from ...core import core
@@ -61,13 +62,13 @@ class QuickPageMixin:
         hv.addWidget(xos_info)
 
         xos_row = QHBoxLayout()
-        codes_btn = QPushButton("📋 Secret Codes Reference")
+        codes_btn = QPushButton(tr("📋 Secret Codes Reference"))
         codes_btn.setStyleSheet(_btn_ghost())
         codes_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        codes_btn.setToolTip("Full code table for Transsion/XOS devices")
+        codes_btn.setToolTip(tr("Full code table for Transsion/XOS devices"))
         codes_btn.clicked.connect(self._show_secret_codes)
         xos_row.addWidget(codes_btn)
-        triage_btn = QPushButton("🔎 ADB Triage")
+        triage_btn = QPushButton(tr("🔎 ADB Triage"))
         triage_btn.setStyleSheet(_btn_primary())
         triage_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         triage_btn.setToolTip(
@@ -93,7 +94,7 @@ class QuickPageMixin:
         hv.addWidget(pit_info)
 
         pit_btn_row = QHBoxLayout()
-        self._pit_fetch_btn = QPushButton("Fetch & Verify PIT")
+        self._pit_fetch_btn = QPushButton(tr("Fetch & Verify PIT"))
         self._pit_fetch_btn.setStyleSheet(_btn_primary())
         self._pit_fetch_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._pit_fetch_btn.setToolTip(
@@ -142,7 +143,7 @@ class QuickPageMixin:
             f" border-radius:8px; padding:6px 10px; color:{C['text']}; }}"
         )
         nf_row.addWidget(self._nf_tar_edit, 1)
-        nf_browse = QPushButton("Browse...")
+        nf_browse = QPushButton(tr("Browse..."))
         nf_browse.setStyleSheet(_btn_ghost())
         nf_browse.setCursor(Qt.CursorShape.PointingHandCursor)
         nf_browse.setFixedWidth(90)
@@ -150,7 +151,7 @@ class QuickPageMixin:
         nf_row.addWidget(nf_browse)
         hv.addLayout(nf_row)
 
-        self._nf_patch_cb = QCheckBox("Patch vbmeta - disable AVB verification")
+        self._nf_patch_cb = QCheckBox(tr("Patch vbmeta - disable AVB verification"))
         self._nf_patch_cb.setChecked(True)
         self._nf_patch_cb.setToolTip(
             "Rewrites the archive's vbmeta flags to 0x03 so mixed-version\n"
@@ -164,7 +165,7 @@ class QuickPageMixin:
         hv.addWidget(self._nf_patch_cb)
 
         nf_btn_row = QHBoxLayout()
-        self._nf_flash_btn = QPushButton("⚡ Flash Archive Now")
+        self._nf_flash_btn = QPushButton(tr("⚡ Flash Archive Now"))
         self._nf_flash_btn.setStyleSheet(_btn_primary())
         self._nf_flash_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._nf_flash_btn.clicked.connect(self._native_flash_clicked)
@@ -177,10 +178,10 @@ class QuickPageMixin:
         hv.addWidget(SectionTitle("FACTORY RESET"))
         fr_row = QHBoxLayout()
         fr_row.setSpacing(8)
-        fr_btn = QPushButton("Factory reset")
+        fr_btn = QPushButton(tr("Factory reset"))
         fr_btn.setStyleSheet(_btn_primary())
         fr_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        fr_btn.setToolTip("ADB wipe /data when authorized, else guided recovery reset")
+        fr_btn.setToolTip(tr("ADB wipe /data when authorized, else guided recovery reset"))
         fr_btn.clicked.connect(
             lambda: self._confirm_overlay(
                 "Factory Reset",
@@ -206,11 +207,11 @@ class QuickPageMixin:
         self._add_job_flows(hv, ["Reboot"], modes=["ADB"])
         sw_row = QHBoxLayout()
         sw_row.setSpacing(8)
-        sw_btn = QPushButton("Setup wizard bypass")
+        sw_btn = QPushButton(tr("Setup wizard bypass"))
         sw_btn.setStyleSheet(_btn_ghost())
         sw_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         sw_btn.setToolTip(
-            "Classic ADB bypass for older Android (7-8) stuck on the setup wizard"
+            tr("Classic ADB bypass for older Android (7-8) stuck on the setup wizard")
         )
         sw_btn.clicked.connect(
             lambda: self._run_ops_flow(

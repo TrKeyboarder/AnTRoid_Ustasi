@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..theme import C, _btn_ghost, _btn_primary, _card_qss
 from ..widgets import CollapsibleSection, MetricCard, SamsungSubTabs, SectionTitle
 
@@ -37,7 +38,7 @@ class GeneralPageMixin:
         lay.addWidget(info)
 
         status_row = QHBoxLayout()
-        self.batt_status = QLabel("No device probed yet")
+        self.batt_status = QLabel(tr("No device probed yet"))
         self.batt_status.setStyleSheet(f"color:{C['dim']}; font-size:12px;")
         status_row.addWidget(self.batt_status, 1)
         lay.addLayout(status_row)
@@ -184,7 +185,7 @@ class GeneralPageMixin:
         lay.addLayout(net_grid)
 
         status_row = QHBoxLayout()
-        self.net_status = QLabel("Live diagnostics update while a device is connected")
+        self.net_status = QLabel(tr("Live diagnostics update while a device is connected"))
         self.net_status.setStyleSheet(f"color:{C['dim']}; font-size:11px;")
         status_row.addWidget(self.net_status, 1)
         lay.addLayout(status_row)

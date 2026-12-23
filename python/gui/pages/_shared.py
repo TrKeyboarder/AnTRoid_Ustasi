@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..common import _DESTRUCTIVE_CONFIRM, _EXPERIMENTAL_FLOW_MAP
 from ..flow_meta import risk_for, route_for
 from ..theme import C, _btn_ghost
@@ -34,13 +35,13 @@ class FlowRenderMixin:
         window, whose dropdown offers TestDPC (the default QR) plus the two
         optional DPCs (Google Device Policy, FlashPilot). Shown on every MDM
         surface (chip benches + Samsung) so the operator always finds it."""
-        header = QLabel("QR PROVISIONING")
+        header = QLabel(tr("QR PROVISIONING"))
         header.setStyleSheet(
             f"color:{C['mute']}; font-size:11px; font-weight:800;"
             f" letter-spacing:1px; margin-top:4px;"
         )
         parent_layout.addWidget(header)
-        b = QPushButton("📷  QR Provision")
+        b = QPushButton(tr("📷  QR Provision"))
         b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         b.setAutoDefault(False)
         b.setDefault(False)

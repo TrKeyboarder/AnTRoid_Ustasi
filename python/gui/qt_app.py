@@ -95,6 +95,7 @@ from .theme import (  # noqa: F401
     _btn_primary, _card_qss, _btn_ghost, _btn_danger, _console_qss,
     _splitter_qss, _parse_version, _display_version, _is_beta_version,
 )
+from .i18n import tr  # noqa: F401
 from .animations import (  # noqa: F401
     Motion, _draw_computer, _draw_phone, _draw_logo,
     StatusOrb, ConnectionScene, AccentStrip, ShimmerBar,
@@ -1210,7 +1211,7 @@ class SplashScreen(QWidget):
         p.drawText(
             QRectF(0, 208, w, 24),
             Qt.AlignmentFlag.AlignCenter,
-            "Professional Flashing Tool",
+            tr("Professional Flashing Tool"),
         )
 
         # Premium tagline
@@ -1219,7 +1220,7 @@ class SplashScreen(QWidget):
         p.drawText(
             QRectF(0, 235, w, 22),
             Qt.AlignmentFlag.AlignCenter,
-            "FRP  ·  FLASHING  ·  MTK  ·  QUALCOMM  ·  SPD",
+            tr("FRP  ·  FLASHING  ·  MTK  ·  QUALCOMM  ·  SPD"),
         )
 
         # Premium segmented progress bar with glow
@@ -1632,7 +1633,7 @@ class FlashPilotWindow(
             f"color:{C['text']}; font-size:16px; font-weight:800; letter-spacing:1.5px;"
             + (" color: #fbbf24;" if _is_beta_tb else "")
         )
-        sub = QLabel("FRP bypass · screen lock · download mode & ADB tooling"
+        sub = QLabel(tr("FRP bypass · screen lock · download mode & ADB tooling")
                      + ("  •  BETA build" if _is_beta_tb else ""))
         sub.setStyleSheet(
             f"color:{C['mute']}; font-size:10px;"
@@ -1654,13 +1655,13 @@ class FlashPilotWindow(
             "QPushButton:disabled { color: #64748b; background: #1e293b; border-color: #334155; }"
         )
         self.global_stop_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.global_stop_btn.setToolTip("Stop any running operation (Ctrl+Esc) — works for Samsung/MTK/Qualcomm/SPD")
+        self.global_stop_btn.setToolTip(tr("Stop any running operation (Ctrl+Esc) — works for Samsung/MTK/Qualcomm/SPD"))
         self.global_stop_btn.clicked.connect(self.on_stop)
 
         # Header Settings — frees the rail slot (compact top-right gear)
         self.settings_btn = QPushButton("⚙")
         self.settings_btn.setFixedSize(32, 32)
-        self.settings_btn.setToolTip("Settings (Ctrl+,)")
+        self.settings_btn.setToolTip(tr("Settings (Ctrl+,)"))
         self.settings_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.settings_btn.setStyleSheet(
             "QPushButton { color:#cbd5e1; background:rgba(255,255,255,8);"
@@ -1760,7 +1761,7 @@ class FlashPilotWindow(
             ["Transports", "ADB Hub", "Fastboot Hub", "Easy Login", "CMD Console"])
         self._transport_combo.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._transport_combo.setFixedWidth(118)
-        self._transport_combo.setToolTip("Open a transport hub")
+        self._transport_combo.setToolTip(tr("Open a transport hub"))
         self._transport_combo.setStyleSheet(
             f"QComboBox {{ background:{C['card']}; border:1px solid {C['border']};"
             f" border-radius:6px; padding:3px 8px; color:{C['text']}; font-size:10px; font-weight:700; }}"
@@ -1770,7 +1771,7 @@ class FlashPilotWindow(
             f" selection-background-color:{C['accent']}; }}"
         )
         try:
-            self._transport_combo.model().item(2).setToolTip("Fastboot presets in the CMD tab")
+            self._transport_combo.model().item(2).setToolTip(tr("Fastboot presets in the CMD tab"))
         except Exception:
             pass
         self._transport_combo.activated.connect(self._on_transport_pick)
@@ -1779,7 +1780,7 @@ class FlashPilotWindow(
         _strip_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
         _strip_refresh.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         _strip_refresh.setFixedSize(26, 24)
-        _strip_refresh.setToolTip("Re-detect the connected phone")
+        _strip_refresh.setToolTip(tr("Re-detect the connected phone"))
         _strip_refresh.setStyleSheet(
             "QPushButton { color:#8fa4bd; background:rgba(255,255,255,9);"
             " border:1px solid rgba(255,255,255,0.08); border-radius:6px; font-size:12px; }"
@@ -1871,7 +1872,7 @@ class FlashPilotWindow(
         srow.setSpacing(6)
         self.orb = StatusOrb()
         srow.addWidget(self.orb, 0, Qt.AlignmentFlag.AlignTop)
-        self.conn_state = QLabel("No device connected")
+        self.conn_state = QLabel(tr("No device connected"))
         self.conn_state.setWordWrap(True)
         self.conn_state.setStyleSheet(
             f"color:{C['dim']}; font-size:10px; font-weight:500; background:transparent;"
@@ -1891,7 +1892,7 @@ class FlashPilotWindow(
             f"QListWidget::item {{ padding:4px 6px; border-bottom:1px solid {C['border']}; }}"
             f"QListWidget::item:selected {{ background:{C['accent_dim']}; color:{C['accent_hi']}; }}"
         )
-        self.device_list.setToolTip("Connected devices — click to inspect one")
+        self.device_list.setToolTip(tr("Connected devices — click to inspect one"))
         self.device_list.itemClicked.connect(self._on_device_picked)
         ll.addWidget(self.device_list)
 
@@ -1914,10 +1915,10 @@ class FlashPilotWindow(
             mgrid.setRowStretch(r, 1)
         ll.addLayout(mgrid)
         # Quick "Copy Info" helper for current device
-        self.info_copy_btn = QPushButton("Copy Device Info")
+        self.info_copy_btn = QPushButton(tr("Copy Device Info"))
         self.info_copy_btn.setStyleSheet(_btn_ghost())
         self.info_copy_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.info_copy_btn.setToolTip("Copy model / build / android / serial to clipboard")
+        self.info_copy_btn.setToolTip(tr("Copy model / build / android / serial to clipboard"))
         self.info_copy_btn.clicked.connect(self._copy_device_info)
         ll.addWidget(self.info_copy_btn)
 
@@ -2023,7 +2024,7 @@ class FlashPilotWindow(
         row.setSpacing(8)
         self.orb = StatusOrb()
         row.addWidget(self.orb, 0, Qt.AlignmentFlag.AlignVCenter)
-        self.conn_state = QLabel("No device connected")
+        self.conn_state = QLabel(tr("No device connected"))
         self.conn_state.setWordWrap(True)
         self.conn_state.setAlignment(Qt.AlignmentFlag.AlignLeft)
         self.conn_state.setStyleSheet(
@@ -2154,7 +2155,7 @@ class FlashPilotWindow(
         self.console_toggle_btn.setFixedSize(24, 22)
         self.console_toggle_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.console_toggle_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.console_toggle_btn.setToolTip("Collapse the console dock")
+        self.console_toggle_btn.setToolTip(tr("Collapse the console dock"))
         self.console_toggle_btn.setStyleSheet(
             f"QPushButton {{ color:{C['dim']}; background:transparent;"
             f" border:1px solid {C['border']}; border-radius:{RADIUS['sm']}px;"
@@ -2188,24 +2189,24 @@ class FlashPilotWindow(
         console_row.setSpacing(SPACE['sm'])
 
         self.wrap_btn = self._tool_button("Wrap", self._toggle_wrap)
-        self.wrap_btn.setToolTip("Toggle line wrap")
+        self.wrap_btn.setToolTip(tr("Toggle line wrap"))
         self.wrap_btn.setFixedWidth(52)
         self.wrap_btn.setStyleSheet(self.wrap_btn.styleSheet().replace('font-size: 12px', 'font-size: 10px').replace('padding: 7px 14px', 'padding: 4px 8px'))
         console_row.addWidget(self.wrap_btn)
         self.clear_btn = self._tool_button("Clear", self._clear_console)
         self.clear_btn.setFixedWidth(52)
         self.clear_btn.setStyleSheet(self.clear_btn.styleSheet().replace('font-size: 12px', 'font-size: 10px').replace('padding: 7px 14px', 'padding: 4px 8px'))
-        self.clear_btn.setToolTip("Clear console (Ctrl+L)")
+        self.clear_btn.setToolTip(tr("Clear console (Ctrl+L)"))
         console_row.addWidget(self.clear_btn)
         self.copy_btn = self._tool_button("Copy", self._copy_console)
         self.copy_btn.setFixedWidth(52)
         self.copy_btn.setStyleSheet(self.copy_btn.styleSheet().replace('font-size: 12px', 'font-size: 10px').replace('padding: 7px 14px', 'padding: 4px 8px'))
-        self.copy_btn.setToolTip("Copy console to clipboard (Ctrl+Shift+C)")
+        self.copy_btn.setToolTip(tr("Copy console to clipboard (Ctrl+Shift+C)"))
         console_row.addWidget(self.copy_btn)
         self.save_btn = self._tool_button("Save", self._save_console)
         self.save_btn.setFixedWidth(52)
         self.save_btn.setStyleSheet(self.save_btn.styleSheet().replace('font-size: 12px', 'font-size: 10px').replace('padding: 7px 14px', 'padding: 4px 8px'))
-        self.save_btn.setToolTip("Save console to a text file (Ctrl+S)")
+        self.save_btn.setToolTip(tr("Save console to a text file (Ctrl+S)"))
         console_row.addWidget(self.save_btn)
         self.time_btn = self._console_chip(
             "Time", "Show/hide the [HH:MM:SS] timestamp prefix",
@@ -2279,13 +2280,13 @@ class FlashPilotWindow(
         self.regex_btn.toggled.connect(self._set_regex_mode)
         find_row.addWidget(self.regex_btn)
         self.find_next_btn = self._tool_button("Next", lambda: self._find_nav(1))
-        self.find_next_btn.setToolTip("Find next match")
+        self.find_next_btn.setToolTip(tr("Find next match"))
         self.find_prev_btn = self._tool_button("Prev", lambda: self._find_nav(-1))
-        self.find_prev_btn.setToolTip("Find previous match")
+        self.find_prev_btn.setToolTip(tr("Find previous match"))
         find_row.addWidget(self.find_next_btn)
         find_row.addWidget(self.find_prev_btn)
         self.search_clear_btn = self._tool_button("✕", lambda: self.find_edit.clear())
-        self.search_clear_btn.setToolTip("Clear console search filter")
+        self.search_clear_btn.setToolTip(tr("Clear console search filter"))
         self.search_clear_btn.setStyleSheet(
             self.search_clear_btn.styleSheet()
             .replace('font-size: 12px', 'font-size: 10px')
@@ -2328,7 +2329,7 @@ class FlashPilotWindow(
             self._filter_btns[level] = btn
             flt_row.addWidget(btn)
 
-        self.clear_on_run = QCheckBox("auto-clear")
+        self.clear_on_run = QCheckBox(tr("auto-clear"))
         self.clear_on_run.setChecked(
             self.settings.value("clear_on_run", "true", type=bool)
         )
@@ -2527,7 +2528,7 @@ class FlashPilotWindow(
             self.console_count.setVisible(not collapsed)
             self.console_toggle_btn.setText("▸" if collapsed else "▾")
             self.console_toggle_btn.setToolTip(
-                "Expand the console dock" if collapsed
+                tr("Expand the console dock") if collapsed
                 else "Collapse the console dock")
             # Centre the chevron in the thin bar: with the title/count hidden a
             # leading stretch balances the trailing one, and tighter side
@@ -2679,7 +2680,7 @@ class FlashPilotWindow(
             self._cmd_mode.addItems(["ADB", "Fastboot"])
             self._cmd_mode.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             self._cmd_mode.setFixedWidth(110)
-            self._cmd_mode.setToolTip("Which transport the custom command uses")
+            self._cmd_mode.setToolTip(tr("Which transport the custom command uses"))
             self._cmd_mode.setStyleSheet(
                 f"QComboBox {{ background:{C['card']}; border:1px solid {C['border']};"
                 f" border-radius:6px; padding:4px 8px; color:{C['text']}; font-size:11px; font-weight:700; }}"
@@ -2731,7 +2732,7 @@ class FlashPilotWindow(
 
             fb_row = QHBoxLayout()
             fb_row.setSpacing(6)
-            fb_lbl = QLabel("Fastboot")
+            fb_lbl = QLabel(tr("Fastboot"))
             fb_lbl.setStyleSheet("color:#fbbf24; font-size:10px; font-weight:800;")
             fb_lbl.setFixedWidth(52)
             fb_row.addWidget(fb_lbl)
@@ -2784,7 +2785,7 @@ class FlashPilotWindow(
 
             custom_row = QHBoxLayout()
             custom_row.setSpacing(6)
-            self._cmd_prompt = QLabel("no-device$")
+            self._cmd_prompt = QLabel(tr("no-device$"))
             self._cmd_prompt.setStyleSheet(
                 "color:#34d399; font-size:12px; font-weight:700;"
                 " font-family:'JetBrains Mono','Consolas',monospace;"
@@ -2804,7 +2805,7 @@ class FlashPilotWindow(
             custom_row.addWidget(self._cmd_input, 1)
             lay.addLayout(custom_row)
 
-            hint = QLabel("Output goes to the Console tab — switch tabs to read it.")
+            hint = QLabel(tr("Output goes to the Console tab — switch tabs to read it."))
             hint.setStyleSheet(f"color:{C['mute']}; font-size:10px;")
             hint.setWordWrap(True)
             lay.addWidget(hint)
@@ -3008,8 +3009,8 @@ class FlashPilotWindow(
             if not rows:
                 self._dev_dot.setText("○")
                 self._dev_dot.setStyleSheet(f"color:{C['dim']}; font-size:15px; font-weight:800;")
-                self._dev_title.setText("No phone detected")
-                self._dev_text.setText("Connect a device over USB")
+                self._dev_title.setText(tr("No phone detected"))
+                self._dev_text.setText(tr("Connect a device over USB"))
             elif len(rows) == 1:
                 r = rows[0]
                 transports = "/".join(r.get("transports") or ["?"])
@@ -3246,7 +3247,7 @@ class FlashPilotWindow(
         box = QMessageBox(self)
         box.setWindowTitle(f"{label} · Remove Screen Lock")
         box.setIcon(QMessageBox.Icon.Warning)
-        box.setText("No authorized ADB — the lock must be cleared over BROM.")
+        box.setText(tr("No authorized ADB — the lock must be cleared over BROM."))
         box.setInformativeText(
             "Erase locks only: removes the PIN/pattern/password and FRP\n"
             "keys; userdata is kept.\n\n"
@@ -3327,7 +3328,7 @@ class FlashPilotWindow(
         'format_data' or '' when cancelled. Extracted so tests can drive the
         decision without a modal dialog."""
         box = QMessageBox(self)
-        box.setWindowTitle("MTK flash mode")
+        box.setWindowTitle(tr("MTK flash mode"))
         box.setText(
             "How should the flash run?\n\n"
             "Format All erases each target partition before writing it; "
@@ -3866,7 +3867,7 @@ class FlashPilotWindow(
                     f"cache: {s['count']} table(s) for {', '.join(s['models'][:3])}"
                 )
             else:
-                self._pit_cache_lbl.setText("cache: empty")
+                self._pit_cache_lbl.setText(tr("cache: empty"))
         except Exception:
             self._pit_cache_lbl.setText("")
 
@@ -3874,7 +3875,7 @@ class FlashPilotWindow(
         """Show the Transsion/XOS secret code reference table."""
         import json
         dlg = QDialog(self)
-        dlg.setWindowTitle("Transsion/XOS Secret Codes (Infinix · Tecno · itel)")
+        dlg.setWindowTitle(tr("Transsion/XOS Secret Codes (Infinix · Tecno · itel)"))
         dlg.setMinimumSize(760, 560)
         dlg.setStyleSheet(f"background:{C['panel']}; color:{C['text']};")
         lay = QVBoxLayout(dlg)
@@ -3935,7 +3936,7 @@ class FlashPilotWindow(
         note.setStyleSheet(f"color:{C['dim']}; font-size:10px; padding:6px;")
         lay.addWidget(note)
 
-        close_btn = QPushButton("Close")
+        close_btn = QPushButton(tr("Close"))
         close_btn.setStyleSheet(_btn_ghost())
         close_btn.clicked.connect(dlg.accept)
         bl = QHBoxLayout()
@@ -4059,7 +4060,7 @@ class FlashPilotWindow(
             except Exception as e:
                 err = str(e)
                 try:
-                    self._ui.ui.emit(lambda m=err: self.show_toast("Triage failed", m, "error"))
+                    self._ui.ui.emit(lambda m=err: self.show_toast(tr("Triage failed"), m, "error"))
                     emit(f"[error] Triage failed: {err}")
                 except Exception:
                     pass
@@ -4126,7 +4127,7 @@ class FlashPilotWindow(
         threading.Thread(target=work, daemon=True).start()
 
     def _fus_detect_device(self):
-        self.fus_status_lbl.setText("Scanning connected Samsung device (ADB or Download mode)...")
+        self.fus_status_lbl.setText(tr("Scanning connected Samsung device (ADB or Download mode)..."))
         def work():
             try:
                 try:
@@ -4311,7 +4312,7 @@ class FlashPilotWindow(
         model = self.fus_model_input.text().strip()
         region = self.fus_region_input.text().strip()
         if not model or not region:
-            self.show_toast("Enter device model and region first.", "error")
+            self.show_toast(tr("Enter device model and region first."), "error")
             return
         self.fus_check_btn.setEnabled(False)
         self.fus_status_lbl.setText(f"Fetching firmware for {model} ({region})...")
@@ -4346,7 +4347,7 @@ class FlashPilotWindow(
         model = self.fus_model_input.text().strip()
         region = self.fus_region_input.text().strip()
         if not model or not region:
-            self.show_toast("Enter device model and region first.", "error")
+            self.show_toast(tr("Enter device model and region first."), "error")
             return
         self.fus_list_btn.setEnabled(False)
         self.fus_status_lbl.setText(f"Fetching all versions for {model} ({region})...")
@@ -4373,7 +4374,7 @@ class FlashPilotWindow(
     def _show_version_dialog(self, versions: list):
         from PyQt6.QtWidgets import QDialog, QVBoxLayout, QListWidget, QListWidgetItem, QPushButton, QHBoxLayout, QLabel
         dlg = QDialog(self)
-        dlg.setWindowTitle("Available Firmware Versions")
+        dlg.setWindowTitle(tr("Available Firmware Versions"))
         dlg.setMinimumSize(700, 500)
         dlg.setStyleSheet(f"background:{C['panel']}; color:{C['text']};")
         lay = QVBoxLayout(dlg)
@@ -4392,10 +4393,10 @@ class FlashPilotWindow(
         lay.addWidget(list_w)
         
         btn_row = QHBoxLayout()
-        select_btn = QPushButton("Select Version")
+        select_btn = QPushButton(tr("Select Version"))
         select_btn.setStyleSheet(_btn_primary())
         select_btn.clicked.connect(lambda: self._select_version_from_dialog(dlg, list_w))
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = QPushButton(tr("Cancel"))
         cancel_btn.setStyleSheet(_btn_ghost())
         cancel_btn.clicked.connect(dlg.reject)
         btn_row.addStretch(1)
@@ -4440,7 +4441,7 @@ class FlashPilotWindow(
 
         self.fus_download_btn.setEnabled(False)
         self.fus_progress.setValue(0)
-        self.fus_status_lbl.setText("Starting download and decryption...")
+        self.fus_status_lbl.setText(tr("Starting download and decryption..."))
         self._append_console(f"[fus] Starting download for {model} {fw_ver}...")
 
         def progress_cb(downloaded, total):
@@ -4468,7 +4469,7 @@ class FlashPilotWindow(
                     self.fus_progress.setValue(100)
                     self.fus_status_lbl.setText(f"Success! Decrypted file: {dec_file}")
                     self._append_console(f"[fus] Complete! Saved to {dec_file}")
-                    self.show_toast("Firmware downloaded & decrypted successfully!", "success")
+                    self.show_toast(tr("Firmware downloaded & decrypted successfully!"), "success")
                     self._last_decrypted_fw = dec_file
                     _flow_end()
                 self._ui.ui.emit(done)
@@ -4487,13 +4488,13 @@ class FlashPilotWindow(
     def _fus_load_into_ap(self):
         fw = getattr(self, "_last_decrypted_fw", None)
         if not fw or not os.path.exists(fw):
-            self.show_toast("No downloaded firmware found to load.", "warning")
+            self.show_toast(tr("No downloaded firmware found to load."), "warning")
             return
         # Populate AP slot in Samsung tab if available
         ap_slot = getattr(self, "slot_inputs", {}).get("AP")
         if ap_slot is not None:
             ap_slot.setText(fw)
-            self.show_toast("Loaded decrypted firmware into AP slot!", "success")
+            self.show_toast(tr("Loaded decrypted firmware into AP slot!"), "success")
             self._on_section("samsung")
         else:
             self.show_toast(f"Firmware ready at: {fw}", "info")
@@ -4922,14 +4923,14 @@ class FlashPilotWindow(
         self._ui.line.emit("[warn] MTK: stop requested, killing bridge ...")
 
     def _mtk_detect(self):
-        self.mtk_status.setText("Scanning USB...")
+        self.mtk_status.setText(tr("Scanning USB..."))
 
         def work():
             try:
                 devs = bridge.detect_mtk()
                 if not devs:
                     self._ui.ui.emit(lambda: self.mtk_status.setText(
-                        "No MediaTek device detected"))
+                        tr("No MediaTek device detected")))
                     self._ui.line.emit("[info] mtk-detect: no MediaTek device found")
                     return
                 for d in devs:
@@ -5156,7 +5157,7 @@ class FlashPilotWindow(
         detect-all, which now includes manufacturer / product / serial /
         interfaces / endpoints) with the BROM/preloader chip report (from
         mtk-detect, which requires the device in a low-level boot stage)."""
-        self.mtk_status.setText("Reading device info...")
+        self.mtk_status.setText(tr("Reading device info..."))
 
         def work():
             try:
@@ -5165,7 +5166,7 @@ class FlashPilotWindow(
                 if not mtk_usb:
                     self._ui.line.emit("[info] mtk-detect: no MediaTek device found")
                     self._ui.ui.emit(lambda: self.mtk_status.setText(
-                        "No MediaTek device detected"))
+                        tr("No MediaTek device detected")))
                     return
 
                 chip_by_bus_addr = {}
@@ -5662,7 +5663,7 @@ class FlashPilotWindow(
         threading.Thread(target=work, daemon=True).start()
 
     def _qc_detect(self):
-        self.qc_status.setText("Scanning USB...")
+        self.qc_status.setText(tr("Scanning USB..."))
 
         def work():
             try:
@@ -6051,7 +6052,7 @@ class FlashPilotWindow(
             "QPushButton { color: #cbd5e1; background: rgba(255,255,255,8); border: 1px solid rgba(255,255,255,12); border-radius: 14px; font-size: 13px; font-weight: 700; }"
             "QPushButton:hover { background: #334155; color: #ffffff; }"
         )
-        x_btn.setToolTip("Close")
+        x_btn.setToolTip(tr("Close"))
         hdr.addWidget(x_btn, 0, Qt.AlignmentFlag.AlignTop)
         v.addWidget(hdr_wrap)
 
@@ -6085,7 +6086,7 @@ class FlashPilotWindow(
         btns = QHBoxLayout()
         btns.setSpacing(12)
 
-        cancel = QPushButton("Cancel")
+        cancel = QPushButton(tr("Cancel"))
         cancel.setStyleSheet(_btn_ghost())
         cancel.setCursor(Qt.CursorShape.PointingHandCursor)
         cancel.setFixedWidth(120)
@@ -6170,7 +6171,7 @@ class FlashPilotWindow(
         hdr = QHBoxLayout(hdr_wrap)
         hdr.setContentsMargins(0, 0, 0, 0)
         hdr.setSpacing(10)
-        pill = QLabel(" EXPERIMENTAL ")
+        pill = QLabel(tr(" EXPERIMENTAL "))
         pill.setStyleSheet(
             f"color: #04121a; background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 {grad[0]}, stop:1 {grad[1]});"
             " border-radius: 7px; padding: 4px 12px; font-size: 11px; font-weight: 900; letter-spacing: 1px;"
@@ -6188,7 +6189,7 @@ class FlashPilotWindow(
             "QPushButton { color: #cbd5e1; background: rgba(255,255,255,8); border: 1px solid rgba(255,255,255,12); border-radius: 14px; font-size: 13px; font-weight: 700; }"
             "QPushButton:hover { background: #334155; color: #ffffff; }"
         )
-        x_btn.setToolTip("Close")
+        x_btn.setToolTip(tr("Close"))
         hdr.addWidget(x_btn, 0, Qt.AlignmentFlag.AlignTop)
         v.addWidget(hdr_wrap)
 
@@ -6249,7 +6250,7 @@ class FlashPilotWindow(
 
         btns = QHBoxLayout()
         btns.setSpacing(12)
-        cancel = QPushButton("Cancel")
+        cancel = QPushButton(tr("Cancel"))
         cancel.setStyleSheet(_btn_ghost())
         cancel.setCursor(Qt.CursorShape.PointingHandCursor)
         cancel.setFixedWidth(120)
@@ -6457,14 +6458,14 @@ class FlashPilotWindow(
         hdr = QHBoxLayout(hdr_wrap)
         hdr.setContentsMargins(0, 0, 0, 0)
         hdr.setSpacing(10)
-        pill = QLabel(" BETA ")
+        pill = QLabel(tr(" BETA "))
         pill.setStyleSheet(
             "color: #ffffff; background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #f59e0b, stop:1 #dc2626);"
             " border-radius: 7px; padding: 3px 10px; font-size: 11px; font-weight: 900; letter-spacing: 1px;"
         )
         pill.setFixedHeight(24)
         hdr.addWidget(pill, 0, Qt.AlignmentFlag.AlignVCenter)
-        title = QLabel("Pre-release build — accept the risk to continue")
+        title = QLabel(tr("Pre-release build — accept the risk to continue"))
         title.setStyleSheet("color: #f8fafc; font-size: 15px; font-weight: 800;")
         title.setWordWrap(True)
         hdr.addWidget(title, 1)
@@ -6476,7 +6477,7 @@ class FlashPilotWindow(
             "QPushButton { color: #cbd5e1; background: rgba(255,255,255,8); border: 1px solid rgba(255,255,255,12); border-radius: 14px; font-size: 13px; font-weight: 700; }"
             "QPushButton:hover { background: #dc2626; color: #ffffff; border-color: #dc2626; }"
         )
-        x_btn.setToolTip("Exit application")
+        x_btn.setToolTip(tr("Exit application"))
         hdr.addWidget(x_btn, 0, Qt.AlignmentFlag.AlignTop)
         v.addWidget(hdr_wrap)
         # Make header draggable
@@ -6531,7 +6532,7 @@ class FlashPilotWindow(
         # Checkbox gate — must be high-contrast
         from PyQt6.QtWidgets import QCheckBox
 
-        cb = QCheckBox("I understand this beta may be unstable and I accept the risk.")
+        cb = QCheckBox(tr("I understand this beta may be unstable and I accept the risk."))
         cb.setStyleSheet(
             "QCheckBox { color: #f8fafc; font-size: 12.5px; font-weight: 700; spacing: 10px; }"
             "QCheckBox::indicator { width: 19px; height: 19px; border: 1px solid #64748b; border-radius: 5px; background: #0f172a; }"
@@ -6541,12 +6542,12 @@ class FlashPilotWindow(
 
         btns = QHBoxLayout()
         btns.setSpacing(12)
-        cancel = QPushButton("Exit")
+        cancel = QPushButton(tr("Exit"))
         cancel.setStyleSheet(_btn_ghost())
         cancel.setCursor(Qt.CursorShape.PointingHandCursor)
         cancel.setFixedWidth(120)
-        cancel.setToolTip("Close the application")
-        accept = QPushButton("OK — I Accept")
+        cancel.setToolTip(tr("Close the application"))
+        accept = QPushButton(tr("OK — I Accept"))
         accept.setEnabled(False)
         accept.setStyleSheet(
             "QPushButton { color: #ffffff; background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #f59e0b, stop:1 #ea580c);"
@@ -6561,7 +6562,7 @@ class FlashPilotWindow(
         btns.addWidget(accept)
         v.addLayout(btns)
 
-        hint = QLabel("Tip: you can change this in Settings → Updates → Beta warning (first install / every boot).")
+        hint = QLabel(tr("Tip: you can change this in Settings → Updates → Beta warning (first install / every boot)."))
         hint.setStyleSheet("color: #94a3b8; font-size: 11px;")
         hint.setWordWrap(True)
         v.addWidget(hint)
@@ -7006,7 +7007,7 @@ class FlashPilotWindow(
         self._ui.line.emit("[warn] SPD: stop requested, killing bridge ...")
 
     def _spd_detect(self):
-        self.spd_status.setText("Scanning USB...")
+        self.spd_status.setText(tr("Scanning USB..."))
 
         def work():
             try:
@@ -7015,7 +7016,7 @@ class FlashPilotWindow(
                 parsed = _json.loads(devs or "[]")
                 if not parsed:
                     self._ui.ui.emit(lambda: self.spd_status.setText(
-                        "No SPD device detected"))
+                        tr("No SPD device detected")))
                     self._ui.line.emit("[info] spd-detect: no device found")
                     return
                 for d in parsed:
@@ -7065,7 +7066,7 @@ class FlashPilotWindow(
             self._ui.line.emit("[spd] BROM watch already running - press Stop")
             return
         self._spd_watch_active = True
-        self.spd_status.setText("Watching for BROM... hold boot key + plug USB")
+        self.spd_status.setText(tr("Watching for BROM... hold boot key + plug USB"))
         self._ui.line.emit("[spd] BROM watch started - power off, hold VOL- , plug USB")
 
         def work():
@@ -7085,7 +7086,7 @@ class FlashPilotWindow(
                         self._last_spd_target = caught
                         def on_catch(t=caught, p=pid):
                             self.spd_status.setText(f"BROM CAUGHT @ {t} (1782:{p:04x}) - ready")
-                            self.show_toast("SPD BROM detected!", f"Target {t}", "success")
+                            self.show_toast(tr("SPD BROM detected!"), f"Target {t}", "success")
                             self._append_console(f"[spd] === BROM WINDOW CAUGHT @ {t} (1782:{p:04x}) ===")
                             self._append_console("[spd] Run Get Device Info / FRP Reset / Format NOW (window closes on reboot)")
                         self._ui.ui.emit(on_catch)
@@ -7097,7 +7098,7 @@ class FlashPilotWindow(
             if not caught:
                 def on_timeout():
                     if self._spd_watch_active:
-                        self.spd_status.setText("BROM watch timeout (3 min) - retry with VOL- held")
+                        self.spd_status.setText(tr("BROM watch timeout (3 min) - retry with VOL- held"))
                         self._append_console("[spd] BROM watch timed out after 3 minutes")
                     self._spd_watch_active = False
                 self._ui.ui.emit(on_timeout)
@@ -7176,7 +7177,7 @@ class FlashPilotWindow(
         except Exception:
             pass
         self._ui.line.emit("[spd] BROM not yet present — arming auto factory reset (FIRST) + starting watch (no FDL needed)")
-        self.show_toast("BROM Factory Reset armed (FIRST)", "Hold VOL-/boot key + plug USB — format will auto-run on catch (BROM-only if no FDL)", "info")
+        self.show_toast(tr("BROM Factory Reset armed (FIRST)"), "Hold VOL-/boot key + plug USB — format will auto-run on catch (BROM-only if no FDL)", "info")
         self._spd_brom_watch()
 
     def _spd_resolve_target(self):
@@ -7224,7 +7225,7 @@ class FlashPilotWindow(
             return
         device_key, flux, resolved = prep
         tgt = resolved[1]
-        self.spd_status.setText("Reading device info...")
+        self.spd_status.setText(tr("Reading device info..."))
 
         def work():
             if flux:
@@ -7242,7 +7243,7 @@ class FlashPilotWindow(
                 with _devices.device_scope(device_key):
                     out = bridge._run(["spd-info", tgt], timeout=60)
                 emit(out or "(no output)")
-                self._ui.ui.emit(lambda: self.spd_status.setText("Info above"))
+                self._ui.ui.emit(lambda: self.spd_status.setText(tr("Info above")))
                 if flux:
                     jobs.finish_job(flux.job_id, "COMPLETED")
             except bridge.BridgeCancelled as e:
@@ -7944,7 +7945,7 @@ class FlashPilotWindow(
         import threading
 
         fpath = os.path.expanduser("~/antroid-ustasi_update.deb")
-        self.show_toast("Downloading update", f"Downloading AnTRoid_Ustası {stable_tag}...", "info")
+        self.show_toast(tr("Downloading update"), f"Downloading AnTRoid_Ustası {stable_tag}...", "info")
         if hasattr(self, "_ui") and self._ui:
             try:
                 self._ui.line.emit(f"[check] Downloading {stable_tag} ...")
@@ -7963,14 +7964,14 @@ class FlashPilotWindow(
                             pass
                         self._ui.ui.emit(lambda t=tag, fp=dest: self._prompt_install_update(t, fp))
                 else:
-                    self._ui.ui.emit(lambda: self.show_toast("Download failed", "File missing after download.", "error"))
+                    self._ui.ui.emit(lambda: self.show_toast(tr("Download failed"), "File missing after download.", "error"))
             except Exception as e:
                 try:
                     if hasattr(self, "_ui") and self._ui:
                         self._ui.line.emit(f"[check] Download failed: {e}")
-                        self._ui.ui.emit(lambda _e=e: self.show_toast("Download failed", str(_e), "error"))
+                        self._ui.ui.emit(lambda _e=e: self.show_toast(tr("Download failed"), str(_e), "error"))
                     else:
-                        self.show_toast("Download failed", str(e), "error")
+                        self.show_toast(tr("Download failed"), str(e), "error")
                 except Exception:
                     pass
 
@@ -7991,7 +7992,7 @@ class FlashPilotWindow(
         import threading
 
         if not fpath or not os.path.exists(fpath) or not fpath.endswith(".deb"):
-            self.show_toast("Installation Failed", "Update file not found.", "error")
+            self.show_toast(tr("Installation Failed"), "Update file not found.", "error")
             return
         from PyQt6.QtWidgets import QInputDialog, QLineEdit
         password, ok = QInputDialog.getText(
@@ -8002,7 +8003,7 @@ class FlashPilotWindow(
         )
         if not (ok and password):
             return
-        self.show_toast("Installing update", "Running sudo dpkg -i ...", "info")
+        self.show_toast(tr("Installing update"), "Running sudo dpkg -i ...", "info")
         if hasattr(self, "_ui") and self._ui:
             try:
                 self._ui.line.emit("[check] Installing update (sudo dpkg -i) ...")
@@ -8020,7 +8021,7 @@ class FlashPilotWindow(
                     timeout=600,
                 )
             except Exception as e:
-                self._ui.ui.emit(lambda _e=e: self.show_toast("Installation Failed", str(_e), "error"))
+                self._ui.ui.emit(lambda _e=e: self.show_toast(tr("Installation Failed"), str(_e), "error"))
                 return
             finally:
                 # Never keep the password referenced longer than needed.
@@ -8031,12 +8032,12 @@ class FlashPilotWindow(
                         self._ui.line.emit("[check] Update installed - restarting into the new version ...")
                     except Exception:
                         pass
-                self._ui.ui.emit(lambda: self.show_toast("Update Installed", "Restarting AnTRoid_Ustası...", "success"))
+                self._ui.ui.emit(lambda: self.show_toast(tr("Update Installed"), "Restarting AnTRoid_Ustası...", "success"))
                 QTimer.singleShot(1500, self._restart_application)
             else:
                 err = (res.stderr or "").strip() or (res.stdout or "").strip() or "Installation failed"
                 # Avoid echoing a wrong-password sudo prompt verbatim forever; keep it short.
-                self._ui.ui.emit(lambda _e=err[-800:]: self.show_toast("Installation Failed", _e, "error"))
+                self._ui.ui.emit(lambda _e=err[-800:]: self.show_toast(tr("Installation Failed"), _e, "error"))
                 if hasattr(self, "_ui") and self._ui:
                     try:
                         self._ui.line.emit(f"[check] Install failed: {err[-500:]}")
@@ -8102,7 +8103,7 @@ class FlashPilotWindow(
         self._last_check_was_auto = True
         if hasattr(self, "_check_updates_btn") and self._check_updates_btn:
             self._check_updates_btn.setEnabled(False)
-            self._check_updates_btn.setText("Checking...")
+            self._check_updates_btn.setText(tr("Checking..."))
         threading.Thread(target=self._check_update_thread, daemon=True).start()
 
     def _manual_check_update(self):
@@ -8114,7 +8115,7 @@ class FlashPilotWindow(
         self._last_check_was_auto = False
         if hasattr(self, "_check_updates_btn") and self._check_updates_btn:
             self._check_updates_btn.setEnabled(False)
-            self._check_updates_btn.setText("Checking...")
+            self._check_updates_btn.setText(tr("Checking..."))
         if hasattr(self, "_ui") and self._ui:
             self._ui.line.emit("[check] Manual update check requested...")
         threading.Thread(target=self._check_update_thread, daemon=True).start()
@@ -8445,7 +8446,7 @@ class FlashPilotWindow(
     def _reset_update_btn(self):
         if hasattr(self, "_check_updates_btn") and self._check_updates_btn:
             self._check_updates_btn.setEnabled(True)
-            self._check_updates_btn.setText("Check for Updates Now")
+            self._check_updates_btn.setText(tr("Check for Updates Now"))
 
     # ---- two-tier updater (python light patch) -------------------------
     def _apply_python_patch_clicked(self):
@@ -8453,10 +8454,10 @@ class FlashPilotWindow(
         try:
             from python.core import updater
         except Exception as e:
-            self.show_toast("Updater unavailable", str(e), "error")
+            self.show_toast(tr("Updater unavailable"), str(e), "error")
             return
         if updater.is_dev_checkout():
-            self.show_toast("Dev checkout", "Light patch applies only to installed builds.", "warn")
+            self.show_toast(tr("Dev checkout"), "Light patch applies only to installed builds.", "warn")
             return
         self._confirm_overlay(
             "Apply Python Patch",
@@ -8940,7 +8941,7 @@ class FlashPilotWindow(
             btn = getattr(self, "wrap_btn", None)
             if btn is not None:
                 # Label shows the action the next click performs.
-                btn.setText("Wrap" if not enabled else "NoWrap")
+                btn.setText(tr("Wrap") if not enabled else "NoWrap")
         except Exception:
             pass
 
@@ -8982,7 +8983,7 @@ class FlashPilotWindow(
             if on:
                 edit.setStyleSheet(
                     base + f" QLineEdit {{ border:1px solid {C['err']}; }}")
-                edit.setToolTip("Invalid regular expression")
+                edit.setToolTip(tr("Invalid regular expression"))
             else:
                 edit.setStyleSheet(base)
                 edit.setToolTip("")
@@ -9227,7 +9228,7 @@ class FlashPilotWindow(
             QLabel as _QL, QComboBox
         from PyQt6.QtCore import QTimer as _QTimer
         dlg = QDialog(self)
-        dlg.setWindowTitle("QR Provision")
+        dlg.setWindowTitle(tr("QR Provision"))
         dlg.setModal(False)
         dlg.setMinimumSize(440, 680)
         dlg.setStyleSheet(f"background:{C['panel']}; color:{C['text']};")
@@ -9262,7 +9263,7 @@ class FlashPilotWindow(
         opt_row.addWidget(opt_lbl)
         dpc = QComboBox()
         dpc.setPlaceholderText("TestDPC (default)")
-        dpc.addItem("Google Device Policy", "adp")
+        dpc.addItem(tr("Google Device Policy"), "adp")
         dpc.addItem("AnTRoid_Ustası DPC", "ours")
         dpc.setCurrentIndex(-1)
         self._style_combo(dpc)
@@ -9340,7 +9341,7 @@ class FlashPilotWindow(
                 svg = "mdm_qr/provisioning_qr_mdm.svg"
             import os as _os
             if not _os.path.isfile(svg):
-                info.setText("Generation failed — see console.")
+                info.setText(tr("Generation failed — see console."))
                 return
             pix = self._render_svg(svg, 300)
             if pix is not None:
@@ -9371,7 +9372,7 @@ class FlashPilotWindow(
             info.setText(f"Generation failed: {e}")
 
         def do_gen(choice):
-            info.setText("Generating …")
+            info.setText(tr("Generating …"))
             dpc.setEnabled(False)
             import threading as _th
 
@@ -9489,7 +9490,7 @@ class FlashPilotWindow(
             return
 
         dlg = QDialog(self)
-        dlg.setWindowTitle("MDM provisioning QR code")
+        dlg.setWindowTitle(tr("MDM provisioning QR code"))
         dlg.setModal(False)
         dlg.setMinimumSize(360, 520)
         dlg.setStyleSheet(f"background:{C['panel']}; color:{C['text']};")
@@ -9572,7 +9573,7 @@ class FlashPilotWindow(
         lay.addWidget(hint)
         lay.addWidget(path_lbl)
 
-        close_btn = QPushButton("Close")
+        close_btn = QPushButton(tr("Close"))
         close_btn.setStyleSheet(_btn_primary())
         close_btn.clicked.connect(dlg.accept)
         lay.addWidget(close_btn)
@@ -9648,7 +9649,7 @@ class FlashPilotWindow(
             # lit and show re-scanning instead; the next good poll restores
             # the exact state.
             if getattr(self, "_last_conn", False) or getattr(self, "_device_connected", False):
-                self.conn_state.setText("Re-scanning USB ... (last scan failed)")
+                self.conn_state.setText(tr("Re-scanning USB ... (last scan failed)"))
                 return
             self.badge.set_state(None)
             self.orb.set_connected(False)
@@ -9983,7 +9984,7 @@ class FlashPilotWindow(
             self.scene.set_connected(False)
             self.scene.set_vendor(None)
             self._set_conn_glow(C["border_hi"])
-            self.conn_state.setText("No device connected")
+            self.conn_state.setText(tr("No device connected"))
             self.conn_state.setStyleSheet(
                 f"color:{C['dim']}; font-size:12px; background:transparent;"
             )
@@ -10825,7 +10826,7 @@ class FlashPilotWindow(
             text = "\n".join(f"{k}: {v}" for k, v in info.items())
             QApplication.clipboard().setText(text)
             self._ui.line.emit(f"[info] Device info copied to clipboard:\n{text}")
-            self.show_toast("Device info copied", "Model/build/serial copied to clipboard", "success")
+            self.show_toast(tr("Device info copied"), "Model/build/serial copied to clipboard", "success")
         except Exception as e:
             self._ui.line.emit(f"[error] Copy failed: {e}")
 
@@ -11609,7 +11610,7 @@ class FlashPilotWindow(
         for k, card in self.net_cards.items():
             card.set("--")
         self.net_status.setText(
-            "No authorized ADB device - connect + authorize to see live diagnostics"
+            tr("No authorized ADB device - connect + authorize to see live diagnostics")
         )
 
     def _network_report(self, device_key=None):
@@ -11672,7 +11673,7 @@ class FlashPilotWindow(
                     pass
                 emit("\n".join(lines))
                 self._ui.ui.emit(lambda: self.net_status.setText(
-                    "Report printed to console"))
+                    tr("Report printed to console")))
                 if flux:
                     jobs.finish_job(flux.job_id, "COMPLETED")
             except bridge.BridgeCancelled as e:
@@ -12013,8 +12014,8 @@ class FlashPilotWindow(
         radios[0].setChecked(True)
         btns = QHBoxLayout()
         btns.addStretch(1)
-        ok = QPushButton("Run on this device")
-        cancel = QPushButton("Cancel")
+        ok = QPushButton(tr("Run on this device"))
+        cancel = QPushButton(tr("Cancel"))
         ok.clicked.connect(dlg.accept)
         cancel.clicked.connect(dlg.reject)
         btns.addWidget(cancel)
@@ -12031,10 +12032,10 @@ class FlashPilotWindow(
         """Which running job(s) should STOP cancel? Returns a device key,
         "__all__", or "__cancelled__" (dismissal stands — no stop)."""
         dlg = QDialog(self)
-        dlg.setWindowTitle("Stop which device?")
+        dlg.setWindowTitle(tr("Stop which device?"))
         dlg.setMinimumWidth(420)
         lay = QVBoxLayout(dlg)
-        lay.addWidget(QLabel("Several devices are running operations.<br>Which one should stop?"))
+        lay.addWidget(QLabel(tr("Several devices are running operations.<br>Which one should stop?")))
         group = QButtonGroup(dlg)
         radios = []
         for i, k in enumerate(device_keys):
@@ -12045,15 +12046,15 @@ class FlashPilotWindow(
             group.addButton(rb, i)
             lay.addWidget(rb)
             radios.append(rb)
-        rb_all = QRadioButton("Stop ALL devices")
+        rb_all = QRadioButton(tr("Stop ALL devices"))
         rb_all.setProperty("device_key", "__all__")
         group.addButton(rb_all, len(device_keys))
         lay.addWidget(rb_all)
         radios[0].setChecked(True)
         btns = QHBoxLayout()
         btns.addStretch(1)
-        ok = QPushButton("Stop")
-        cancel = QPushButton("Continue all")
+        ok = QPushButton(tr("Stop"))
+        cancel = QPushButton(tr("Continue all"))
         ok.clicked.connect(dlg.accept)
         cancel.clicked.connect(dlg.reject)
         btns.addWidget(cancel)
@@ -12098,8 +12099,8 @@ class FlashPilotWindow(
         radios[0].setChecked(True)
         btns = QHBoxLayout()
         btns.addStretch(1)
-        ok = QPushButton("Run on this device")
-        cancel = QPushButton("Cancel")
+        ok = QPushButton(tr("Run on this device"))
+        cancel = QPushButton(tr("Cancel"))
         ok.clicked.connect(dlg.accept)
         cancel.clicked.connect(dlg.reject)
         btns.addWidget(cancel)
@@ -12797,6 +12798,12 @@ def main():
 
     def _boot():
         win = FrpWindow()
+        try:
+            from .i18n import translate_existing_widgets
+
+            translate_existing_widgets(win)
+        except Exception:
+            pass
         win.setWindowIcon(_app_icon())
         # Window memory: restore size/position/maximized from the last
         # session (saved in closeEvent).

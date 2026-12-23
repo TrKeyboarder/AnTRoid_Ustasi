@@ -12,6 +12,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..common import _experimental_banner, _risk_banner
 from ..theme import C, _btn_danger, _btn_ghost, _btn_primary, _card_qss
 from ..widgets import CollapsibleSection, SectionTitle
@@ -45,12 +46,12 @@ class QcPageMixin:
         lay.addWidget(info)
 
         det_row = QHBoxLayout()
-        self.qc_detect_btn = QPushButton("Detect Qualcomm")
+        self.qc_detect_btn = QPushButton(tr("Detect Qualcomm"))
         self.qc_detect_btn.setStyleSheet(_btn_primary())
         self.qc_detect_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.qc_detect_btn.clicked.connect(self._qc_detect)
         det_row.addWidget(self.qc_detect_btn)
-        self.qc_status = QLabel("No Qualcomm EDL device detected")
+        self.qc_status = QLabel(tr("No Qualcomm EDL device detected"))
         self.qc_status.setStyleSheet(f"color:{C['dim']}; font-size:12px;")
         det_row.addWidget(self.qc_status, 1)
         lay.addLayout(det_row)
@@ -72,7 +73,7 @@ class QcPageMixin:
                 f" QLineEdit:hover {{ border:1px solid {C['border_hi']}; }}"
                 f" QLineEdit:focus {{ border:1px solid {C['accent']}; }}"
             )
-            btn = QPushButton("Browse...")
+            btn = QPushButton(tr("Browse..."))
             btn.setStyleSheet(_btn_ghost())
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setFixedWidth(90)
@@ -122,12 +123,12 @@ class QcPageMixin:
             }.get(label))
             acts_row2.addWidget(b)
         acts_row2.addStretch(1)
-        self.qc_stop_btn = QPushButton("Stop")
+        self.qc_stop_btn = QPushButton(tr("Stop"))
         self.qc_stop_btn.setEnabled(False)
         self.qc_stop_btn.setStyleSheet(_btn_danger())
         self.qc_stop_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.qc_stop_btn.clicked.connect(self._qc_stop)
-        self.qc_stop_btn.setToolTip("Cancel the running Qualcomm operation")
+        self.qc_stop_btn.setToolTip(tr("Cancel the running Qualcomm operation"))
         acts_row2.addWidget(self.qc_stop_btn)
         self.qc_stop_btn.setVisible(False)
         acts.addLayout(acts_row2)
@@ -143,9 +144,9 @@ class QcPageMixin:
             f" QLineEdit:focus {{ border:1px solid {C['accent']}; }}"
         )
         fw_row = QHBoxLayout()
-        fw_row.addWidget(QLabel("Firmware dir"), 0)
+        fw_row.addWidget(QLabel(tr("Firmware dir")), 0)
         fw_row.addWidget(self.qc_fw_dir, 1)
-        fw_btn = QPushButton("Browse...")
+        fw_btn = QPushButton(tr("Browse..."))
         fw_btn.setStyleSheet(_btn_ghost())
         fw_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         fw_btn.clicked.connect(self._qc_browse_dir)
@@ -192,7 +193,7 @@ class QcPageMixin:
         fb_img.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         fb_img.setStyleSheet(f"QLineEdit {{ background: {C['inset']}; border: 1px solid {C['border']}; border-radius: 6px; padding: 5px 8px; color: {C['text']}; selection-background-color: {C['accent']}; }} QLineEdit:hover {{ border: 1px solid {C['border_hi']}; }} QLineEdit:focus {{ border: 1px solid {C['accent']}; }}")
         fb_row.addWidget(fb_img, 1)
-        fb_browse = QPushButton("Browse...")
+        fb_browse = QPushButton(tr("Browse..."))
         fb_browse.setStyleSheet(_btn_ghost())
         fb_browse.setCursor(Qt.CursorShape.PointingHandCursor)
         fb_browse.setFixedWidth(80)

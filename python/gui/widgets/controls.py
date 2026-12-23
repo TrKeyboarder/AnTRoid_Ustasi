@@ -35,6 +35,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..common import _mode_chip
 from ..theme import C
 
@@ -207,7 +208,7 @@ class ModeBadge(QFrame):
         self._dot = QLabel()
         self._dot.setFixedSize(8, 8)
         lay.addWidget(self._dot)
-        self._label = QLabel("NOT CONNECTED")
+        self._label = QLabel(tr("NOT CONNECTED"))
         self._label.setStyleSheet(
             f"color:{C['mute']}; font-size:11px; font-weight:700; letter-spacing:1px;"
         )

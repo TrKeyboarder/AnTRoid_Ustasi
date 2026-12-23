@@ -157,6 +157,7 @@ echo "   venv after strip: $(du -sh "$V" | cut -f1)"
 # 5. Application (python + assets).
 cp main.py "$STAGE/usr/share/antroid-ustasi/"
 cp -r python "$STAGE/usr/share/antroid-ustasi/"
+cp -r i18n "$STAGE/usr/share/antroid-ustasi/"
 cp -r scripts "$STAGE/usr/share/antroid-ustasi/"
 # root/ is copied as-is (the proprietary odin4 path is gone - the native Odin
 # engine replaces it).

@@ -26,6 +26,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from ..i18n import tr
 from ..animations import Motion, _draw_logo
 from ..theme import (
     ACCENT_THEMES,
@@ -42,6 +43,28 @@ from ...core import APP_VERSION, bridge
 
 class SettingsPageMixin:
     # ----------------------------- Settings page --------------------------
+    def _apply_ui_language(self):
+        code = self._s_language.currentData() or "tr"
+        try:
+            self.settings.setValue("ui_language", code)
+        except Exception:
+            pass
+
+        def _do():
+            try:
+                from PyQt6.QtWidgets import QApplication
+
+                from ..i18n import set_language, translate_existing_widgets
+
+                app = QApplication.instance()
+                if app is not None:
+                    set_language(app, str(code))
+                translate_existing_widgets(self)
+            except Exception:
+                pass
+
+        QTimer.singleShot(0, _do)
+
     def _build_settings_page(self):
         panel = QFrame()
         panel.setObjectName("card")
@@ -150,7 +173,7 @@ class SettingsPageMixin:
             f"QLineEdit {{ background:{C['inset']}; border:1px solid {C['border']};"
             f" border-radius:8px; padding:6px 10px; color:{C['text']}; }}"
         )
-        dir_btn = QPushButton("Browse...")
+        dir_btn = QPushButton(tr("Browse..."))
         dir_btn.setStyleSheet(_btn_ghost())
         dir_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         dir_btn.clicked.connect(self._pick_default_dir)
@@ -192,6 +215,23 @@ class SettingsPageMixin:
             self._auto_update_cb,
         )
 
+        bl2 = self._settings_box(tr("LANGUAGE & REGION"), lay)
+        self._s_language = QComboBox()
+        from ..i18n import available_languages
+
+        for _row in available_languages():
+            self._s_language.addItem(_row["name"], _row["code"])
+        _cur = str(self.settings.value("ui_language", "tr"))
+        for _i in range(self._s_language.count()):
+            if self._s_language.itemData(_i) == _cur:
+                self._s_language.setCurrentIndex(_i)
+        self._s_language.currentIndexChanged.connect(self._apply_ui_language)
+        self._settings_row(
+            bl2, tr("Interface language"),
+            tr("Display language for menus and buttons. Applies immediately."),
+            self._s_language,
+        )
+
         self._auto_download_cb = self._settings_switch()
         self._auto_download_cb.setChecked(
             self.settings.value("auto_download_update", False, type=bool)
@@ -204,7 +244,7 @@ class SettingsPageMixin:
         )
 
         # Manual check button
-        self._check_updates_btn = QPushButton("Check for Updates Now")
+        self._check_updates_btn = QPushButton(tr("Check for Updates Now"))
         self._check_updates_btn.setStyleSheet(
             f"QPushButton {{ background:{C['accent']}; color:{C['panel']}; padding:8px 16px; border-radius:6px; font-size:12px; font-weight:700; }}"
             f" QPushButton:hover {{ background:{C['card_hover']}; }}"
@@ -220,7 +260,7 @@ class SettingsPageMixin:
         )
 
         # Two-tier light patch (python-only) button
-        self._apply_patch_btn = QPushButton("Apply Python Patch…")
+        self._apply_patch_btn = QPushButton(tr("Apply Python Patch…"))
         self._apply_patch_btn.setStyleSheet(
             f"QPushButton {{ background:{C['inset']}; color:{C['text']}; padding:8px 16px;"
             f" border:1px solid {C['border']}; border-radius:6px; font-size:12px; font-weight:600; }}"
@@ -252,7 +292,7 @@ class SettingsPageMixin:
             "ON shows the beta risk dialog every launch; OFF (default) shows only on first install of each beta version.",
             self._beta_every_boot,
         )
-        prev_btn = QPushButton("Preview beta warning")
+        prev_btn = QPushButton(tr("Preview beta warning"))
         prev_btn.setStyleSheet(
             f"QPushButton {{ background:{C['inset']}; color:{C['text']}; padding:8px 16px;"
             f" border:1px solid {C['border']}; border-radius:6px; font-size:12px; font-weight:600; }}"
@@ -295,7 +335,7 @@ class SettingsPageMixin:
         self._s_theme.setCurrentText(self.settings.value("theme", "Slate Professional"))
         self._s_theme.currentTextChanged.connect(self._apply_theme)
         self._s_theme.setVisible(False)
-        intro = QLabel("Whole-app live — buttons, cards, console, shimmer, cable/ORB recolor instantly. Each next theme is a touch more advanced.")
+        intro = QLabel(tr("Whole-app live — buttons, cards, console, shimmer, cable/ORB recolor instantly. Each next theme is a touch more advanced."))
         intro.setStyleSheet(f"color:{C['dim']}; font-size:11px;")
         intro.setWordWrap(True)
         bl.addWidget(intro)
@@ -381,7 +421,7 @@ class SettingsPageMixin:
             card.mousePressEvent = lambda e, t=th: self._s_theme.setCurrentText(t)
             grid.addWidget(card)
         bl.addWidget(grid_host)
-        hint = QLabel("Tip: cards only — no dropdown. Each next theme adds a stop/glow, fitted in a 3-column grid that never overflows.")
+        hint = QLabel(tr("Tip: cards only — no dropdown. Each next theme adds a stop/glow, fitted in a 3-column grid that never overflows."))
         hint.setStyleSheet(f"color:{C['dim']}; font-size:11px;")
         hint.setWordWrap(True)
         bl.addWidget(hint)
@@ -489,7 +529,7 @@ class SettingsPageMixin:
             row.addWidget(chip)
             row.addWidget(desc, 1)
             bl3.addLayout(row)
-        sc_hint = QLabel("Shortcuts are fixed in this build — custom key mapping is planned. Use Settings → Tools → Reset to restore defaults.")
+        sc_hint = QLabel(tr("Shortcuts are fixed in this build — custom key mapping is planned. Use Settings → Tools → Reset to restore defaults."))
         sc_hint.setStyleSheet(f"color:{C['dim']}; font-size:10px;")
         sc_hint.setWordWrap(True)
         bl3.addWidget(sc_hint)
@@ -543,17 +583,17 @@ class SettingsPageMixin:
         bl = self._settings_box("ACTIONS", lay)
         act = QHBoxLayout()
         act.setSpacing(10)
-        b1 = QPushButton("Rebuild bridge (cargo)")
+        b1 = QPushButton(tr("Rebuild bridge (cargo)"))
         b1.setStyleSheet(_btn_ghost())
         b1.setCursor(Qt.CursorShape.PointingHandCursor)
         b1.clicked.connect(self._rebuild_bridge)
         act.addWidget(b1)
-        b2 = QPushButton("Open log folder")
+        b2 = QPushButton(tr("Open log folder"))
         b2.setStyleSheet(_btn_ghost())
         b2.setCursor(Qt.CursorShape.PointingHandCursor)
         b2.clicked.connect(self._open_log_dir)
         act.addWidget(b2)
-        b3 = QPushButton("Reset all settings")
+        b3 = QPushButton(tr("Reset all settings"))
         b3.setStyleSheet(_btn_danger())
         b3.setCursor(Qt.CursorShape.PointingHandCursor)
         b3.clicked.connect(self._reset_settings)
@@ -603,7 +643,7 @@ class SettingsPageMixin:
         if _beta:
             ver_text += "  ·  BETA"
             # Beta pill badge
-            badge = QLabel("  BETA  ")
+            badge = QLabel(tr("  BETA  "))
             badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
             badge.setStyleSheet(
                 "color: #ffffff; background: qlineargradient(x1:0,y1:0,x2:1,y2:0,"

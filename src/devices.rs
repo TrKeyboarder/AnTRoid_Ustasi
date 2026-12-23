@@ -44,7 +44,10 @@ pub fn list_devices_filtered() -> Result<String> {
 /// handshake. States come from the system server when it runs; otherwise
 /// rows report presence with `unknown` state (honest, never guessed).
 pub fn list_devices_filtered_vid(vid_filter: Option<u16>) -> Result<String> {
-    let usb_devices = crate::usb::collect_devices(vid_filter)?;
+    let usb_devices = crate::usb::collect_devices(vid_filter).unwrap_or_else(|e| {
+        eprintln!("warning: USB enumeration failed: {e}");
+        Vec::new()
+    });
     let phones = crate::usb::filtering::filter_phones(&usb_devices);
 
     let adb_json = crate::adb::devices_json_no_probe().unwrap_or_else(|_| "[]".to_string());

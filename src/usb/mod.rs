@@ -620,7 +620,14 @@ pub fn find_bulk_endpoints(device: &DeviceInfo, interface_num: u8) -> Option<(u8
 
 /// Detect USB devices with optional VID filter
 pub fn detect(vid_filter: Option<u16>) -> Result<String> {
-    let devices = collect_devices(vid_filter)?;
+    // Enumeration can hard-fail where libusb has no USB access at all
+    // (containers/CI without /dev/bus/usb). Detection is a diagnostic:
+    // report an empty list with a stderr warning instead of dying, so
+    // callers (GUI startup, smoke tests) keep working.
+    let devices = collect_devices(vid_filter).unwrap_or_else(|e| {
+        eprintln!("warning: USB enumeration failed: {e}");
+        Vec::new()
+    });
     serde_json::to_string_pretty(&devices).map_err(|e| crate::error::BridgeError::Io(e.to_string()))
 }
 
@@ -897,6 +904,14 @@ mod tests {
     /// configuration, so collect_devices must still report them (with an empty
     /// interface list) instead of dropping them. This exercises the exact JSON
     /// contract the Python layer parses from `detect` / `detect-all`.
+    #[test]
+    fn detect_returns_json_even_without_usb() {
+        // Containers/CI have no usable USB stack: detect must degrade to
+        // an empty JSON list, not propagate the enumeration error.
+        let out = detect(None).expect("detect must not fail on enumeration errors");
+        assert!(out.trim_start().starts_with('['), "not JSON list: {out:.80}");
+    }
+
     #[test]
     fn download_mode_device_without_active_config_is_reported() {
         let info = DeviceInfo {

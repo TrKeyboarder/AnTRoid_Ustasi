@@ -1,0 +1,822 @@
+//! USB device filtering and USB↔ADB merging.
+//!
+//! Moves the Python device filtering/merging logic (from `python/core/devices.py`)
+//! into Rust for deterministic, efficient classification of phones vs. peripherals
+//! and stable device identity generation.
+//!
+//! This is a library-style API module: several `pub` items (`classify_mode`,
+//! `detect_merged`, `merge_devices`, `FilterCriteria`, ...) are the Python-facing
+//! surface and are not all referenced from the bridge binary's CLI path yet.
+#![allow(dead_code)]
+
+use crate::config::{DeviceInfo, InterfaceInfo};
+use crate::error::{BridgeError, Result};
+use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+
+/// Known phone vendor IDs (mirrors python/core/devices.py `KNOWN_PHONE_VIDS`)
+const KNOWN_PHONE_VIDS: &[u16] = &[
+    0x04E8, // Samsung
+    0x05C6, // Qualcomm
+    0x0E8D, // MediaTek
+    0x1782, // Spreadtrum/UNISOC
+    0x18D1, // Google
+    0x05AC, // Apple
+];
+
+/// MTK vendor IDs: the main 0x0E8D plus the OEM VIDs under which an MTK
+/// preloader/BROM re-enumerates (Sony 0x0FCE, LG 0x1004, OPPO 0x22D9,
+/// InFocus 0x9BB5). A bare stage (no interfaces, no strings) on any of
+/// these is still a phone flashing stage — never dropped.
+const MTK_OEM_VIDS: &[u16] = &[0x0E8D, 0x0FCE, 0x1004, 0x22D9, 0x9BB5];
+
+/// Generic Android vendor IDs (mirrors `ANDROID_GENERIC_VIDS`)
+const ANDROID_GENERIC_VIDS: &[u16] = &[
+    0x18D1, // Google
+    0x0BB4, // HTC
+    0x2717, // Xiaomi
+    0x2A70, // Xiaomi
+    0x12D1, // Huawei
+    0x22D9, // ZTE
+    0x2AE5, // OnePlus
+    0x22B8, // Motorola
+];
+
+/// Keywords in product/manufacturer that indicate a phone
+const PHONE_NAME_KEYWORDS: &[&str] = &[
+    "android",
+    "phone",
+    "tecno",
+    "infinix",
+    "itel",
+    "xiaomi",
+    "redmi",
+    "oppo",
+    "vivo",
+    "oneplus",
+    "realme",
+    "pixel",
+    "nexus",
+    "motorola",
+    "lenovo",
+    "huawei",
+    "honor",
+    "asus",
+    "transsion",
+    "spark",
+    "smartphone",
+];
+
+/// ADB device info (from `adb devices -l` output)
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AdbDevice {
+    pub serial: String,
+    pub state: String,
+    #[serde(default)]
+    pub extra: String,
+}
+
+/// Parse one `SERIAL\tstate extras` row (the `adb-devices` line contract)
+/// into an `AdbDevice`. Returns None for blank/malformed rows.
+///
+/// NOTE: `devices_json` emits a JSON array of these STRINGS, not objects —
+/// deserializing that array as `Vec<AdbDevice>` fails and silently yields
+/// an empty vec (killing the USB↔ADB merge, row `adb_state`, and standalone
+/// ADB rows). Always parse through here.
+pub fn parse_adb_line(line: &str) -> Option<AdbDevice> {
+    let mut parts = line.split_whitespace();
+    let serial = parts.next()?;
+    let state = parts.next()?;
+    if serial.is_empty() || state.is_empty() {
+        return None;
+    }
+    let extra: Vec<&str> = parts.collect();
+    Some(AdbDevice {
+        serial: serial.to_string(),
+        state: state.to_string(),
+        extra: extra.join(" "),
+    })
+}
+
+/// Parse a JSON array of `adb-devices` row strings (tolerates a JSON array
+/// of objects too, for forward compatibility).
+pub fn parse_adb_rows(json: &str) -> Vec<AdbDevice> {
+    let value: serde_json::Value = match serde_json::from_str(json) {
+        Ok(v) => v,
+        Err(_) => return Vec::new(),
+    };
+    match value {
+        serde_json::Value::Array(items) => items
+            .iter()
+            .filter_map(|item| match item {
+                serde_json::Value::String(s) => parse_adb_line(s),
+                serde_json::Value::Object(_) => serde_json::from_value(item.clone()).ok(),
+                _ => None,
+            })
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// Merged USB + ADB device entry with stable key and transports
+#[derive(Debug, Clone, Serialize)]
+pub struct MergedDeviceInfo {
+    pub key: String,
+    pub label: String,
+    pub transports: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usb: Option<DeviceInfo>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub adb: Option<AdbDevice>,
+}
+
+/// Normalize a serial number string (filter noise like "null", "?", etc.)
+pub fn normalize_serial(s: Option<&str>) -> String {
+    let s = (s.unwrap_or("")).trim();
+    if s.is_empty() || matches!(s.to_lowercase().as_str(), "null" | "none" | "unknown" | "?") {
+        return String::new();
+    }
+    s.to_string()
+}
+
+/// Test if a USB device is plausibly a phone/tablet (not a hub, keyboard, etc.)
+pub fn is_phone(d: &DeviceInfo) -> bool {
+    if KNOWN_PHONE_VIDS.contains(&d.vid) {
+        return true;
+    }
+
+    // MTK OEM VIDs (plus the main 0x0E8D): a bare preloader/BROM stage
+    // (no interfaces, no strings) is still captured.
+    if MTK_OEM_VIDS.contains(&d.vid) {
+        return true;
+    }
+
+    if d.interfaces
+        .iter()
+        .any(|i| i.class == 255 && i.subclass == 66)
+    {
+        return true;
+    }
+
+    if d.interfaces.iter().any(|i| i.class == 6) {
+        return true;
+    }
+
+    if ANDROID_GENERIC_VIDS.contains(&d.vid) {
+        return true;
+    }
+
+    let prod_lower = d
+        .product
+        .as_ref()
+        .map(|s| s.to_lowercase())
+        .unwrap_or_default();
+    let mfr_lower = d
+        .manufacturer
+        .as_ref()
+        .map(|s| s.to_lowercase())
+        .unwrap_or_default();
+
+    for keyword in PHONE_NAME_KEYWORDS {
+        if prod_lower.contains(keyword) || mfr_lower.contains(keyword) {
+            return true;
+        }
+    }
+
+    false
+}
+
+/// Generate a stable device key from USB and/or ADB info
+///
+/// Priority: ADB serial > USB serial > USB port numbers > volatile bus:addr.
+pub fn device_key(usb: Option<&DeviceInfo>, adb: Option<&AdbDevice>) -> String {
+    if let Some(adb) = adb {
+        let serial = normalize_serial(Some(&adb.serial));
+        if !serial.is_empty() {
+            return format!("adb:{}", serial);
+        }
+    }
+
+    if let Some(usb) = usb {
+        if let Some(serial) = &usb.serial {
+            let normalized = normalize_serial(Some(serial));
+            if !normalized.is_empty() {
+                return format!("adb:{}", normalized);
+            }
+        }
+
+        if !usb.port_numbers.is_empty() {
+            return format!("usb:{}", usb.port_numbers);
+        }
+
+        return format!(
+            "usb:{:04x}:{:04x}@{}:{}",
+            usb.vid, usb.pid, usb.bus, usb.address
+        );
+    }
+
+    String::new()
+}
+
+/// Compute transport modes for a device (job modes the UI can use)
+pub fn compute_transports(usb: &DeviceInfo, adb_serials: &HashSet<String>) -> Vec<String> {
+    let mut transports = Vec::new();
+    let vid = usb.vid;
+    let pid = usb.pid;
+
+    // vendor(66) subclass 66: protocol 1 = ADB, protocol 3 = FASTBOOT. The
+    // blanket check conflated them — a fastboot composite (255/66/3) was
+    // labeled ADB, and the fastboot transports never surfaced.
+    let has_adb_iface = usb
+        .interfaces
+        .iter()
+        .any(|i| i.class == 255 && i.subclass == 66 && i.protocol == 1);
+    let has_fastboot_iface = usb
+        .interfaces
+        .iter()
+        .any(|i| i.class == 255 && i.subclass == 66 && i.protocol == 3);
+    if has_fastboot_iface {
+        transports.push("FASTBOOT".to_string());
+    }
+    if has_adb_iface {
+        transports.push("ADB".to_string());
+    }
+
+    if vid == 0x04E8 {
+        if pid == 0x685C {
+            transports.push("Samsung BROM".to_string());
+        } else if crate::usb::SAMSUNG_ODIN_PIDS.contains(&pid) && !has_adb_iface {
+            transports.push("Download mode".to_string());
+        } else if crate::usb::SAMSUNG_ADB_PIDS.contains(&pid) && !has_adb_iface {
+            // ADB composites that don't expose the 255/66/1 descriptor.
+            transports.push("ADB".to_string());
+        } else if pid == 0x6860 || transports.is_empty() {
+            transports.push("MTP".to_string());
+        }
+
+        if let Some(serial) = &usb.serial {
+            let normalized = normalize_serial(Some(serial));
+            if !normalized.is_empty() && adb_serials.contains(&normalized) && !has_adb_iface {
+                transports.push("ADB".to_string());
+            }
+        }
+    } else if vid == 0x0E8D {
+        match pid {
+            0x0003 => transports.push("MTK BROM".to_string()),
+            0x2000 => transports.push("MTK BROM".to_string()),
+            0x0004 | 0x1004 => transports.push("MTK".to_string()),
+            _ => {}
+        }
+    } else if vid == 0x05C6 && crate::qualcomm::sahara::QCOM_DIAG_PIDS.contains(&pid) {
+        // Documented/observed DIAG composites (9006, 9026) - DIAG flows,
+        // never a Sahara hello.
+        transports.push("DIAG".to_string());
+    } else if vid == 0x05C6 && crate::qualcomm::sahara::QCOM_EDL_PIDS.contains(&pid) {
+        // The Sahara/EDL family: 0x9008 (EDL), 0x900E, 0x901D, ... — one
+        // entry per mode table.
+        transports.push("EDL".to_string());
+    } else if vid == 0x05C6 && crate::qualcomm::sahara::QCOM_ALL_PIDS.contains(&pid) {
+        // Qualcomm diag/modem PIDs outside the EDL family (0x9091 DIAG ...).
+        transports.push("DIAG".to_string());
+    } else if vid == 0x18D1 {
+        // FASTBOOT only when the gadget proves it: known fastboot PIDs
+        // (the 255/66/3 interface is already pushed above). An ADB-mode
+        // Pixel must not also offer FASTBOOT; MTP-only falls through to
+        // the MTP/USB bottom logic below.
+        if (pid == 0x4EE0 || pid == 0xD00D) && !has_adb_iface {
+            let fb = "FASTBOOT".to_string();
+            if !transports.contains(&fb) {
+                transports.push(fb);
+            }
+        }
+    } else if vid == 0x1782 {
+        transports.push("SPD".to_string());
+    }
+
+    if transports.is_empty() {
+        // A device with an actual MTP/still-image interface (class 6) IS a
+        // media-transfer phone (e.g. a Tecno in normal boot 0e8d:2008).
+        // Hardware with NO MTP interface keeps the honest "USB" label
+        // (readers, diag composites, mass-storage) — the blanket MTP label
+        // used to offer MTP-mode ops against hardware that has no MTP
+        // interface at all.
+        if usb.interfaces.iter().any(|i| i.class == 6) {
+            transports.push("MTP".to_string());
+        } else {
+            transports.push("USB".to_string());
+        }
+    }
+
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    for t in transports {
+        if !seen.contains(&t) {
+            seen.insert(t.clone());
+            out.push(t);
+        }
+    }
+
+    out
+}
+
+/// Compute a short human-readable label: product + serial + VID:PID
+pub fn compute_label(usb: &DeviceInfo, _adb_state_by_serial: &HashSet<String>) -> String {
+    let mfr = usb.manufacturer.as_ref().map(|s| s.trim()).unwrap_or("");
+    let prod = usb.product.as_ref().map(|s| s.trim()).unwrap_or("");
+    let name = if !prod.is_empty() {
+        prod
+    } else if !mfr.is_empty() {
+        mfr
+    } else {
+        "USB device"
+    };
+
+    let mut bits = vec![name.to_string()];
+
+    if let Some(serial) = &usb.serial {
+        let normalized = normalize_serial(Some(serial));
+        if !normalized.is_empty() {
+            bits.push(normalized);
+        }
+    }
+
+    bits.push(format!("{:04x}:{:04x}", usb.vid, usb.pid));
+
+    bits.join(" · ")
+}
+
+/// Alias kept for callers that used `device_label` naming.
+pub fn device_label(usb: &DeviceInfo, adb_state_by_serial: &HashSet<String>) -> String {
+    compute_label(usb, adb_state_by_serial)
+}
+
+/// Check if a PID is in the Samsung Odin download-mode list
+fn is_samsung_odin_pid(pid: u16) -> bool {
+    matches!(pid, 0x6601 | 0x685d | 0x68c3 | 0x68ef | 0x4eee | 0x4eef)
+}
+
+/// Filter USB devices to only phones (rejects hubs, keyboards, etc.)
+pub fn filter_phones(devices: &[DeviceInfo]) -> Vec<DeviceInfo> {
+    devices.iter().filter(|d| is_phone(d)).cloned().collect()
+}
+
+/// Merge USB device list and ADB device list into unified rows
+pub fn merge_devices(
+    usb_devices: &[DeviceInfo],
+    adb_devices: &[AdbDevice],
+) -> Vec<MergedDeviceInfo> {
+    let mut rows = Vec::new();
+    let mut claimed_adb = HashSet::new();
+
+    let mut adb_by_serial = std::collections::HashMap::new();
+    for adb in adb_devices {
+        let serial = normalize_serial(Some(&adb.serial));
+        if !serial.is_empty() {
+            adb_by_serial.insert(serial, adb.clone());
+        }
+    }
+
+    let adb_serials: HashSet<String> = adb_by_serial.keys().cloned().collect();
+
+    for usb in usb_devices {
+        if !is_phone(usb) {
+            continue;
+        }
+
+        let usb_serial = usb.serial.as_ref().and_then(|s| {
+            let norm = normalize_serial(Some(s));
+            if norm.is_empty() {
+                None
+            } else {
+                Some(norm)
+            }
+        });
+
+        let adb_match = usb_serial
+            .as_ref()
+            .and_then(|s| adb_by_serial.get(s).cloned());
+
+        if let Some(ref serial) = usb_serial {
+            if adb_by_serial.contains_key(serial) {
+                claimed_adb.insert(serial.clone());
+            }
+        }
+
+        let key = device_key(Some(usb), adb_match.as_ref());
+        let transports = compute_transports(usb, &adb_serials);
+        let label = compute_label(usb, &adb_serials);
+
+        rows.push(MergedDeviceInfo {
+            key,
+            label,
+            transports,
+            usb: Some(usb.clone()),
+            adb: adb_match,
+        });
+    }
+
+    for adb in adb_devices {
+        let serial = normalize_serial(Some(&adb.serial));
+        if serial.is_empty() || claimed_adb.contains(&serial) {
+            continue;
+        }
+
+        let key = format!("adb:{}", serial);
+        rows.push(MergedDeviceInfo {
+            key,
+            label: format!("{} [{}]", serial, adb.state),
+            transports: vec!["ADB".to_string()],
+            usb: None,
+            adb: Some(adb.clone()),
+        });
+    }
+
+    rows
+}
+
+/// Filter criteria for device detection
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct FilterCriteria {
+    pub require_serial: bool,
+    pub min_interfaces: usize,
+    pub vendor_ids: Option<Vec<u16>>,
+}
+
+/// Classify device mode from VID/PID and interfaces (Python-compatible mode strings)
+pub fn classify_mode(vid: u16, pid: u16, interfaces: &[InterfaceInfo]) -> String {
+    let has_adb_iface = interfaces
+        .iter()
+        .any(|i| i.class == 255 && i.subclass == 66);
+
+    match vid {
+        0x04E8 => {
+            if crate::usb::SAMSUNG_ODIN_PIDS.contains(&pid) && !has_adb_iface {
+                return "samsung-odin".to_string();
+            }
+            if pid == 0x685C {
+                return "samsung-brom".to_string();
+            }
+            if pid == 0x6860 {
+                return "android-mtp".to_string();
+            }
+            if has_adb_iface {
+                return "android-adb".to_string();
+            }
+            if interfaces.iter().any(|i| i.class == 3) {
+                return "samsung-hid".to_string();
+            }
+            "samsung".to_string()
+        }
+        0x0E8D => match pid {
+            0x0003 => "mediatek-brom".to_string(),
+            0x2000 => "mediatek-preloader".to_string(),
+            0x0004 | 0x1004 => "mediatek-da".to_string(),
+            _ => "mediatek".to_string(),
+        },
+        0x05C6 if crate::qualcomm::sahara::QCOM_DIAG_PIDS.contains(&pid) => {
+            "qualcomm-diag".to_string()
+        }
+        0x05C6 if crate::qualcomm::sahara::QCOM_EDL_PIDS.contains(&pid) => {
+            "qualcomm-edl".to_string()
+        }
+        0x05C6 if crate::qualcomm::sahara::QCOM_ALL_PIDS.contains(&pid) => {
+            "qualcomm-diag".to_string()
+        }
+        0x18D1 if pid == 0x4EE0 || pid == 0xD00D => "fastboot".to_string(),
+        0x18D1 => {
+            // ADB-mode Pixels must not read as fastboot (mirrors the
+            // compute_transports FASTBOOT PID gate above).
+            if has_adb_iface {
+                return "android-adb".to_string();
+            }
+            if interfaces.iter().any(|i| i.class == 6) {
+                return "android-mtp".to_string();
+            }
+            "google".to_string()
+        }
+        0x1782 => "spd".to_string(),
+        0x05AC => "apple".to_string(),
+        0x22B8 => {
+            if has_adb_iface {
+                return "motorola-adb".to_string();
+            }
+            if interfaces.iter().any(|i| i.class == 6) {
+                return "motorola-mtp".to_string();
+            }
+            "motorola".to_string()
+        }
+        _ if has_adb_iface => "android-adb".to_string(),
+        _ if interfaces.iter().any(|i| i.class == 6) => "android-mtp".to_string(),
+        _ => "other".to_string(),
+    }
+}
+
+/// Detect and merge USB + ADB devices in one call, emitting JSON rows.
+pub fn detect_merged(criteria: Option<&FilterCriteria>) -> Result<String> {
+    let vid_filter = criteria
+        .and_then(|c| c.vendor_ids.as_ref())
+        .and_then(|v| v.first().copied());
+
+    let usb_devices = crate::usb::collect_devices(vid_filter)?;
+    let phones = filter_phones(&usb_devices);
+
+    let adb_json = crate::adb::devices_json_no_probe().unwrap_or_else(|_| "[]".to_string());
+    let adb_devices: Vec<AdbDevice> = parse_adb_rows(&adb_json);
+
+    let rows = merge_devices(&phones, &adb_devices);
+
+    serde_json::to_string_pretty(&rows).map_err(|e| BridgeError::Io(e.to_string()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn dev(
+        vid: u16,
+        pid: u16,
+        product: Option<&str>,
+        interfaces: Vec<InterfaceInfo>,
+    ) -> DeviceInfo {
+        DeviceInfo {
+            vid,
+            pid,
+            bus: 1,
+            address: 3,
+            product: product.map(|s| s.to_string()),
+            manufacturer: None,
+            serial: None,
+            interfaces,
+            is_samsung: vid == 0x04E8,
+            configs: 1,
+            active_config: 0,
+            device_class: 0,
+            bcd_usb: 0x0200,
+            bcd_device: 0x0100,
+            device_speed: 3,
+            port_numbers: String::new(),
+            max_packet_size0: 64,
+            mode: "other".to_string(),
+        }
+    }
+
+    #[test]
+    fn normalize_serial_noise_and_valid() {
+        assert_eq!(normalize_serial(None), "");
+        assert_eq!(normalize_serial(Some("null")), "");
+        assert_eq!(normalize_serial(Some("  ABC123  ")), "ABC123");
+    }
+
+    #[test]
+    fn is_phone_rejects_hub_accepts_samsung() {
+        assert!(is_phone(&dev(0x04E8, 0x685D, None, vec![])));
+        assert!(!is_phone(&dev(0x9999, 0x9999, Some("USB Hub"), vec![])));
+    }
+
+    #[test]
+    fn device_key_prefers_serial_then_ports() {
+        let mut d = dev(0x04E8, 0x685D, None, vec![]);
+        d.serial = Some("ABC123".to_string());
+        assert_eq!(device_key(Some(&d), None), "adb:ABC123");
+
+        let mut d2 = dev(0x04E8, 0x685D, None, vec![]);
+        d2.port_numbers = "1-2-3".to_string();
+        assert_eq!(device_key(Some(&d2), None), "usb:1-2-3");
+    }
+
+    #[test]
+    fn classify_mode_samsung_odin_and_mtk_brom() {
+        assert_eq!(classify_mode(0x04E8, 0x685D, &[]), "samsung-odin");
+        assert_eq!(classify_mode(0x0E8D, 0x0003, &[]), "mediatek-brom");
+        assert_eq!(classify_mode(0x0E8D, 0x2000, &[]), "mediatek-preloader");
+        assert_eq!(classify_mode(0x05C6, 0x9008, &[]), "qualcomm-edl");
+    }
+
+    #[test]
+    fn classify_mode_qualcomm_edl_family_and_diag() {
+        // True EDL (Sahara): 9008 + 900E.
+        assert_eq!(classify_mode(0x05C6, 0x9008, &[]), "qualcomm-edl");
+        assert_eq!(classify_mode(0x05C6, 0x900E, &[]), "qualcomm-edl");
+        // Documented/observed DIAG composites stay diag, never EDL:
+        // 9006 is "HS-USB Diagnostics 9006", 9026 enumerates diag+modem+MS.
+        assert_eq!(classify_mode(0x05C6, 0x9006, &[]), "qualcomm-diag");
+        assert_eq!(classify_mode(0x05C6, 0x9026, &[]), "qualcomm-diag");
+        // Diag PIDs outside the EDL family stay diag, not edl.
+        assert_eq!(classify_mode(0x05C6, 0x9091, &[]), "qualcomm-diag");
+        // Unknown Qualcomm PIDs fall to classify_mode's generic "other".
+        assert_eq!(classify_mode(0x05C6, 0x1234, &[]), "other");
+    }
+
+    #[test]
+    fn compute_transports_qualcomm_edl_and_diag() {
+        // 9008/900E → EDL; 9006/9026 (Diag family) → DIAG so the DIAG
+        // flows are offered and no Sahara hello is attempted; plain DIAG
+        // pids → DIAG.
+        let adb: HashSet<String> = HashSet::new();
+        assert_eq!(
+            compute_transports(&dev(0x05C6, 0x9008, None, vec![]), &adb),
+            vec!["EDL".to_string()]
+        );
+        assert_eq!(
+            compute_transports(&dev(0x05C6, 0x900E, None, vec![]), &adb),
+            vec!["EDL".to_string()]
+        );
+        assert_eq!(
+            compute_transports(&dev(0x05C6, 0x9006, None, vec![]), &adb),
+            vec!["DIAG".to_string()]
+        );
+        assert_eq!(
+            compute_transports(&dev(0x05C6, 0x9026, None, vec![]), &adb),
+            vec!["DIAG".to_string()]
+        );
+        assert_eq!(
+            compute_transports(&dev(0x05C6, 0x9091, None, vec![]), &adb),
+            vec!["DIAG".to_string()]
+        );
+    }
+
+    #[test]
+    fn compute_transports_pixel_adb_has_no_fastboot() {
+        // A Pixel in normal ADB mode must not offer FASTBOOT (the old
+        // blanket 18D1 arm lit fastboot actions on ADB-mode phones).
+        let adb: HashSet<String> = HashSet::new();
+        let pixel_adb = dev(
+            0x18D1,
+            0x4EE7,
+            None,
+            vec![InterfaceInfo {
+                number: 0,
+                class: 255,
+                subclass: 66,
+                protocol: 1,
+                endpoints: vec![],
+            }],
+        );
+        let t = compute_transports(&pixel_adb, &adb);
+        assert!(t.contains(&"ADB".to_string()));
+        assert!(!t.contains(&"FASTBOOT".to_string()));
+        // Real fastboot gadget (PID + 255/66/3) still offers FASTBOOT.
+        let pixel_fb = dev(
+            0x18D1,
+            0x4EE0,
+            None,
+            vec![InterfaceInfo {
+                number: 0,
+                class: 255,
+                subclass: 66,
+                protocol: 3,
+                endpoints: vec![],
+            }],
+        );
+        assert_eq!(
+            compute_transports(&pixel_fb, &adb),
+            vec!["FASTBOOT".to_string()]
+        );
+    }
+
+    #[test]
+    fn compute_transports_samsung_adb_composite_without_iface() {
+        // Samsung debug composites (685E/68A3/6868) expose ADB even when
+        // the 255/66/1 descriptor is absent.
+        let adb: HashSet<String> = HashSet::new();
+        for pid in [0x685Eu16, 0x68A3, 0x6868] {
+            let t = compute_transports(&dev(0x04E8, pid, None, vec![]), &adb);
+            assert!(t.contains(&"ADB".to_string()), "pid {pid:04x}: {t:?}");
+        }
+    }
+
+    #[test]
+    fn is_phone_captures_bare_flashing_stages() {
+        // Parity with commercial suites: a bare preloader/BROM/diag stage
+        // (no interfaces, no strings) on phone-chip silicon is captured,
+        // never dropped.
+        assert!(is_phone(&dev(0x0E8D, 0x2000, None, vec![]))); // MTK preloader
+        assert!(is_phone(&dev(0x0E8D, 0x0003, None, vec![]))); // MTK BROM
+        assert!(is_phone(&dev(0x1004, 0x2000, None, vec![]))); // LG MTK preloader (OEM VID)
+        assert!(is_phone(&dev(0x22B8, 0x2E80, None, vec![]))); // Motorola fastboot (bare)
+        assert!(is_phone(&dev(0x05C6, 0x9008, None, vec![]))); // EDL
+        assert!(is_phone(&dev(0x05C6, 0x9006, None, vec![]))); // Diag 9006
+        assert!(is_phone(&dev(0x1782, 0x4D00, None, vec![]))); // SPD
+                                                               // Non-phone hardware stays out: keyboard, touchpanel, hub.
+        assert!(!is_phone(&dev(0x0461, 0x0010, None, vec![])));
+        assert!(!is_phone(&dev(0x0EEF, 0x7356, None, vec![])));
+        assert!(!is_phone(&dev(0x1D6B, 0x0002, None, vec![])));
+    }
+
+    #[test]
+    fn classify_mode_motorola() {
+        // Moto G6 `ali` MTP (no strings on some units): VID-based branch.
+        assert_eq!(classify_mode(0x22B8, 0x2E2C, &[]), "motorola");
+        // ADB composite (255/66/1).
+        assert_eq!(
+            classify_mode(
+                0x22B8,
+                0x2E80,
+                &[InterfaceInfo {
+                    number: 0,
+                    class: 255,
+                    subclass: 66,
+                    protocol: 1,
+                    endpoints: vec![]
+                }]
+            ),
+            "motorola-adb"
+        );
+        // MTP (image class 6).
+        assert_eq!(
+            classify_mode(
+                0x22B8,
+                0x2E82,
+                &[InterfaceInfo {
+                    number: 0,
+                    class: 6,
+                    subclass: 1,
+                    protocol: 1,
+                    endpoints: vec![]
+                }]
+            ),
+            "motorola-mtp"
+        );
+    }
+
+    #[test]
+    fn merge_usb_adb_by_serial() {
+        let mut usb = dev(0x04E8, 0x685D, Some("Samsung Galaxy"), vec![]);
+        usb.serial = Some("R9X".to_string());
+
+        let adb = vec![AdbDevice {
+            serial: "R9X".to_string(),
+            state: "device".to_string(),
+            extra: String::new(),
+        }];
+
+        let merged = merge_devices(&[usb], &adb);
+        assert_eq!(merged.len(), 1);
+        assert_eq!(merged[0].key, "adb:R9X");
+        assert!(merged[0].usb.is_some());
+        assert!(merged[0].adb.is_some());
+    }
+
+    #[test]
+    fn compute_transports_mtk_image_iface_is_mtp_not_usb() {
+        // Regression: a Tecno in normal boot (0e8d:2008, still-image/MTP
+        // interface) matched no flashing PID and fell through to "USB".
+        let serials: HashSet<String> = HashSet::new();
+        let tecno = dev(
+            0x0E8D,
+            0x2008,
+            Some("Android ADB Interface"),
+            vec![InterfaceInfo {
+                number: 0,
+                class: 6,
+                subclass: 1,
+                protocol: 1,
+                endpoints: vec![],
+            }],
+        );
+        assert_eq!(
+            compute_transports(&tecno, &serials),
+            vec!["MTP".to_string()]
+        );
+
+        // Hardware with no MTP interface keeps the honest "USB" label.
+        let modem = dev(0x413C, 0x818D, None, vec![]);
+        assert_eq!(
+            compute_transports(&modem, &serials),
+            vec!["USB".to_string()]
+        );
+
+        // Flashing-mode PIDs keep their MTK transports.
+        let brom = dev(0x0E8D, 0x0003, None, vec![]);
+        assert_eq!(
+            compute_transports(&brom, &serials),
+            vec!["MTK BROM".to_string()]
+        );
+    }
+}
+#[cfg(test)]
+mod presence_parse_tests {
+    use super::{parse_adb_line, parse_adb_rows};
+
+    #[test]
+    fn line_contract_parses() {
+        let d = parse_adb_line("06977371AD102074\tdevice 2-1.2 product:KG6").unwrap();
+        assert_eq!(d.serial, "06977371AD102074");
+        assert_eq!(d.state, "device");
+        assert!(d.extra.contains("product:KG6"));
+        assert!(parse_adb_line("").is_none());
+        assert!(parse_adb_line("onlyserial").is_none());
+    }
+
+    #[test]
+    fn string_arrays_parse_objects_too() {
+        // devices_json emits an array of STRINGS: this must not silently
+        // become an empty vec (that killed the USB-ADB merge outright).
+        let rows = parse_adb_rows("[\"AAA\\tdevice x\", \"BBB\\tunknown transport:usb\"]");
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0].serial, "AAA");
+        assert_eq!(rows[1].state, "unknown");
+        assert!(parse_adb_rows("not json").is_empty());
+        assert!(parse_adb_rows("{}").is_empty());
+    }
+}

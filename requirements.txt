@@ -1,0 +1,13 @@
+# Native GUI: PyQt6
+PyQt6>=6.5,<7
+
+# MDM provisioning QR generation (used by the MDM/QR flow)
+segno>=1.6,<2
+
+# LZ4 / zstd firmware decompression (dual support — lz4 legacy, zstd preferred)
+lz4>=4.0,<5
+zstandard>=0.22
+
+# Samsung FUS firmware downloader & decryption
+git+https://github.com/nlscc/samloader.git@0e53d8032699a4039ea6f5310ebec05f8f417f07
+requests>=2.28,<3

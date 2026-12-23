@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashpilot"
+version = "1.3.2"
+description = "Open-source FRP reset and firmware flashing toolbox for Samsung, MediaTek, Qualcomm and UNISOC devices"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.5,<7",
+    "segno>=1.6,<2",
+    "lz4>=4.0,<5",
+    "zstandard>=0.22",
+    "requests>=2.28,<3",
+    "samloader @ git+https://github.com/nlscc/samloader.git@0e53d8032699a4039ea6f5310ebec05f8f417f07",
+]
+
+[project.urls]
+Homepage = "https://github.com/TrKeyboarder/flashpilot"
+Repository = "https://github.com/TrKeyboarder/flashpilot"
+
+[tool.setuptools]
+packages = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+markers = [
+    "hil: hardware-in-the-loop tests needing attached devices (skipped unless --hil)",
+]

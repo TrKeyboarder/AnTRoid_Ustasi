@@ -1,0 +1,1682 @@
+[
+  {
+    "key": "odin_preflight",
+    "label": "Pre-flight validation",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_advanced_flash",
+    "label": "Advanced flash (AP/BL/CP/CSC + Unofficial)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_flash_tar",
+    "label": "Flash firmware tar (native)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_check_tar",
+    "label": "Check firmware archive (native)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_efs_backup",
+    "label": "EFS backup",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_efs_restore",
+    "label": "EFS restore",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_sales_code",
+    "label": "Change sales code (CSC)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_preflight",
+    "label": "Pre-flight validation",
+    "job": "Flash Firmware",
+    "mode": "MTP"
+  },
+  {
+    "key": "odin_advanced_flash",
+    "label": "Advanced flash (AP/BL/CP/CSC + Unofficial)",
+    "job": "Flash Firmware",
+    "mode": "MTP"
+  },
+  {
+    "key": "odin_flash_tar",
+    "label": "Flash firmware tar (native)",
+    "job": "Flash Firmware",
+    "mode": "MTP"
+  },
+  {
+    "key": "odin_check_tar",
+    "label": "Check firmware archive (native)",
+    "job": "Flash Firmware",
+    "mode": "MTP"
+  },
+  {
+    "key": "odin_list_devices",
+    "label": "List download devices (native)",
+    "job": "Flash Firmware",
+    "mode": "MTP"
+  },
+  {
+    "key": "odin_preflight",
+    "label": "Pre-flight validation",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_advanced_flash",
+    "label": "Advanced flash (AP/BL/CP/CSC + Unofficial)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_flash_tar",
+    "label": "Flash firmware tar (native)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_check_tar",
+    "label": "Check firmware archive (native)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_list_devices",
+    "label": "List download devices (native)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_pit_tools",
+    "label": "PIT tools (dump/compare/repartition)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_flash_partition",
+    "label": "Flash single partition (raw)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_flash_multi",
+    "label": "Flash multiple partitions (native Odin)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_send_pit",
+    "label": "Send PIT to device (repartition)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_vbmeta",
+    "label": "VBMETA / AVB signature control",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "drk_repair",
+    "label": "DRK repair (BL+CP reflash guide)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_preflight",
+    "label": "Pre-flight validation",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_advanced_flash",
+    "label": "Advanced flash (AP/BL/CP/CSC + Unofficial)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_flash_tar",
+    "label": "Flash firmware tar (native)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_check_tar",
+    "label": "Check firmware archive (native)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_list_devices",
+    "label": "List download devices (native)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_pit_tools",
+    "label": "PIT tools (dump/compare/repartition)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_flash_partition",
+    "label": "Flash single partition (raw)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_flash_multi",
+    "label": "Flash multiple partitions (native Odin)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_send_pit",
+    "label": "Send PIT to device (repartition)",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_vbmeta",
+    "label": "VBMETA / AVB signature control",
+    "job": "Flash Firmware",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "mtk_auth_flash",
+    "label": "MTK auth-bypass flash (signed devices)",
+    "job": "Flash Firmware",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_auth_flash",
+    "label": "MTK auth-bypass flash (signed devices)",
+    "job": "Flash Firmware",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "adb_frp",
+    "label": "ADB FRP clear",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_qr_provision",
+    "label": "FRP bypass (QR provisioning, Android 10-14)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_fake_login",
+    "label": "Easy Login - FlashPilot DPC (QR provisioning)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_fake_login_testdpc",
+    "label": "Easy Login - TestDPC (QR)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_fake_login_adp",
+    "label": "Easy Login - Device Policy (QR)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_alliance",
+    "label": "FRP bypass (Alliance Shield, Knox admin)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_browser",
+    "label": "frp bypass (browser)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_emergency",
+    "label": "frp bypass (emergency call)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_settings",
+    "label": "frp bypass (settings)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "huawei_frp_guide",
+    "label": "Huawei FRP guide (honest scope)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "moto_frp_adb",
+    "label": "Motorola FRP reset (ADB)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "at_method",
+    "label": "bypass FRP (MTP/AT, commercial)",
+    "job": "Remove FRP",
+    "mode": "MTP"
+  },
+  {
+    "key": "enable_adb",
+    "label": "enable usb debugging (adb) — strong",
+    "job": "Remove FRP",
+    "mode": "MTP"
+  },
+  {
+    "key": "test_mode",
+    "label": "Test mode (*#0*#) ADB bypass",
+    "job": "Remove FRP",
+    "mode": "MTP"
+  },
+  {
+    "key": "download_frp",
+    "label": "FRP clear (download mode - combo firmware + ADB)",
+    "job": "Remove FRP",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_enable_adb",
+    "label": "Enable ADB (download mode - combo firmware)",
+    "job": "Remove FRP",
+    "mode": "Download mode"
+  },
+  {
+    "key": "download_frp",
+    "label": "FRP clear (download mode - combo firmware + ADB)",
+    "job": "Remove FRP",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_enable_adb",
+    "label": "Enable ADB (download mode - combo firmware)",
+    "job": "Remove FRP",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "mtk_combo_flash",
+    "label": "flash combination firmware (MediaTek)",
+    "job": "Remove FRP",
+    "mode": "MTK"
+  },
+  {
+    "key": "fastboot_frp",
+    "label": "fastboot FRP bypass",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_unlock",
+    "label": "fastboot unlock bootloader",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_wipe",
+    "label": "fastboot wipe userdata",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "moto_frp_fastboot",
+    "label": "Motorola FRP remove (fastboot · CVE-2016-10277)",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "moto_fb_frp",
+    "label": "Motorola fastboot staged FRP (flash + reboot cycles)",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "moto_fb_factory_adb",
+    "label": "Motorola factory-bootmode ADB cycle (fb_mode_set + reboots)",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "edl_auto",
+    "label": "edl_auto",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "edl_frp",
+    "label": "edl_frp",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "edl_enable_adb",
+    "label": "edl_enable_adb",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "edl_detect",
+    "label": "edl_detect",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcom_verify",
+    "label": "Qualcomm verify-after-write (SHA-256)",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "screen_lock_remove",
+    "label": "screen lock remove (ADB)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_locksettings",
+    "label": "screen lock remove (ADB locksettings, Android 8/9)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_csc",
+    "label": "screen lock remove (adb or CSC flash - factory reset)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_recovery",
+    "label": "screen lock remove (Recovery)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_comprehensive",
+    "label": "screen lock remove (Comprehensive)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "enable_adb",
+    "label": "enable usb debugging (adb) — strong",
+    "job": "Remove Screen Lock",
+    "mode": "MTP"
+  },
+  {
+    "key": "test_mode",
+    "label": "Test mode (*#0*#) ADB bypass",
+    "job": "Remove Screen Lock",
+    "mode": "MTP"
+  },
+  {
+    "key": "screen_lock_download",
+    "label": "Remove Screen Lock (download mode - combo firmware + ADB)",
+    "job": "Remove Screen Lock",
+    "mode": "Download mode"
+  },
+  {
+    "key": "screen_lock_csc",
+    "label": "screen lock remove (adb or CSC flash - factory reset)",
+    "job": "Remove Screen Lock",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_enable_adb",
+    "label": "Enable ADB (download mode - combo firmware)",
+    "job": "Remove Screen Lock",
+    "mode": "Download mode"
+  },
+  {
+    "key": "screen_lock_download",
+    "label": "Remove Screen Lock (download mode - combo firmware + ADB)",
+    "job": "Remove Screen Lock",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "screen_lock_csc",
+    "label": "screen lock remove (adb or CSC flash - factory reset)",
+    "job": "Remove Screen Lock",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "odin_enable_adb",
+    "label": "Enable ADB (download mode - combo firmware)",
+    "job": "Remove Screen Lock",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "mtk_recovery_reset",
+    "label": "recovery factory reset (MediaTek)",
+    "job": "Remove Screen Lock",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_combo_flash",
+    "label": "flash combination firmware (MediaTek)",
+    "job": "Remove Screen Lock",
+    "mode": "MTK"
+  },
+  {
+    "key": "fastboot_wipe",
+    "label": "fastboot wipe userdata",
+    "job": "Remove Screen Lock",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_erase",
+    "label": "fastboot erase partition",
+    "job": "Remove Screen Lock",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_frp",
+    "label": "fastboot FRP bypass",
+    "job": "Remove Screen Lock",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "screen_lock_edl",
+    "label": "screen lock remove (EDL)",
+    "job": "Remove Screen Lock",
+    "mode": "EDL"
+  },
+  {
+    "key": "adb_info",
+    "label": "adb read info",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "kg_state_check",
+    "label": "KG state check",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "oem_unlock_guide",
+    "label": "bootloader unlock guide (checks + steps)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "recovery",
+    "label": "recovery mode",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "at_info",
+    "label": "at read info (MTP/AT)",
+    "job": "Read Device Info",
+    "mode": "MTP"
+  },
+  {
+    "key": "enable_adb",
+    "label": "enable usb debugging (adb) — strong",
+    "job": "Read Device Info",
+    "mode": "MTP"
+  },
+  {
+    "key": "test_mode",
+    "label": "Test mode (*#0*#) ADB bypass",
+    "job": "Read Device Info",
+    "mode": "MTP"
+  },
+  {
+    "key": "download_mode_info",
+    "label": "download mode info (real Odin read)",
+    "job": "Read Device Info",
+    "mode": "Download mode"
+  },
+  {
+    "key": "kg_state_check",
+    "label": "KG state check",
+    "job": "Read Device Info",
+    "mode": "Download mode"
+  },
+  {
+    "key": "download_mode_info",
+    "label": "download mode info (real Odin read)",
+    "job": "Read Device Info",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "mtk_download_info",
+    "label": "MediaTek download info",
+    "job": "Read Device Info",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_brom_info",
+    "label": "MediaTek BROM / preloader detection",
+    "job": "Read Device Info",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_brom_backup",
+    "label": "MTK BROM read & backup (bootloader + security area)",
+    "job": "Read Device Info",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_crash_brom",
+    "label": "MTK crash preloader into BROM",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_brom_info",
+    "label": "MediaTek BROM / preloader detection",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_brom_backup",
+    "label": "MTK BROM read & backup (bootloader + security area)",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_verify",
+    "label": "MTK verify-after-write (SHA-256)",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "fastboot_devices",
+    "label": "fastboot list devices",
+    "job": "Read Device Info",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_getvar",
+    "label": "fastboot getvar all",
+    "job": "Read Device Info",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot",
+    "label": "fastboot device overview",
+    "job": "Read Device Info",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "oem_unlock_guide",
+    "label": "bootloader unlock guide (checks + steps)",
+    "job": "Read Device Info",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "edl_detect",
+    "label": "edl_detect",
+    "job": "Read Device Info",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcom_detect_info",
+    "label": "Qualcomm detect + info (read-only)",
+    "job": "Read Device Info",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcom_verify",
+    "label": "Qualcomm verify-after-write (SHA-256)",
+    "job": "Read Device Info",
+    "mode": "EDL"
+  },
+  {
+    "key": "spd_detect_info",
+    "label": "SPD detect + info (read-only)",
+    "job": "Read Device Info",
+    "mode": "SPD"
+  },
+  {
+    "key": "detect",
+    "label": "detect",
+    "job": "Detect Devices",
+    "mode": "ADB"
+  },
+  {
+    "key": "detect",
+    "label": "detect",
+    "job": "Detect Devices",
+    "mode": "MTP"
+  },
+  {
+    "key": "detect",
+    "label": "detect",
+    "job": "Detect Devices",
+    "mode": "Download mode"
+  },
+  {
+    "key": "detect",
+    "label": "detect",
+    "job": "Detect Devices",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "mtk_download_info",
+    "label": "MediaTek download info",
+    "job": "Detect Devices",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_brom_info",
+    "label": "MediaTek BROM / preloader detection",
+    "job": "Detect Devices",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_brom_backup",
+    "label": "MTK BROM read & backup (bootloader + security area)",
+    "job": "Detect Devices",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_crash_brom",
+    "label": "MTK crash preloader into BROM",
+    "job": "Detect Devices",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_brom_info",
+    "label": "MediaTek BROM / preloader detection",
+    "job": "Detect Devices",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_brom_backup",
+    "label": "MTK BROM read & backup (bootloader + security area)",
+    "job": "Detect Devices",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "fastboot_devices",
+    "label": "fastboot list devices",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_getvar",
+    "label": "fastboot getvar all",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot",
+    "label": "fastboot device overview",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "detect",
+    "label": "detect",
+    "job": "Detect Devices",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcom_detect_info",
+    "label": "Qualcomm detect + info (read-only)",
+    "job": "Detect Devices",
+    "mode": "EDL"
+  },
+  {
+    "key": "spd_detect_info",
+    "label": "SPD detect + info (read-only)",
+    "job": "Detect Devices",
+    "mode": "SPD"
+  },
+  {
+    "key": "reboot_recovery",
+    "label": "reboot to recovery",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_download",
+    "label": "reboot to download mode",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_edl",
+    "label": "reboot to EDL (Qualcomm)",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_bootloader",
+    "label": "reboot to fastboot/bootloader",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_recovery",
+    "label": "reboot to recovery",
+    "job": "Reboot",
+    "mode": "MTP"
+  },
+  {
+    "key": "reboot_download",
+    "label": "reboot to download mode",
+    "job": "Reboot",
+    "mode": "MTP"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "MTP"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "Download mode"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "MTK"
+  },
+  {
+    "key": "fastboot_reboot",
+    "label": "fastboot reboot",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_reboot_bootloader",
+    "label": "fastboot reboot to bootloader",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_recovery",
+    "label": "fastboot reboot to recovery",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_continue",
+    "label": "fastboot continue boot",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "EDL"
+  },
+  {
+    "key": "repair_settings",
+    "label": "repair settings app crash (A14 / A145P etc.)",
+    "job": "Repair Settings",
+    "mode": "ADB"
+  },
+  {
+    "key": "fix_adb_auth",
+    "label": "Fix ADB authorization (unauthorized, no dialog)",
+    "job": "Repair Settings",
+    "mode": "ADB"
+  },
+  {
+    "key": "enable_adb",
+    "label": "enable usb debugging (adb) — strong",
+    "job": "Repair Settings",
+    "mode": "MTP"
+  },
+  {
+    "key": "test_mode",
+    "label": "Test mode (*#0*#) ADB bypass",
+    "job": "Repair Settings",
+    "mode": "MTP"
+  },
+  {
+    "key": "carrier_lock_status",
+    "label": "carrier lock status (read-only)",
+    "job": "Unlock Carrier",
+    "mode": "ADB"
+  },
+  {
+    "key": "carrier_lock_mtk",
+    "label": "MTK nvram simlock read/backup/analyze (A05/A06)",
+    "job": "Unlock Carrier",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mdm_diagnostics",
+    "label": "mdm diagnostics / analysis",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock",
+    "label": "mdm / device-owner unlock - smart",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock_comprehensive",
+    "label": "mdm / device-owner unlock - comprehensive / deep",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock_recovery",
+    "label": "mdm / device-owner unlock - recovery (no wipe)",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock_recovery_wipe",
+    "label": "mdm / device-owner unlock - recovery (with user-data wipe)",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_qr",
+    "label": "mdm qr code generator (Android Enterprise)",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "enable_adb",
+    "label": "enable usb debugging (adb) — strong",
+    "job": "Remove MDM",
+    "mode": "MTP"
+  },
+  {
+    "key": "test_mode",
+    "label": "Test mode (*#0*#) ADB bypass",
+    "job": "Remove MDM",
+    "mode": "MTP"
+  },
+  {
+    "key": "fastboot_wipe",
+    "label": "fastboot wipe userdata",
+    "job": "Remove MDM",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_frp",
+    "label": "fastboot FRP bypass",
+    "job": "Remove MDM",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "knox_check",
+    "label": "Knox warranty check (EXPERIMENTAL)",
+    "job": "Knox / Warranty",
+    "mode": "ADB"
+  },
+  {
+    "key": "kg_remove",
+    "label": "KG remove (patch vbmeta)",
+    "job": "Knox / Warranty",
+    "mode": "ADB"
+  },
+  {
+    "key": "knox_check",
+    "label": "Knox warranty check (EXPERIMENTAL)",
+    "job": "Knox / Warranty",
+    "mode": "Download mode"
+  },
+  {
+    "key": "knox_bypass",
+    "label": "Knox bypass (EXPERIMENTAL — irreversible)",
+    "job": "Knox / Warranty",
+    "mode": "Download mode"
+  },
+  {
+    "key": "knox_check",
+    "label": "Knox warranty check (EXPERIMENTAL)",
+    "job": "Knox / Warranty",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "knox_bypass",
+    "label": "Knox bypass (EXPERIMENTAL — irreversible)",
+    "job": "Knox / Warranty",
+    "mode": "Samsung BROM"
+  },
+  {
+    "key": "qcn_backup",
+    "label": "QCN backup (EXPERIMENTAL)",
+    "job": "QCN / Modem",
+    "mode": "ADB"
+  },
+  {
+    "key": "qcn_nv_browser",
+    "label": "QCN NV browser (backup inspector)",
+    "job": "QCN / Modem",
+    "mode": "ADB"
+  },
+  {
+    "key": "qcn_efs_explorer",
+    "label": "QCN EFS explorer (backup inspector)",
+    "job": "QCN / Modem",
+    "mode": "ADB"
+  },
+  {
+    "key": "qcn_backup",
+    "label": "QCN backup (EXPERIMENTAL)",
+    "job": "QCN / Modem",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcn_restore",
+    "label": "QCN restore (EXPERIMENTAL)",
+    "job": "QCN / Modem",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcn_imei_repair",
+    "label": "QCN IMEI repair (EXPERIMENTAL — restore-only)",
+    "job": "QCN / Modem",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcn_nv_browser",
+    "label": "QCN NV browser (backup inspector)",
+    "job": "QCN / Modem",
+    "mode": "EDL"
+  },
+  {
+    "key": "qcn_efs_explorer",
+    "label": "QCN EFS explorer (backup inspector)",
+    "job": "QCN / Modem",
+    "mode": "EDL"
+  },
+  {
+    "key": "imei_repair_mtk",
+    "label": "MTK IMEI repair (EXPERIMENTAL — restore-only)",
+    "job": "IMEI Repair / Change",
+    "mode": "ADB"
+  },
+  {
+    "key": "imei_repair_spd",
+    "label": "SPD IMEI repair (EXPERIMENTAL — restore-only)",
+    "job": "IMEI Repair / Change",
+    "mode": "ADB"
+  },
+  {
+    "key": "imei_change_spd",
+    "label": "SPD IMEI change (EXPERIMENTAL — double-gated)",
+    "job": "IMEI Repair / Change",
+    "mode": "ADB"
+  },
+  {
+    "key": "imei_repair_mtk",
+    "label": "MTK IMEI repair (EXPERIMENTAL — restore-only)",
+    "job": "IMEI Repair / Change",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "imei_change_mtk",
+    "label": "MTK IMEI change (EXPERIMENTAL — double-gated)",
+    "job": "IMEI Repair / Change",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "qcn_imei_repair",
+    "label": "QCN IMEI repair (EXPERIMENTAL — restore-only)",
+    "job": "IMEI Repair / Change",
+    "mode": "EDL"
+  },
+  {
+    "key": "emmc_health",
+    "label": "eMMC/UFS health (read-only)",
+    "job": "eMMC / UFS",
+    "mode": "ADB"
+  },
+  {
+    "key": "emmc_raw",
+    "label": "eMMC/UFS raw NAND (EXPERIMENTAL — brick risk)",
+    "job": "eMMC / UFS",
+    "mode": "ADB"
+  },
+  {
+    "key": "factory_reset",
+    "label": "factory reset",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "setup_wizard",
+    "label": "Setup Wizard ADB bypass",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "fastboot_flash",
+    "label": "fastboot flash partition",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_format",
+    "label": "fastboot format partition",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_lock",
+    "label": "fastboot relock bootloader",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_set_active",
+    "label": "fastboot set active slot",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_oem",
+    "label": "fastboot oem command",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "apple_info",
+    "label": "Apple info (EXPERIMENTAL — read-only)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "apple_passcode_guide",
+    "label": "iPhone passcode scope guide (honest)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "apple_icloud_remove",
+    "label": "Apple iCloud Remove (EXPERIMENTAL — edu only)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "apple_icloud_add",
+    "label": "Apple iCloud Add (EXPERIMENTAL — edu only)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "ofp_extract",
+    "label": "Oppo OFP prepare (extract / guidance)",
+    "job": "Flash Firmware",
+    "mode": "SPD"
+  },
+  {
+    "key": "pac_extract",
+    "label": "SPD PAC extract (file to folder)",
+    "job": "Flash Firmware",
+    "mode": "SPD"
+  },
+  {
+    "key": "pac_pack",
+    "label": "SPD PAC pack (folder to file)",
+    "job": "Flash Firmware",
+    "mode": "SPD"
+  },
+  {
+    "key": "reboot_normal",
+    "label": "reboot normally",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_recovery",
+    "label": "reboot to recovery",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_download",
+    "label": "reboot to download mode",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_edl",
+    "label": "reboot to EDL (Qualcomm)",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "reboot_bootloader",
+    "label": "reboot to fastboot/bootloader",
+    "job": "Reboot",
+    "mode": "ADB"
+  },
+  {
+    "key": "recovery",
+    "label": "reboot to recovery (adb)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "fastboot_reboot_bootloader",
+    "label": "fastboot reboot to bootloader",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_recovery",
+    "label": "fastboot reboot to recovery",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_continue",
+    "label": "fastboot continue boot",
+    "job": "Reboot",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_set_active",
+    "label": "fastboot set active slot",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_devices",
+    "label": "fastboot devices",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot_getvar",
+    "label": "fastboot getvar",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "fastboot",
+    "label": "fastboot raw command",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "adb_info",
+    "label": "adb read info",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "kg_state_check",
+    "label": "Knox Guard (KG) state check",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "detect",
+    "label": "Full device detection (all USB)",
+    "job": "Detect Devices",
+    "mode": "ADB"
+  },
+  {
+    "key": "download_mode_info",
+    "label": "download mode info (real Odin read)",
+    "job": "Read Device Info",
+    "mode": "Download mode"
+  },
+  {
+    "key": "mtk_download_info",
+    "label": "MediaTek download mode info",
+    "job": "Read Device Info",
+    "mode": "MTK"
+  },
+  {
+    "key": "spd_detect_info",
+    "label": "SPD/UNISOC detect + info (read-only)",
+    "job": "Read Device Info",
+    "mode": "SPD"
+  },
+  {
+    "key": "qcom_detect_info",
+    "label": "Qualcomm detect + Sahara info (read-only)",
+    "job": "Read Device Info",
+    "mode": "EDL"
+  },
+  {
+    "key": "moto_frp_adb",
+    "label": "Motorola FRP reset (adb)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_locksettings",
+    "label": "Screen lock removal (locksettings)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_browser",
+    "label": "frp bypass (browser)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_emergency",
+    "label": "frp bypass (emergency call)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_settings",
+    "label": "frp bypass (settings)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "test_mode",
+    "label": "test mode (*#0*#) + ADB bypass",
+    "job": "Remove FRP",
+    "mode": "MTP"
+  },
+  {
+    "key": "oem_unlock_guide",
+    "label": "Bootloader unlock guide (no writes)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "huawei_frp_guide",
+    "label": "Huawei / Honor FRP guide",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "fix_adb_auth",
+    "label": "Fix ADB authorization",
+    "job": "Repair Settings",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_csc",
+    "label": "Screen lock removal (adb + CSC fallback)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_comprehensive",
+    "label": "Comprehensive screen lock removal",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_list_devices",
+    "label": "List download devices (native)",
+    "job": "Flash Firmware",
+    "mode": "MTP"
+  },
+  {
+    "key": "odin_flash_tar",
+    "label": "Flash firmware tar (native)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_check_tar",
+    "label": "Check firmware archive (native)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "carrier_lock_status",
+    "label": "Carrier / SIM-lock status check",
+    "job": "Unlock Carrier",
+    "mode": "ADB"
+  },
+  {
+    "key": "mtk_verify",
+    "label": "MTK verify-after-write (read back + SHA-256)",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "carrier_lock_mtk",
+    "label": "Carrier unlock via AT chain (MTK)",
+    "job": "Unlock Carrier",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_brom_info",
+    "label": "MediaTek BROM info (extended detect)",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "mtk_crash_brom",
+    "label": "MTK crash preloader to BROM",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "qcom_verify",
+    "label": "Qualcomm verify-after-write",
+    "job": "Read Device Info",
+    "mode": "EDL"
+  },
+  {
+    "key": "edl_detect",
+    "label": "EDL detect (watch 05c6:9008)",
+    "job": "Detect Devices",
+    "mode": "EDL"
+  },
+  {
+    "key": "apple_info",
+    "label": "Apple device info (read-only, EXPERIMENTAL)",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  },
+  {
+    "key": "pac_extract",
+    "label": "Extract SPD PAC container",
+    "job": "Flash Firmware",
+    "mode": "SPD"
+  },
+  {
+    "key": "pac_pack",
+    "label": "Pack folder to PAC container",
+    "job": "Flash Firmware",
+    "mode": "SPD"
+  },
+  {
+    "key": "emmc_health",
+    "label": "eMMC / UFS health read",
+    "job": "eMMC / UFS",
+    "mode": "ADB"
+  },
+  {
+    "key": "qcn_backup",
+    "label": "QCN backup (modemst over EDL)",
+    "job": "QCN / Modem",
+    "mode": "EDL"
+  },
+  {
+    "key": "at_info",
+    "label": "MTP / AT target info",
+    "job": "Read Device Info",
+    "mode": "MTP"
+  },
+  {
+    "key": "knox_check",
+    "label": "Knox warranty check (EXPERIMENTAL)",
+    "job": "Knox / Warranty",
+    "mode": "ADB"
+  },
+  {
+    "key": "fastboot_lock",
+    "label": "fastboot re-lock bootloader",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "screen_lock_recovery",
+    "label": "Screen lock removal (recovery menu)",
+    "job": "Remove Screen Lock",
+    "mode": "ADB"
+  },
+  {
+    "key": "download_frp",
+    "label": "FRP bypass - download mode (combo + adb)",
+    "job": "Remove FRP",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_enable_adb",
+    "label": "Enable ADB - download mode (combo firmware)",
+    "job": "Remove FRP",
+    "mode": "Download mode"
+  },
+  {
+    "key": "mtk_combo_flash",
+    "label": "MediaTek combo firmware flash",
+    "job": "Remove FRP",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_recovery_reset",
+    "label": "Recovery factory reset (guided, no PC)",
+    "job": "Remove Screen Lock",
+    "mode": "MTK"
+  },
+  {
+    "key": "screen_lock_download",
+    "label": "Screen lock removal - download mode (combo + adb)",
+    "job": "Remove Screen Lock",
+    "mode": "Download mode"
+  },
+  {
+    "key": "drk_repair",
+    "label": "Samsung DRK repair guidance",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_sales_code",
+    "label": "Change sales code (CSC)",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_efs_backup",
+    "label": "EFS backup",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_efs_restore",
+    "label": "EFS restore",
+    "job": "Flash Firmware",
+    "mode": "ADB"
+  },
+  {
+    "key": "odin_pit_tools",
+    "label": "PIT tools (dump / compare)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_flash_partition",
+    "label": "Flash one partition (native)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_flash_multi",
+    "label": "Flash multiple partitions (native)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "odin_send_pit",
+    "label": "Send PIT (repartition, ADVANCED)",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "frp_qr_provision",
+    "label": "FRP bypass - QR provisioning",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_fake_login",
+    "label": "Easy Login - FlashPilot DPC",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_fake_login_testdpc",
+    "label": "Easy Login - TestDPC",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_fake_login_adp",
+    "label": "Easy Login - Device Policy",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "frp_alliance",
+    "label": "FRP bypass - Alliance Shield (Knox)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_qr",
+    "label": "MDM provisioning QR generator",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_diagnostics",
+    "label": "MDM diagnostics (read-only)",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock",
+    "label": "MDM unlock (smart path)",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock_comprehensive",
+    "label": "MDM unlock (comprehensive / deep)",
+    "job": "Remove MDM",
+    "mode": "ADB"
+  },
+  {
+    "key": "mdm_unlock_recovery",
+    "label": "MDM unlock - recovery (combo + adb)",
+    "job": "Remove MDM",
+    "mode": "Download mode"
+  },
+  {
+    "key": "mdm_unlock_recovery_wipe",
+    "label": "MDM unlock - recovery + wipe",
+    "job": "Remove MDM",
+    "mode": "Download mode"
+  },
+  {
+    "key": "mtk_auth_flash",
+    "label": "MTK auth-bypass flash (one-click)",
+    "job": "Flash Firmware",
+    "mode": "MTK"
+  },
+  {
+    "key": "mtk_brom_backup",
+    "label": "MTK BROM partition backup (safety net)",
+    "job": "Read Device Info",
+    "mode": "MTK BROM"
+  },
+  {
+    "key": "edl_auto",
+    "label": "EDL auto (FRP + ADB enable)",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "edl_frp",
+    "label": "EDL FRP reset (Firehose)",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "moto_fb_frp",
+    "label": "Motorola fastboot staged FRP (flash + reboot cycles)",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "moto_fb_factory_adb",
+    "label": "Motorola factory-bootmode ADB cycle (fb_mode_set + reboots)",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "edl_enable_adb",
+    "label": "EDL ADB enable (Firehose persist patch)",
+    "job": "Remove FRP",
+    "mode": "EDL"
+  },
+  {
+    "key": "odin_preflight",
+    "label": "Pre-flight validation suite",
+    "job": "Flash Firmware",
+    "mode": "Download mode"
+  },
+  {
+    "key": "knox_bypass",
+    "label": "Knox bypass (EXPERIMENTAL)",
+    "job": "Knox / Warranty",
+    "mode": "ADB"
+  },
+  {
+    "key": "kg_remove",
+    "label": "Knox Guard remove / disable",
+    "job": "Knox / Warranty",
+    "mode": "ADB"
+  },
+  {
+    "key": "screen_lock_edl",
+    "label": "Screen lock removal - EDL mode",
+    "job": "Remove Screen Lock",
+    "mode": "EDL"
+  },
+  {
+    "key": "apple_passcode_guide",
+    "label": "iPhone passcode guide",
+    "job": "Read Device Info",
+    "mode": "ADB"
+  }
+]

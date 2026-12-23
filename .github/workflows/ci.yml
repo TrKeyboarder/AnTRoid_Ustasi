@@ -68,7 +68,7 @@ jobs:
         run: bash packaging/build-deb.sh
       - name: Extract .deb for smoke test
         run: |
-          DEB=$(ls dist/antroid-ustasi_*.deb | head -1)
+          DEB=$(ls build/dist/antroid-ustasi_*.deb | head -1)
           dpkg-deb -x "$DEB" /tmp/antroid-ustasi-pkg
       - name: Smoke test bridge
         run: /tmp/antroid-ustasi-pkg/usr/lib/antroid-ustasi/antroid-ustasi-bridge detect

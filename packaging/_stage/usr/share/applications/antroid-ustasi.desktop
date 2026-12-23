@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=AnTRoid_Ustası
+GenericName=Android Flashing Suite
+Comment=FRP reset, flashing and repair for Samsung, MediaTek, Qualcomm and UNISOC devices
+Exec=antroid-ustasi
+Icon=antroid-ustasi
+Terminal=false
+Categories=Development;Utility;
+Keywords=android;samsung;mtk;qualcomm;unisoc;flash;frp;odin;repair;unlock
+StartupNotify=true
+StartupWMClass=antroid-ustasi

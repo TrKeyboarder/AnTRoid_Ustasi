@@ -1475,6 +1475,15 @@ class FlashPilotWindow(
         # Apply the console dock split now the window has a real size.
         self._apply_default_dock_split()
         self._apply_default_body_split()
+        # Panel floor must respect this host's font metrics, not just the
+        # authored constant: fallback fonts on minimal systems (CI) are
+        # wider than on dev machines and would otherwise clip controls.
+        try:
+            _hint_w = self._conn.minimumSizeHint().width()
+            if _hint_w > self._BODY_PANEL_MIN_W:
+                self._conn.setMinimumWidth(_hint_w)
+        except Exception:
+            pass
         # The first show can run before the splitter's first layout pass, so
         # the call above still sees width() <= 0 and returns early. If no
         # resize ever follows (a script that just show()s the window, or a

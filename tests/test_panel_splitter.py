@@ -82,6 +82,12 @@ def test_device_panel_and_page_live_in_a_horizontal_splitter(win):
 
 def test_default_panel_width_is_the_panel_default(win):
     """After show() the panel is its default width and the page still fits."""
+    # Host-independent: widen past the page's natural width on this host's
+    # fonts (fallback-font runners need more room than the author's machine).
+    _need = win._stack.minimumSizeHint().width() + win._BODY_PANEL_DEFAULT_W + 600
+    if win.width() < _need:
+        win.resize(_need, 800)
+        _pump()
     sizes = win._body_splitter.sizes()
     assert sum(sizes) > 800, f"window did not reach its geometry: {sizes}"
     assert abs(sizes[0] - win._BODY_PANEL_DEFAULT_W) <= 12, (

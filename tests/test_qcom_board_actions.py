@@ -370,5 +370,5 @@ def test_qcom_payload_candidates_prefer_dev_tree():
     cands = [str(p) for p in bridge.qcom_payload_candidates(here, home)]
     assert cands[0] == os.path.join("/repo", "payloads", "qcom")
     assert cands[1] == "/usr/lib/antroid-ustasi/payloads/qcom"
-    assert cands[2] == os.path.join(home, ".local", "share", "flashpilot",
+    assert cands[2] == os.path.join(home, ".local", "share", "antroid-ustasi",
                                     "payloads", "qcom")

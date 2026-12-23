@@ -54,6 +54,25 @@ def _mode_chip(mode):
 # Flows that wipe device data / clear security state. These must always ask
 # for confirmation, even when launched from the generic job-flow buttons.
 _DESTRUCTIVE_CONFIRM = {
+    "hu_bootloader_unlock": (
+        "Huawei Bootloader Unlock",
+        "Writes the bootloader unlock state over fastboot OEM commands.\n\n"
+        "Unlocking FACTORY-RESETS the phone (all data) and permanently shows\n"
+        "the warning screen. Huawei no longer issues codes; without a valid\n"
+        "code this only reads the identifier token.\n\nContinue?",
+    ),
+    "hu_frp_adb": (
+        "Huawei FRP Clear (ADB)",
+        "Clears the Factory Reset Protection state over an authorized ADB shell.\n\n"
+        "This deletes account/setup state and may require a reboot. Use only on\n"
+        "devices you own.\n\nContinue?",
+    ),
+    "hu_frp_fastboot": (
+        "Huawei FRP Erase (fastboot OEM)",
+        "Sends the OEM FRP erase handlers in fastboot mode.\n\n"
+        "May be refused on locked builds, and some handlers FACTORY-RESET\n"
+        "the device. Use only on devices you own.\n\nContinue?",
+    ),
     "factory_reset": (
         "Factory Reset",
         "This WIPES ALL DATA on the connected device:\n\n"

@@ -11,6 +11,8 @@ mod flows;
 mod fwtar;
 mod hid;
 mod hostinfo;
+mod huawei;
+mod huawei_update;
 mod imgtools;
 mod moto_flash;
 mod mtk;
@@ -40,6 +42,10 @@ fn main() {
         eprintln!("commands:");
         eprintln!("  detect                 list USB devices (all + Samsung filter)");
         eprintln!("  detect-merged          filter phones + merge USB/ADB into unified rows");
+        eprintln!("  hu-detect              Huawei/Kirin USB modes (12d1:3609 VCOM, 12d1:107d DLOAD)");
+        eprintln!("  hu-oeminfo <img>       parse a backed-up oeminfo.img (read-only)");
+        eprintln!("  hu-update-list <APP>   list partitions in a Huawei UPDATE.APP");
+        eprintln!("  hu-update-extract <APP> <dir> [name]  extract UPDATE.APP partitions");
         eprintln!("  setup-check            diagnose udev rules / permissions / ModemManager / usbmuxd setup");
         eprintln!("  hid-list               list HID interfaces on Samsung devices");
         eprintln!(
@@ -1468,6 +1474,36 @@ fn main() {
                         .and_then(|s| u16::from_str_radix(s.trim_start_matches("0x"), 16).ok())
                 });
             devices::list_devices_filtered_vid(vid_filter)
+        }
+        "hu-detect" => {
+            let mut out = Vec::new();
+            huawei::flow_hu_detect(&mut out).map(|()| out.join("\n"))
+        }
+        "hu-oeminfo" => {
+            if args.len() < 3 {
+                eprintln!("usage: antroid-ustasi-bridge hu-oeminfo <oeminfo.img>");
+                exit(2);
+            }
+            let mut out = Vec::new();
+            huawei::flow_hu_oeminfo(&args[2], &mut out).map(|()| out.join("\n"))
+        }
+        "hu-update-list" => {
+            if args.len() < 3 {
+                eprintln!("usage: antroid-ustasi-bridge hu-update-list <UPDATE.APP>");
+                exit(2);
+            }
+            let mut out = Vec::new();
+            huawei_update::flow_hu_update_list(&args[2], &mut out).map(|()| out.join("\n"))
+        }
+        "hu-update-extract" => {
+            if args.len() < 4 {
+                eprintln!("usage: antroid-ustasi-bridge hu-update-extract <UPDATE.APP> <out_dir> [partition]");
+                exit(2);
+            }
+            let only = args.get(4).map(String::as_str);
+            let mut out = Vec::new();
+            huawei_update::flow_hu_update_extract(&args[2], &args[3], only, &mut out)
+                .map(|()| out.join("\n"))
         }
         "resolve-transport" => {
             if args.len() != 3 {

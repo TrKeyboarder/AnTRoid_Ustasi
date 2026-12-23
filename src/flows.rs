@@ -1981,8 +1981,12 @@ pub fn flow_huawei_frp_guide(_serial_want: &str, out: &mut Vec<String>) -> Resul
         out.push("  (no authorized ADB - the on-phone prerequisites first:)".to_string());
         out.push("  1. USB debugging ON + this PC authorized (the dialog needs the".to_string());
         out.push("     screen ON and UNLOCKED).".to_string());
-        out.push("  2. Kirin models: test-point EDL is server-gated; the free path is".to_string());
-        out.push("     ADB only.".to_string());
+        out.push("  2. Kirin models: a testpoint short exposes USB COM 1.0".to_string());
+        out.push("     (12d1:3609) - the BootROM accepts RAM-only factory loaders.".to_string());
+        out.push("     Kirin 620-960: free via open-source PotatoNV (GPL-3).".to_string());
+        out.push("     Kirin 710/970/980: partial community tools (Kirin-Tool closed,".to_string());
+        out.push("     k970unlock MIT for 970). Kirin 990/9000+ and HarmonyOS account".to_string());
+        out.push("     lock are server-gated; ADB is then the free path.".to_string());
         out.push("  3. Qualcomm models: EDL 05c6:9008 via test-point (Firehose".to_string());
         out.push("     programmer required per model).".to_string());
         out.push("  4. MTK models: BROM via test-point (mtkclient-style DA).".to_string());
@@ -4205,6 +4209,19 @@ pub fn flow_run_cli(key: &str, args: &[String]) -> Result<String> {
         "test_mode" => flow_test_mode(&target, &mut out),
         "oem_unlock_guide" => flow_oem_unlock_guide(&target, &mut out),
         "huawei_frp_guide" => flow_huawei_frp_guide(&target, &mut out),
+        "hu_detect" => crate::huawei::flow_hu_detect(&mut out),
+        "hu_fastboot_info" => crate::huawei::flow_hu_fastboot_info(&target, &mut out),
+        "hu_bootloader_unlock" => crate::huawei::flow_hu_unlock(&target, &code, &mut out),
+        "hu_frp_fastboot" => crate::huawei::flow_hu_frp(&target, &mut out),
+        "hu_frp_adb" => flow_adb_frp(&target, &mut out),
+        "hu_update_list" => crate::huawei_update::flow_hu_update_list(&file, &mut out),
+        "hu_update_extract" => crate::huawei_update::flow_hu_update_extract(
+            &file,
+            &firmware_dir,
+            if partition.is_empty() { None } else { Some(partition.as_str()) },
+            &mut out,
+        ),
+        "hu_oeminfo_parse" => crate::huawei::flow_hu_oeminfo(&file, &mut out),
         "fix_adb_auth" => flow_fix_adb_auth(&mut out),
         "screen_lock_csc" => flow_screen_lock_csc(&target, &mut out),
         "screen_lock_comprehensive" => flow_screen_lock_comprehensive(&target, allow_wipe, &mut out),

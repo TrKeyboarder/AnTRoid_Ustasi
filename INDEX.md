@@ -115,6 +115,7 @@ the code is the source of truth.
 | `operations/network/` | SIM state, DNS, radio reset | Rust flows (`src/flows.rs` registry, `flow-run` CLI) |
 | `operations/carrier_unlock/` | Carrier lock (Apple, MTK) | Rust flows (`src/flows.rs` registry, `flow-run` CLI) |
 | `operations/flashing/` | Per-vendor flashing guides (Samsung Odin, MTK DA, Qualcomm EDL, UNISOC SPD, PIT) | Rust flows (`src/flows.rs` registry, `flow-run` CLI) |
+| `operations/huawei_kirin/` | Huawei/Honor Kirin: USB modes (VCOM/DLOAD), UPDATE.APP, oeminfo, fastboot OEM surface | `src/huawei.rs`, `src/huawei_update.rs` |
 | `operations/usb/` | USB enumeration and detection notes | `src/usb/`, `src/devices.rs`, `python/core/devices.py` |
 
 ## `build/` — gitignored runtime/build artifacts

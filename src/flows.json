@@ -1678,5 +1678,53 @@
     "label": "iPhone passcode guide",
     "job": "Read Device Info",
     "mode": "ADB"
+  },
+  {
+    "key": "hu_detect",
+    "label": "Huawei / Kirin detect (VCOM · DLOAD)",
+    "job": "Detect Devices",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_fastboot_info",
+    "label": "Huawei fastboot info (boot / root / lock)",
+    "job": "Read Device Info",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_bootloader_unlock",
+    "label": "Huawei bootloader unlock (code / token)",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_frp_fastboot",
+    "label": "Huawei FRP erase (fastboot OEM)",
+    "job": "Remove FRP",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_frp_adb",
+    "label": "Huawei FRP clear (ADB)",
+    "job": "Remove FRP",
+    "mode": "ADB"
+  },
+  {
+    "key": "hu_update_list",
+    "label": "Huawei UPDATE.APP list (native)",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_update_extract",
+    "label": "Huawei UPDATE.APP extract (native)",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_oeminfo_parse",
+    "label": "Huawei oeminfo parse (backup image)",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
   }
 ]

@@ -86,8 +86,7 @@ def test_default_panel_width_is_the_panel_default(win):
     # fonts (fallback-font runners need more room than the author's machine).
     _need = win._stack.minimumSizeHint().width() + win._BODY_PANEL_DEFAULT_W + 600
     if win.width() < _need:
-        win.resize(_need, 800)
-        _pump()
+        _settle(win, (_need, 800))  # resize before show (open animation overrides after)
     sizes = win._body_splitter.sizes()
     assert sum(sizes) > 800, f"window did not reach its geometry: {sizes}"
     assert abs(sizes[0] - win._BODY_PANEL_DEFAULT_W) <= 12, (

@@ -2396,10 +2396,15 @@ class FlashPilotWindow(
             w = 0
         if w <= 0:
             w = self._BODY_PANEL_DEFAULT_W
-        room = max(self._BODY_PANEL_MIN_W,
-                   total - self._PAGE_VIEW_MIN_W - 6)
-        return max(self._BODY_PANEL_MIN_W,
-                   min(w, self._BODY_PANEL_MAX_W, room))
+        # Floor follows this host's font metrics: fallback fonts wider than
+        # the authored constant would otherwise clip panel controls.
+        floor = self._BODY_PANEL_MIN_W
+        try:
+            floor = max(floor, self._conn.minimumSizeHint().width())
+        except Exception:
+            pass
+        room = max(floor, total - self._PAGE_VIEW_MIN_W - 6)
+        return max(floor, min(w, self._BODY_PANEL_MAX_W, room))
 
     def _apply_default_body_split(self):
         """Keep the device panel at its desired width across window resizes.

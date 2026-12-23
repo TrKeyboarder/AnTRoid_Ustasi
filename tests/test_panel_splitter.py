@@ -173,17 +173,19 @@ def test_panel_width_preference_is_clamped(win):
     page_floor = win._PAGE_VIEW_MIN_W
     total = 1000
 
+    # The floor follows this host's font metrics (see _desired_*).
+    floor = max(win._BODY_PANEL_MIN_W, win._conn.minimumSizeHint().width())
     win._device_panel_width = None                     # no preference
-    assert win._desired_device_panel_width(total) == win._BODY_PANEL_DEFAULT_W
+    assert win._desired_device_panel_width(total) == max(floor, win._BODY_PANEL_DEFAULT_W)
     win._device_panel_width = "nonsense"               # invalid saved value
-    assert win._desired_device_panel_width(total) == win._BODY_PANEL_DEFAULT_W
+    assert win._desired_device_panel_width(total) == max(floor, win._BODY_PANEL_DEFAULT_W)
     win._device_panel_width = 10                       # below the panel floor
-    assert win._desired_device_panel_width(total) == win._BODY_PANEL_MIN_W
+    assert win._desired_device_panel_width(total) == floor
     win._device_panel_width = 9999                     # above the panel cap
     assert win._desired_device_panel_width(total) == win._BODY_PANEL_MAX_W
     # A narrow splitter must still leave the page its viewport floor.
-    narrow = win._BODY_PANEL_MIN_W + page_floor + 6
-    assert win._desired_device_panel_width(narrow) == win._BODY_PANEL_MIN_W
+    narrow = floor + page_floor + 6
+    assert win._desired_device_panel_width(narrow) == floor
     assert win._desired_device_panel_width(narrow) + page_floor + 6 <= narrow + 1
     win._device_panel_width = None
 

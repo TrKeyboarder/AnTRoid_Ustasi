@@ -1,4 +1,4 @@
-# Motorola / Lenovo — FRP reset (FlashPilot implementation)
+# Motorola / Lenovo — FRP reset (AnTRoid_Ustası implementation)
 
 Status: implemented
 Chip: Qualcomm Snapdragon (most Moto G/E/Edge series) or MediaTek (some G/Edge)
@@ -48,7 +48,7 @@ has no matching device.
 
 - A **bootloader unlock code is server-issued per device** (Motorola
   portal; Verizon/AT&T/Tracfone models are not eligible). No local tool —
-  FlashPilot included — can generate it offline. `fastboot_unlock --code`
+  AnTRoid_Ustası included — can generate it offline. `fastboot_unlock --code`
   automates the two-step confirm but needs the Android-side OEM-unlocking
   toggle ON first.
 - The **initrd injection is patched on newer bootloaders** (2020+ builds

@@ -1,6 +1,6 @@
 # MediaTek BROM exploit engine — design notes and gap register
 
-How FlashPilot's MTK path works (`src/mtk*.rs`), what the alternative
+How AnTRoid_Ustası's MTK path works (`src/mtk*.rs`), what the alternative
 pointer-overwrite technique reaches that kamakiri2 does not, and the concrete
 work needed to close the difference. No device was touched and no source was
 modified while writing this.
@@ -12,7 +12,7 @@ technique and its per-SoC parameter set).
 
 ## 0. Two ways to get into the BROM
 
-| | Pointer overwrite (bypass_utility) | kamakiri2 (FlashPilot) |
+| | Pointer overwrite (bypass_utility) | kamakiri2 (AnTRoid_Ustası) |
 |---|---|---|
 | Primitive | overwrite the BROM's USB-send routine pointer at `watchdog + 0x50`, then stream a payload with `0xE0` | CVE-2020-11152, a 4-byte overflow in the CDC line-coding buffer that corrupts the same class of pointer |
 | Per-SoC data needed | `watchdog`, `payload_address`, `var_0`, `var_1` | `send_ptr`, `brom_reg_ptr` |
@@ -21,7 +21,7 @@ technique and its per-SoC parameter set).
 | After the exploit | 4-byte magic handshake, then a BootROM dump | arbitrary RAM read/write |
 | Era | pre-2020 through ~2021 | 2020+ (CVE-2020-11152 and later) |
 
-FlashPilot implements the second. The first is worth implementing as a second
+AnTRoid_Ustası implements the second. The first is worth implementing as a second
 path because it covers the SoCs kamakiri2 cannot reach (§4.1).
 
 ---
@@ -39,7 +39,7 @@ contains `0E8D`, then diff the set on a short poll interval so that a
 - A device must be pinned explicitly when several are attached; there is no
   ambiguity resolution.
 
-FlashPilot avoids both by enumerating the USB bus directly (§3).
+AnTRoid_Ustası avoids both by enumerating the USB bus directly (§3).
 
 ### 1.2 Identity and target config
 
@@ -53,7 +53,7 @@ handshake   A0/0A/50/05 with echo checks  (5F/F5/AF/FA)
 Only `secure_boot`, `serial_link_authorization` and
 `download_agent_authorization` are consumed by the pointer-overwrite path; the
 other target-config bits (`epp`, `cert`, `memread`, `memwrite`, `cmd_c8`) are
-ignored. FlashPilot decodes all of them (`src/mtk.rs:720-733`).
+ignored. AnTRoid_Ustası decodes all of them (`src/mtk.rs:720-733`).
 
 ### 1.3 Preloader crash loop
 
@@ -78,7 +78,7 @@ write32(watchdog_address, 0x22000064)
 
 Unconditional, immediately after the preloader loop and **before** the exploit.
 `0x22000064` is the WDT mode/interval register value (disable + ~`0x64` reload).
-FlashPilot does not write it at all today (§4.3).
+AnTRoid_Ustası does not write it at all today (§4.3).
 
 ### 1.5 Auth gate
 
@@ -235,9 +235,9 @@ must not be mixed.
 
 ---
 
-## 3. FlashPilot's equivalent stages
+## 3. AnTRoid_Ustası's equivalent stages
 
-| Stage | FlashPilot | Location |
+| Stage | AnTRoid_Ustası | Location |
 |---|---|---|
 | Discovery | libusb enumeration by VID `0x0e8d`, PID→stage map (`0x0003` brom, `0x2000` preloader, `0x0004/0x1004` DA, `0x0a0a` adb) | `src/mtk.rs:8-42`, `src/mtk.rs:803-837` |
 | Handshake | `a0 0a 50 05` one byte at a time, expects complement echo, 5 retries, extra wake byte only for non-BROM PIDs | `src/mtk.rs:44-52`, `src/mtk.rs:599-681` |
@@ -255,10 +255,10 @@ must not be mixed.
 
 ### 4.1 SoC coverage
 
-Pointer-overwrite path: 33 hw_codes across feature-phone → tablet/TV. FlashPilot:
+Pointer-overwrite path: 33 hw_codes across feature-phone → tablet/TV. AnTRoid_Ustası:
 17 entries (16 unique — `0x6781` duplicates `0x1066`).
 
-| Family | Pointer overwrite | FlashPilot |
+| Family | Pointer overwrite | AnTRoid_Ustası |
 |---|---|---|
 | MT6261 (feature phone) | `0x6261` | — |
 | MT65xx (6572/6580/6582/6592/6595) | 5 | — |
@@ -274,16 +274,16 @@ Overlap: 11 hw_codes (`699, 766, 707, 788, 725, 1066, 813, 989, 996, 886, 816`).
 Unreachable today (22): `6261, 6572, 6580, 6582, 6592, 6595, 321, 335, 337, 326,
 551, 717, 690, 6795, 279, 8127, 8163, 8167, 8172, 8695, 562, 8590`.
 
-FlashPilot-only (5 unique): `950, 959, 1129, 1209, 6899`.
+AnTRoid_Ustası-only (5 unique): `950, 959, 1129, 1209, 6899`.
 
-**Verdict:** FlashPilot is deeper on 2021+ Dimensity, which the pointer-overwrite
+**Verdict:** AnTRoid_Ustası is deeper on 2021+ Dimensity, which the pointer-overwrite
 table cannot touch (it stops at MT6885/MT6781), and much narrower on
 legacy/budget/tablet SoCs — including the extremely common MT6735/6737/6753 and
 MT6580/6582 families.
 
 ### 4.2 Exploit technique — different, not just different parameters
 
-| Aspect | Pointer overwrite | kamakiri2 (FlashPilot) |
+| Aspect | Pointer overwrite | kamakiri2 (AnTRoid_Ustası) |
 |---|---|---|
 | Primitive | overwrite the USB send pointer at `watchdog+0x50`, `0xE0`-stream the payload into RAM | CVE-2020-11152 4-byte overflow in the CDC line-coding buffer, corrupting the send pointer so `0xDA` routes through arbitrary RAM (`mtk_exploit.rs:282-294`) |
 | Per-SoC needs | `watchdog`, `payload_address`, `var_0`, `var_1` | `send_ptr` (read + 8), `brom_reg_ptr` |
@@ -296,7 +296,7 @@ Consequences:
 
 - The pointer-overwrite approach needs **no pointer table** beyond one field per
   SoC, which is why it covers 22 SoCs kamakiri2 cannot.
-- FlashPilot's approach is **strictly more powerful after the exploit**
+- AnTRoid_Ustası's approach is **strictly more powerful after the exploit**
   (arbitrary RAM RW), but needs two correct per-SoC pointers and a
   `0x1A1D`-prone cache dance.
 - The two are complementary. Implementing pointer-overwrite as a second path
@@ -305,7 +305,7 @@ Consequences:
 
 ### 4.3 Watchdog disabling — the clearest functional gap
 
-| | Pointer overwrite | FlashPilot |
+| | Pointer overwrite | AnTRoid_Ustası |
 |---|---|---|
 | Writes `0x22000064` to the WDT | **yes**, unconditionally, right after the preloader loop, before the exploit | **no** — no WDT write anywhere in `src/` |
 | WDT address source | per-SoC override (5 published: `0xA0030000`, `0x10212000` ×3, `0x10211000`) | `MtkChipConfig.watchdog`, only ever **read** at `watchdog+0x50` for cache priming (`mtk_exploit.rs:300`) |
@@ -319,7 +319,7 @@ addresses are known, so this is a small, low-risk addition
 
 ### 4.4 Payload / DA handoff
 
-| | Pointer overwrite | FlashPilot |
+| | Pointer overwrite | AnTRoid_Ustası |
 |---|---|---|
 | Protected path | shellcode replaces the BROM handler; **no DA at all** | kamakiri2 → then still `SEND_DA` + `JUMP_DA` (`mtk_exploit.rs:564-575`) |
 | Insecure path | `send_da(0x200D00, len, sig_len=0x100)` + `0x100` zero pad + `jump_da` | `upload_da_bytes` with `sig_len = 0` (`mtk_da.rs:297`), address from `parse_preloader` (default `0x201000`, `mtk_exploit.rs:113`) |
@@ -330,7 +330,7 @@ addresses are known, so this is a small, low-risk addition
 | Per-SoC payload blobs | 38 + 7 generic | none |
 | Loader sync | n/a (no DA) | `0xC0` on the same connection (`mtk_da.rs:1488-1503`) |
 
-Two FlashPilot defects found while comparing:
+Two AnTRoid_Ustası defects found while comparing:
 
 1. `upload_da_bytes` sets `hw_code` from the **target-config bitfield**, not the
    SoC code — `self.set_hw_code(tc.raw)` at `mtk_da.rs:301-303` where `tc` is
@@ -342,41 +342,41 @@ Two FlashPilot defects found while comparing:
 
 ### 4.5 SLA (Secure Lock Authentication)
 
-| | Pointer overwrite | FlashPilot |
+| | Pointer overwrite | AnTRoid_Ustası |
 |---|---|---|
 | SLA handling in code | **none** — no `0xE3`, no keys, no `0x1D0D` handling | full: `0xE3` challenge/response, 37 RSA keys, `customized_sign`, word-swapped PKCS#1 v1.5 (`mtk_sla.rs:16-56`, `mtk_sla_keys.rs:11`) |
 | How it avoids SLA | the exploit bypasses the auth check entirely; `send_da` only inspects the 2-byte status | `send_da` intercepts status `0x1D0D` and runs `handle_sla` inline (`mtk.rs:485-490`) |
 | Robustness | n/a | challenge length capped at 4096 to stop a hostile BROM forcing a 4 GiB alloc (`mtk.rs:450-452`); `0x7017` treated as already-authenticated (`mtk.rs:438-441`) |
 
-**FlashPilot is clearly ahead here.** The pointer-overwrite path only works on
+**AnTRoid_Ustası is clearly ahead here.** The pointer-overwrite path only works on
 chips its exploit covers; on any SoC outside its 33-entry table it cannot
-authenticate at all, whereas FlashPilot can fall back to a real SLA signature.
+authenticate at all, whereas AnTRoid_Ustası can fall back to a real SLA signature.
 Conversely, it never needs a leaked key — the 37 keys are a legal/ethical
-liability FlashPilot carries and the other technique avoids.
+liability AnTRoid_Ustası carries and the other technique avoids.
 
-### 4.6 Capabilities the pointer-overwrite path has that FlashPilot does not
+### 4.6 Capabilities the pointer-overwrite path has that AnTRoid_Ustası does not
 
 1. **Disables the watchdog before the exploit.** §4.3.
 2. **Dumps the BootROM** (0x20000 bytes) once the payload reports `send_dword`.
-   FlashPilot has no MTK BootROM dump at all — `grep -ri bootrom src/` only hits
+   AnTRoid_Ustası has no MTK BootROM dump at all — `grep -ri bootrom src/` only hits
    a doc comment (`mtk_exploit.rs:736`) and SPD. BootROM dumps are how new SoC
    offsets are discovered, so this is a research-capability gap.
 3. **22 additional SoCs** (§4.1), including all of MT65xx and the tablet/TV
    parts.
 4. **Three preloader crash methods**, including `crash_method 2` (`read32(0)`)
    which needs no `SEND_DA` at all — useful on preloaders that reject `0xD7`.
-   FlashPilot only has the `ldr/bx` variant, and only two target addresses
+   AnTRoid_Ustası only has the `ldr/bx` variant, and only two target addresses
    (`mtk_exploit.rs:788-801`).
-5. **A crash retry loop** — FlashPilot crashes once; `wait_mtk_brom` then sleeps
+5. **A crash retry loop** — AnTRoid_Ustası crashes once; `wait_mtk_brom` then sleeps
    4 s and re-enumerates once (`flows.rs:4102-4140`).
-6. **A `var_1` sweep harness** for bringing up a new SoC. FlashPilot's `var1`
+6. **A `var_1` sweep harness** for bringing up a new SoC. AnTRoid_Ustası's `var1`
    field exists but is never used (`mtk_exploit.rs:37,50,61` — definition and
    construction only), and there is no equivalent search loop.
 7. **835 per-model preloader blobs** as a fallback firmware corpus.
-8. **Per-SoC payload blobs** (38) that need no user-supplied DA. FlashPilot
+8. **Per-SoC payload blobs** (38) that need no user-supplied DA. AnTRoid_Ustası
    requires `MTK_DA` or the two generic containers (`flows.rs:4074-4081`).
 
-### 4.7 What FlashPilot does better
+### 4.7 What AnTRoid_Ustası does better
 
 1. **Real SLA implementation** with 37 keys and a hardened challenge path
    (§4.5).
@@ -405,7 +405,7 @@ liability FlashPilot carries and the other technique avoids.
 11. **Graceful degradation** on an unknown hw_code — identity-only report with a
     note (`mtk_exploit.rs:471-480`) instead of a hard `NotImplementedError`.
 
-### 4.8 FlashPilot dead code / stubs found during the comparison
+### 4.8 AnTRoid_Ustası dead code / stubs found during the comparison
 
 Worth flagging because they make the engine look more complete than it is:
 
@@ -430,11 +430,11 @@ Worth flagging because they make the engine look more complete than it is:
 | 4 | Add BootROM dump (0x20000 via the payload's `send_dword` protocol) as a research CLI | enables offset discovery for new SoCs | S |
 | 5 | Fix `upload_da_bytes` `hw_code` sourcing | correctness of `DaSession` state | S |
 | 6 | Add `crash_method 2` (`read32(0)`) and a bounded crash retry loop | more preloaders reach BROM | S |
-| 7 | Do **not** adopt checksum-ignoring `send_da` | FlashPilot's validation is a safety feature | — |
+| 7 | Do **not** adopt checksum-ignoring `send_da` | AnTRoid_Ustası's validation is a safety feature | — |
 
 ## 6. Citation index
 
-FlashPilot: `src/mtk.rs:8-52,122-127,175-182,254-274,302-324,328-361,
+AnTRoid_Ustası: `src/mtk.rs:8-52,122-127,175-182,254-274,302-324,328-361,
 366-383,389-429,433-495,501-560,565-585,599-681,720-733,737-801,803-837` ·
 `src/mtk_exploit.rs:26-94,98-164,190-243,250-377,393-437,441-534,539-581,
 583-735,751-824` · `src/mtk_sla.rs:16-61` · `src/mtk_sla_keys.rs:11-48` ·
@@ -452,14 +452,14 @@ External: `chaanel/bypass_utility` (MIT) `exploit.py` and its config, payload
 
 `bkerler/mtkclient` `mtkclient/config/brom_config.py` (main) is the authority.
 
-### 7.1 MT6885 `send_ptr` — FlashPilot matches upstream
+### 7.1 MT6885 `send_ptr` — AnTRoid_Ustası matches upstream
 
 | Source | Field | Value |
 |---|---|---|
 | mtkclient `0x816` | `send_ptr[1]` | `0xE6FC` |
 | mtkclient `0x816` | `brom_register_access[1]` | `0xebbc` |
-| FlashPilot `src/mtk_exploit.rs:84` | `send_ptr` | `0xE6FC` ✅ |
-| FlashPilot `src/mtk_exploit.rs:84` | `brom_reg_ptr` | `0xebbc` ✅ |
+| AnTRoid_Ustası `src/mtk_exploit.rs:84` | `send_ptr` | `0xE6FC` ✅ |
+| AnTRoid_Ustası `src/mtk_exploit.rs:84` | `brom_reg_ptr` | `0xebbc` ✅ |
 | bypass_utility config `0x816` | `ptr_usbdl` | `0xe6b8` |
 | bypass_utility config `0x816` | `ptr_da` | `0xebbc` |
 
@@ -468,7 +468,7 @@ Two separate points:
 1. `ptr_usbdl` is **not** mtkclient's `send_ptr`. The fields are not comparable
    1:1, which is why a naive `0xE6FC` vs `0xE6b8` comparison looks like a table
    error. `ptr_usbdl`/`ptr_da` are consumed only by the DA/loader path.
-2. Against the actual mtkclient field, **FlashPilot already matches upstream**.
+2. Against the actual mtkclient field, **AnTRoid_Ustası already matches upstream**.
    Do not "fix" it to the `ptr_usbdl` value.
 
 ### 7.2 MT6899 (`0x6899`) watchdog disagrees with upstream
@@ -476,11 +476,11 @@ Two separate points:
 | Source | `watchdog` |
 |---|---|
 | mtkclient `0x6899` | `0x1C00B000` |
-| FlashPilot `src/mtk_exploit.rs:89` | `0x1C010000` |
+| AnTRoid_Ustası `src/mtk_exploit.rs:89` | `0x1C010000` |
 
 Caveat: upstream currently **comments out** `send_ptr`, `brom_register_access`,
 `cqdma_base` and the blacklist for `0x6899` ("new crypto hw", Xiaomi 15T), so
-mtkclient does not drive kamakiri2 on this part today. The FlashPilot entry is
+mtkclient does not drive kamakiri2 on this part today. The AnTRoid_Ustası entry is
 speculative either way. Since `watchdog` is used as `watchdog + 0x50` in
 `Kamakiri2::prime()`, a wrong value silently prevents the exploit from sticking —
 this needs a device test before being changed.
@@ -491,8 +491,8 @@ change it without hardware confirmation.
 
 ### 7.3 Overlap check across the whole table
 
-Of FlashPilot's 17 SoCs, 5 appear in the upstream extraction with pointer data:
+Of AnTRoid_Ustası's 17 SoCs, 5 appear in the upstream extraction with pointer data:
 `0x813`, `0x816`, `0x1129`, `0x1209`, `0x6899`. The first four match upstream
 exactly on `send_ptr`, `brom_reg_ptr`, `watchdog` and `var1`. Only `0x6899`'s
-watchdog differs (§7.2). The remaining 12 FlashPilot entries are not present in
+watchdog differs (§7.2). The remaining 12 AnTRoid_Ustası entries are not present in
 upstream's pointer-bearing set and could not be cross-checked this pass.

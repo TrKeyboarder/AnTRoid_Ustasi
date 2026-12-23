@@ -1,6 +1,6 @@
 # USB detection — capability register
 
-**Scope:** How FlashPilot finds and classifies a device on the USB bus, and what
+**Scope:** How AnTRoid_Ustası finds and classifies a device on the USB bus, and what
 is still missing. Read-only review of `src/usb/`; no device was touched.
 
 ---
@@ -133,6 +133,6 @@ Mode labels emitted by `mode_hint` / `classify_mode`:
 
 ## 6. Conclusion
 
-Detection is comprehensive for the transports FlashPilot implements. The
+Detection is comprehensive for the transports AnTRoid_Ustası implements. The
 remaining work is error-path polish (permissions, reset-and-retry, ambiguous
 bus), not new protocol coverage.

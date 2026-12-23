@@ -1,4 +1,4 @@
-# FlashPilot Intensive UI Improvement Plan
+# AnTRoid_Ustası Intensive UI Improvement Plan
 
 ## Goal
 Transform the PyQt6 GUI from a functional monolith into a polished, maintainable, high-performance workbench while preserving all Rust-backed flows and multi-device behavior.

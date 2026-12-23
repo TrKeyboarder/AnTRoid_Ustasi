@@ -172,10 +172,10 @@ No decision will be made without contributor voices. Come and be one of them.
 ## 📁 Repository layout
 
 ```
-flashpilot/
-├── src/                      # Rust bridge (~13k LOC) — ALL flows live here
+AnTRoid_Ustasi/
+├── src/                      # Rust bridge (~40k lines) — ALL flows live here
 │   ├── main.rs               #   command-line entry (80+ commands) + flow-run dispatch
-│   ├── flows.rs              #   THE registry: FLOWS / JOBS / MODES (flow! macro, ~280 rows)
+│   ├── flows.rs              #   THE registry: FLOWS / JOBS / MODES (src/flows.json data, ~280 rows)
 │   ├── usb/                  #   USB enumeration / interfaces / filtering (mod.rs + filtering.rs)
 │   ├── devices.rs            #   merged USB+ADB device rows
 │   ├── sam_download.rs       #   Samsung Download/Odin protocol (odin-* commands)

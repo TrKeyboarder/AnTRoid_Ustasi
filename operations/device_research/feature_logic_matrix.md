@@ -1,6 +1,6 @@
-# Feature and logic matrix — FlashPilot engine capabilities
+# Feature and logic matrix — AnTRoid_Ustası engine capabilities
 
-This is FlashPilot's own capability register: which CLI commands each engine
+This is AnTRoid_Ustası's own capability register: which CLI commands each engine
 exposes, how a device row's transport flags map to the actions the device page
 lights up, and which operations remain unwired. It is a planning document, not a
 user manual — the CLI is the source of truth (`src/main.rs`).
@@ -44,7 +44,7 @@ engine supports it", not "this button is finished".
 | `connection: "auth"` | row | Requires an authenticated/signed session (SLA or vendor auth) before the engine accepts commands. |
 | `connection: "Preloader"` | row | Device is in preloader, not BROM — needs a crash step first. |
 | `status: "planned"` | row | Actions render disabled; research only. |
-| loader/programmer source | runtime | MTK needs a DA/scatter, Qualcomm a Firehose programmer, SPD an FDL. FlashPilot ships no firmware images. |
+| loader/programmer source | runtime | MTK needs a DA/scatter, Qualcomm a Firehose programmer, SPD an FDL. AnTRoid_Ustası ships no firmware images. |
 | experimental flag | runtime | IMEI, NV/EFS backup and SAM/knox operations are audit-logged and confirmation-gated. |
 
 ---
@@ -170,11 +170,11 @@ out of scope for a Linux-native tool.
 
 ---
 
-## 8. Comparison: what other engines in this space do that FlashPilot does not
+## 8. Comparison: what other engines in this space do that AnTRoid_Ustası does not
 
 Kept short and generic; none of it is code that can be copied.
 
-| Area | Industry practice | FlashPilot |
+| Area | Industry practice | AnTRoid_Ustası |
 |---|---|---|
 | Vendor-specific flashing (LGUP/KDZ, Huawei update.app, Xiaomi fastboot ROM) | Bundled Windows EXEs driven by the GUI | absent — out of scope on Linux; fastboot and Odin cover the common cases |
 | Apple restore/update | libimobiledevice + signed IPSW | absent |
@@ -211,7 +211,7 @@ needed.
 |---|---|---|---|
 | 1 | Wire `mtk-exploit`/`mtk-dealer` end-to-end (they still short-circuit to logging stubs) | removes the "looks supported, silently does nothing" class of bug | S |
 | 2 | Add the watchdog disable before long dumps (see `mtk_gap_analysis.md` §4.3) | removes mid-dump resets on armed BROMs | S |
-| 3 | Extend the Qualcomm programmer index beyond the bundled set (per-model `~/.local/share/flashpilot/payloads/qcom/<soc>/`) | covers models whose programmer is not in the bundle | M |
+| 3 | Extend the Qualcomm programmer index beyond the bundled set (per-model `~/.local/share/antroid-ustasi/payloads/qcom/<soc>/`) | covers models whose programmer is not in the bundle | M |
 | 4 | Add more FRP bypass methods for MTK/QC/SPD | already covered per engine; more variants possible | M |
 | 5 | Add more IMEI repair methods | already covered per engine; more variants possible | M |
 | 6 | Add more partition operations (restore-in-place, region clone) | format/backup/restore/readback exist; more possible | S/M |

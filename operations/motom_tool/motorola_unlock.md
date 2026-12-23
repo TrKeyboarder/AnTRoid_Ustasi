@@ -226,10 +226,10 @@ The checksum is a hardcoded base64url SHA-256 of the enrolled APK.
 two dominant colors of `motoicon.ico`, icon centered at ¼ size, 500×500
 output. Window titles: "Scan to Enable ADB" / "Scan In Setup Wizard".
 
-FlashPilot's own MDM QR flow lives in `python/gui/` + `build/mdm_qr/`
+AnTRoid_Ustası's own MDM QR flow lives in `python/gui/` + `build/mdm_qr/`
 — same provisioning-keys idea, own app.
 
-## CVE-2016-10277 / initroot — the fastboot FRP strategy (FlashPilot, own research)
+## CVE-2016-10277 / initroot — the fastboot FRP strategy (AnTRoid_Ustası, own research)
 
 The unlock-token path is retired: the 20-char code is per-device,
 server-issued (Motorola portal), and cannot be generated or generalized —
@@ -279,10 +279,10 @@ How the app handles exploit-based strategies (framework for future CVEs):
    the realistic alternative (e.g. the ADB path once ADB is enabled) and the
    research backlog gets the next vector to validate.
 
-## Fake-login via own DPC (FlashPilot, own implementation)
+## Fake-login via own DPC (AnTRoid_Ustası, own implementation)
 
 TestDPC-style flows depend on Google's sample app from the Play Store.
-FlashPilot ships its own minimal device-owner app instead:
+AnTRoid_Ustası ships its own minimal device-owner app instead:
 
 - Source: `android/AnTRoidUstasiDPC/` (`org.antroidustasi.dpc`, minSdk 24,
   targetSdk 28 to match the G6 era). No support libs, no resources beyond
@@ -307,7 +307,7 @@ FlashPilot ships its own minimal device-owner app instead:
 - GUI: Motorola FRP REMOVE gains a "Fake Login · QR" row dispatching the
   flow under ("Remove FRP", "ADB").
 
-## Staged fastboot payloads — FRP remove without a server (FlashPilot, own implementation)
+## Staged fastboot payloads — FRP remove without a server (AnTRoid_Ustası, own implementation)
 
 The G6 (ali) has no EDL path: `oem edl` is unsupported, the 05c6:9026
 composite is diag/Android-side (not Sahara), and the EDL flow
@@ -396,7 +396,7 @@ So on this unit every software EDL entry is closed; the staged flow
 runs up to the EDL gate and waits. Entry is a test-point (or EDL cable)
 step, then the chain proceeds unattended.
 
-## Three-DPC fake-login (FlashPilot, own implementation)
+## Three-DPC fake-login (AnTRoid_Ustası, own implementation)
 
 The software offers three device-owner choices for QR provisioning, all
 routed through one flow (`frp_fake_login`, `--dpc ours|testdpc|adp`,

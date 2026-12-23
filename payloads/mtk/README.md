@@ -31,7 +31,7 @@ images, not bypass_utility payloads).
 
 ## Runtime lookup order
 
-`flashpilot_bridge::mtk_exploit::resolve_payload(name)` searches:
+`antroid_ustasi_bridge::mtk_exploit::resolve_payload(name)` searches:
 
 1. `$MTK_PAYLOAD_DIR/<name>`
 2. `<directory of the executable>/payloads/mtk/<name>`

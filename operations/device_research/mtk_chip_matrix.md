@@ -1,6 +1,6 @@
 # MTK chip support matrix
 
-Planning record for FlashPilot's MTK chip-coverage expansion, cross-checked
+Planning record for AnTRoid_Ustası's MTK chip-coverage expansion, cross-checked
 against upstream `bkerler/mtkclient` (`mtkclient/config/brom_config.py`, main)
 and against the per-SoC parameter set published by the MIT-licensed
 `chaanel/bypass_utility` project.
@@ -153,8 +153,8 @@ arithmetic is unit-testable without hardware.
   runtime — not linked into the MIT-licensed crate. See
   `payloads/mtk/README.md`.
 - Resolution order: `MTK_PAYLOAD_DIR` →
-  `$XDG_DATA_HOME/flashpilot/payloads/mtk` (or
-  `~/.local/share/flashpilot/payloads/mtk`, no root needed) →
+  `$XDG_DATA_HOME/antroid-ustasi/payloads/mtk` (or
+  `~/.local/share/antroid-ustasi/payloads/mtk`, no root needed) →
   `<exe_dir>/payloads/mtk`.
 - The `.deb` installs the bundle to
   `/usr/lib/antroid-ustasi/payloads/mtk`; `build.rs` copies it next to
@@ -164,7 +164,7 @@ arithmetic is unit-testable without hardware.
   its payload resolves — no device required. On a protected chip a missing
   payload is a hard error (exit 1) naming the file and all three fix paths; an
   unprotected chip still works, because it needs no auth bypass.
-- FlashPilot still ships no DA/loader images; those remain user-supplied.
+- AnTRoid_Ustası still ships no DA/loader images; those remain user-supplied.
 
 ## Caveats
 

@@ -1,19 +1,19 @@
-# Device catalogue research — coverage vs FlashPilot's device database
+# Device catalogue research — coverage vs AnTRoid_Ustası's device database
 
 > **Source of truth:** GUI-exposed actions live in
 > `python/gui/supported_devices.json`. This research catalogue is a
 > snapshot and may drift — verify against the GUI data before relying on it.
 
-This directory holds FlashPilot's own device/protocol research corpus: a
+This directory holds AnTRoid_Ustası's own device/protocol research corpus: a
 normalized 1,396-row device catalogue, per-engine gap registers, and the MTK
 chip/payload matrix. Everything here comes from parsing the catalogue and
-FlashPilot's shipped database (`python/gui/supported_devices.json`). Nothing
+AnTRoid_Ustası's shipped database (`python/gui/supported_devices.json`). Nothing
 was measured on hardware.
 
 Companion file: [`device_catalogue.json`](./device_catalogue.json) — 1,396
 normalized `{brand, model, engine, connection, storage}` rows. It carries no
 per-row provenance: the catalogue **is** the research input, and the shipped
-product database (`python/gui/supported_devices.json`) is the FlashPilot-branded
+product database (`python/gui/supported_devices.json`) is the AnTRoid_Ustası-branded
 output.
 
 ## TL;DR
@@ -23,13 +23,13 @@ output.
 | Catalogue rows | **1,396** |
 | Distinct brands | **35** |
 | Engine split | MTK 739 (53%), QCOM 280 (20%), SPD/UNISOC 94 (7%), Odin 71 (5%), unknown 212 (15%) |
-| FlashPilot device database | **719 models / 21 brand buckets** (650 researched, 69 planned) |
+| AnTRoid_Ustası device database | **719 models / 21 brand buckets** (650 researched, 69 planned) |
 | Catalogue rows represented in the database | **745 (53%)** |
 | Catalogue rows not yet imported | **651 (47%)** |
 | MTK scatter layouts analysed | 28 real scatters → 33 storage layouts, 7 SoCs, 166 distinct partition names |
 
 The catalogue is a 2016–2022 mass-market device map (Samsung A-series up to
-A71, Redmi Note up to 11, Tecno Spark up to 8, Oppo A up to A96). FlashPilot's
+A71, Redmi Note up to 11, Tecno Spark up to 8, Oppo A up to A96). AnTRoid_Ustası's
 database is 719 entries biased toward 2023–2025 hardware. They are not
 supersets of each other: roughly half the catalogue has been folded into the
 database, and the residual gap is concentrated in pre-2020 Samsung, legacy
@@ -155,7 +155,7 @@ Note that `In DB` counts *catalogue rows*, so a single database entry can absorb
 several SKU rows (e.g. one `itel A14` entry covers `A14`, `A14 Max` and
 `A14 Plus`).
 
-Twelve brands have **no FlashPilot bucket at all** (148 rows): LG 38, Alcatel 31,
+Twelve brands have **no AnTRoid_Ustası bucket at all** (148 rows): LG 38, Alcatel 31,
 HTC 13, Allview 10, Coolpad 9, Micromax 9, Vsmart 9, Yezz 6, Asus 5, Amazon 4,
 Archos 3, Symphony 1. LG is deliberately excluded — the brand exited the phone
 business — and the rest are cheap additions because they are almost all
@@ -246,7 +246,7 @@ Everything else is OEM/SoC-specific. Notable groups:
 | MTK NV/security | `nvram`, `nvdata`, `nvcfg`, `protect1/2`, `seccfg`, `proinfo`, `otp`, `efuse`, `sec1` | ubiquitous |
 | FRP target | `frp` (27/33) | ubiquitous |
 
-Practical consequence for FlashPilot: **a generic MTK partition map cannot be
+Practical consequence for AnTRoid_Ustası: **a generic MTK partition map cannot be
 assumed.** `frp` is present in 27/33 layouts, but the surrounding layout differs
 enough (`opporeserve*` vs `oplusreserve*` vs Samsung `md_udc`/`gsort`) that the
 MTK flow must keep resolving partitions by name at runtime rather than by index.
@@ -294,7 +294,7 @@ Cross-check: only **39 of 303** rows share a model code with the JSON exports.
 The text lists are complementary, not redundant, and are included in
 `device_catalogue.json` with `engine: "unknown"` where no platform is given.
 
-## 6. FlashPilot's device database
+## 6. AnTRoid_Ustası's device database
 
 `python/gui/supported_devices.json` — 21 brand buckets, **719 models** (650
 `researched`, 69 `planned`):
@@ -366,17 +366,17 @@ text-list entries (§5) that were never given a chip.
 
 Not just "more of the same":
 
-| Gap | Catalogue evidence | Why it matters for FlashPilot |
+| Gap | Catalogue evidence | Why it matters for AnTRoid_Ustası |
 |---|---|---|
-| **Pre-2020 Samsung A/M/C/J series** | 131 Samsung rows; modern end stops at A71/A52, huge A3/A5/A7/A9 2016–2018 and C5/C7/C9 coverage | FlashPilot's Samsung bucket is 2023–2025 heavy. These are the devices a repair shop actually sees. |
+| **Pre-2020 Samsung A/M/C/J series** | 131 Samsung rows; modern end stops at A71/A52, huge A3/A5/A7/A9 2016–2018 and C5/C7/C9 coverage | AnTRoid_Ustası's Samsung bucket is 2023–2025 heavy. These are the devices a repair shop actually sees. |
 | **Tecno/Infinix MTK volume** | Tecno 85 (79 MTK), Infinix 56 (52 MTK) — Camon 11–18, Spark 2–8, Hot 6–12, Note 3–11 | 22 + 9 rows still unimported despite per-row SoC strings. |
 | **Oppo/Realme MTK layouts** | Oppo 157 (81 MTK), Realme 71 (49 MTK) with `opporeserve*` partition sets | Directly informs the MTK flow's partition resolver on Oppo/Realme FRP (which partitions to avoid). |
 | **iTel SPD breadth** | 107 iTel rows, 65 SPD (SC7731/SC7731E/SC9832E/SC9863A), 42 unknown-platform text rows | The full A12–A60 / Vision / S-series map; 78 rows still missing. |
-| **Huawei/Honor Kirin FRP** | 19 HiSilicon chip-level rows (kirin 620–970) + 116 Huawei/Honor phones | FlashPilot's Huawei bucket is MediaTek/Qualcomm only. The Kirin TP/FRP path is uncovered. |
+| **Huawei/Honor Kirin FRP** | 19 HiSilicon chip-level rows (kirin 620–970) + 116 Huawei/Honor phones | AnTRoid_Ustası's Huawei bucket is MediaTek/Qualcomm only. The Kirin TP/FRP path is uncovered. |
 | **12 brands with no bucket** | 148 rows across LG, Alcatel, HTC, Allview, Coolpad, Micromax, Vsmart, Yezz, Asus (legacy), Amazon, Archos, Symphony | Almost all MediaTek with the platform already given — lowest-risk imports. |
 | **Qualcomm EDL breadth** | 280 rows with an `Edl` flag, 215 explicit `Edl:Edl` | 101 QCOM rows not yet in the database form a ready-made EDL candidate set. |
 
-### 7.3 What FlashPilot covers that the catalogue does not
+### 7.3 What AnTRoid_Ustası covers that the catalogue does not
 
 Grouped, for the 69 `planned` models plus the curated core:
 
@@ -396,7 +396,7 @@ Grouped, for the 69 `planned` models plus the curated core:
 Two honest caveats:
 
 - **The catalogue is older, but wider.** Its newest rows are ~2022 (Oppo Reno 6,
-  Redmi Note 11, Tecno Camon 18). FlashPilot's `planned` list is newer. Neither
+  Redmi Note 11, Tecno Camon 18). AnTRoid_Ustası's `planned` list is newer. Neither
   is a superset.
 - **Some "gaps" are naming artifacts.** `Galaxy A15` vs `Galaxy A71` is a real
   generation gap; `Nokia G21` vs `Nokia G20` is adjacent but a different device.
@@ -408,7 +408,7 @@ Two honest caveats:
 Highest model number per family in the catalogue — the clearest statement of how
 old the data is:
 
-| Family | Catalogue ceiling | FlashPilot's newest |
+| Family | Catalogue ceiling | AnTRoid_Ustası's newest |
 |---|---:|---|
 | Samsung Galaxy A | A71 | A16 |
 | Samsung Galaxy M | M32 | (no M-series entries) |

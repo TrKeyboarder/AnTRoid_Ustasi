@@ -4,7 +4,7 @@ Reverse-engineering notes for **Moto-M Tool 4.2.2** (by "Maiky",
 `studiomaiky.com`), a commercial Windows Android flashing/repair suite.
 Extracted and analyzed on 2026-09-29 from `Moto-M Tool Setup.exe`
 (123 MB, Inno Setup 6.6.1). Purpose: interoperability research — the
-protocol knowledge below feeds FlashPilot's MTK/SPD/Samsung/FRP/MDM
+protocol knowledge below feeds AnTRoid_Ustası's MTK/SPD/Samsung/FRP/MDM
 engines. Use it on devices you own or are authorized to service.
 
 ## What the tool actually is
@@ -36,7 +36,7 @@ loader archives) is **server-mediated** against `https://studiomaiky.com`
 | [server_protocol.md](./server_protocol.md) | All endpoints, auth/licensing model, HWID fingerprint, resource updates |
 | [dll_protocol.md](./dll_protocol.md) | Shipped DLL internals: MTool_EROFS decompile (EROFS/ext4/F2FS patcher API), native spd.dll CLI command set |
 
-## Implemented in FlashPilot
+## Implemented in AnTRoid_Ustası
 
 Knowledge from this tree already landed in the code:
 

@@ -2,7 +2,7 @@
 
 Reverse-engineering notes for **Moto-M Tool 4.2.2** (commercial Windows
 Android flashing/repair suite by "Maiky", `studiomaiky.com`). Pure
-markdown — no code imports this. The knowledge feeds FlashPilot's
+markdown — no code imports this. The knowledge feeds AnTRoid_Ustası's
 engines (MTK/SPD/Samsung/FRP/MDM).
 
 | File | Contents |
@@ -15,14 +15,14 @@ engines (MTK/SPD/Samsung/FRP/MDM).
 | [server_protocol.md](./server_protocol.md) | All ~29 endpoints on studiomaiky.com, auth/licensing model (JWT + DPAPI + credits), HWID fingerprinting, resource-update protocol |
 | [dll_protocol.md](./dll_protocol.md) | Shipped DLL internals: MTool_EROFS decompile (EROFS/ext4/F2FS patcher API: PatchBuild/PatchHosts/RemoveApks), native spd.dll CLI command set + BSL markers |
 
-## Key takeaways for FlashPilot
+## Key takeaways for AnTRoid_Ustası
 
 1. **Motorola official unlock**: URL templates
    `verifyPhone/{part0}/{part3}/{part2}/` and `unlockPhone/{part0}/{part3}/{part2}/`
    under `en-us.support.motorola.com/cc/productRegistration/` — no
    special headers beyond session cookies. PenangF devices use
    `fastboot oem get_key` + `/generate-oem-key`.
-   → research note only: the token flow is retired in FlashPilot
+   → research note only: the token flow is retired in AnTRoid_Ustası
    (`moto_oem_unlock_token` removed from the GUI and the Rust registry;
    PenangF unlock was never implemented — no `flow_moto_penangf_unlock`
    exists, use `flow-list` to verify before citing a flow key).
@@ -39,7 +39,7 @@ engines (MTK/SPD/Samsung/FRP/MDM).
 6. **Server commands pattern**: most ADB operations (KG, MDM, EULA) are
    server-fetched command lists (`?parte=<part>`) — the client only
    substitutes canary packages (`com.google.android.youtube`).
-   → FlashPilot's own MDM flows cover this with local command sets.
+   → AnTRoid_Ustası's own MDM flows cover this with local command sets.
 7. **Samsung DVIF download-mode read** (115200 8N1, `DVIF` query,
    `KEY=VALUE` pairs, fields MODEL/SALES/VER/UN/...). → research note
    only (no `flow_download_mode_dvif` exists).

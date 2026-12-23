@@ -1,6 +1,6 @@
 # SPD/Unisoc and other engines — capability register
 
-**Scope:** FlashPilot's Spreadtrum/Unisoc transport plus the engines it
+**Scope:** AnTRoid_Ustası's Spreadtrum/Unisoc transport plus the engines it
 deliberately does not implement (LG, Apple restore, vendor-specific flashers).
 Static analysis plus corpus review; no device was touched.
 
@@ -8,7 +8,7 @@ Static analysis plus corpus review; no device was touched.
 
 ## 1. Executive summary
 
-- FlashPilot implements the SPD/Unisoc download path natively: FDL upload,
+- AnTRoid_Ustası implements the SPD/Unisoc download path natively: FDL upload,
   partition list/format/backup/readback, FRP wipe, factory reset, SPL patch,
   magic pack, boot-to-download.
 - The corpus carries **94 SPD rows**; **45 are in the database**, 49 are not
@@ -138,6 +138,6 @@ firmware, never bundle a vendor EXE.
 
 ## 8. Conclusion
 
-SPD/Unisoc coverage is protocol-complete for the 4G parts FlashPilot targets.
+SPD/Unisoc coverage is protocol-complete for the 4G parts AnTRoid_Ustası targets.
 The remaining work is validation and device-list breadth; the non-goals (LG,
 Huawei vendor flashing, Apple restore) stay non-goals.

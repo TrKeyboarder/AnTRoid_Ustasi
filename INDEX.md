@@ -1,4 +1,4 @@
-# FlashPilot — index
+# AnTRoid_Ustası — index
 
 The README has the marketing. This file is the engineering index — every
 folder, what it does, and where to start.
@@ -19,7 +19,7 @@ python main.py
 | Entry | What | When you open it |
 |---|---|---|
 | `main.py` | The app entry point. Adds the repo to `sys.path` and calls `python.gui.qt_app.main()`. | To change how the app boots. |
-| `pyproject.toml` | Python package metadata (name=flashpilot, deps, build backend). | To add a Python dep or bump the version. |
+| `pyproject.toml` | Python package metadata (name=antroid-ustasi, deps, build backend). | To add a Python dep or bump the version. |
 | `Cargo.toml` / `Cargo.lock` | Rust core (the `antroid-ustasi-bridge` binary). | To change the bridge CLI or add a new protocol. |
 | `python/` | Thin Python layer over the Rust engine: `python/core/` (shim + GUI helpers) and `python/gui/` (PyQt6). All flows live in `src/flows.rs`. | GUI and device plumbing. |
 | `src/` | Rust sources. Mirrored layout to `python/core/`. | When you add a new bridge command or change a USB protocol. |
@@ -146,7 +146,7 @@ state, delete the subdirectory — it'll be rebuilt.
 ## How the operation runner works (read this once)
 
 The GUI never calls a flow directly. The per-operation device picker
-(`FlashPilotWindow._choose_device`) resolves a stable device key first;
+(the main window class's `_choose_device`) resolves a stable device key first;
 then `_run_ops_flow` / `_run_job_flow` call
 `python.core.core.flow_for(job, mode, method)`, which returns a
 `Flow()` object (a list of `Step()`s), then `flow.run(ctx, log)` is

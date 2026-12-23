@@ -1,4 +1,4 @@
-# Design System — FlashPilot
+# Design System — AnTRoid_Ustası
 
 ## Principles
 - Single dark theme (no light variant) for consistency and focus.

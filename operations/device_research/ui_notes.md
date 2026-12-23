@@ -1,6 +1,6 @@
 # Device hub — layout decisions
 
-Notes on how FlashPilot's GUI presents devices and actions, and why it is laid
+Notes on how AnTRoid_Ustası's GUI presents devices and actions, and why it is laid
 out this way. It supersedes the earlier UI study, which described another
 product's managed layer and contained no reusable code — only a few layout
 lessons, recorded here.

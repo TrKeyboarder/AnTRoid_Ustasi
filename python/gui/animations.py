@@ -761,7 +761,7 @@ def _draw_phone(s, connected=False):
 
 
 def _draw_logo(size, version=None):
-    """Draw the FlashPilot hex logo. When *version* is a beta (e.g. 1.2.1-beta)
+    """Draw the AnTRoid_Ustası logo (brand emblem when available, else procedural). When *version* is a beta (e.g. 1.2.1-beta)
     a 'BETA' pill + the display version is painted onto the pixmap so the
     launcher / window icon itself advertises the channel. Display version
     strips trailing .0 -> 1.2.0 shows as 1.2, 1.2.1 stays 1.2.1."""
@@ -887,6 +887,17 @@ def _draw_logo(size, version=None):
     p.setBrush(inner_core)
     p.setPen(Qt.PenStyle.NoPen)
     p.drawEllipse(QRectF(s * 0.42, s * 0.42, s * 0.16, s * 0.16))
+
+    # Brand emblem (docs/brand/) covers the procedural art when present;
+    # the BETA pill below still paints on top for beta builds.
+    _emblem = QPixmap(os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "..", "docs", "brand", "AnTRoid_Ustasi_amblem.png"))
+    if not _emblem.isNull():
+        p.drawPixmap(0, 0, int(s), int(s),
+                     _emblem.scaled(int(s), int(s),
+                                    Qt.AspectRatioMode.KeepAspectRatio,
+                                    Qt.TransformationMode.SmoothTransformation))
 
     # ---- BETA badge + version (only when running a beta build) ----
     if _is_beta and s >= 28:

@@ -23,7 +23,7 @@ def build_report(summary, before=None, after=None, logs=None):
     """Render a markdown report for one finished job summary dict."""
     when = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = [
-        f"# FlashPilot operation report — {when}",
+        f"# AnTRoid_Ustası operation report — {when}",
         "",
         "| Field | Value |",
         "|---|---|",

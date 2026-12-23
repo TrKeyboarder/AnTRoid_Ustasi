@@ -1201,7 +1201,7 @@ class SplashScreen(QWidget):
         p.drawText(
             QRectF(0, 178, w, 38),
             Qt.AlignmentFlag.AlignCenter,
-            "FlashPilot",
+            "AnTRoid_Ustası",
         )
 
         # Subtitle
@@ -1308,7 +1308,7 @@ class FlashPilotWindow(
 ):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("FlashPilot")
+        self.setWindowTitle("AnTRoid_Ustası")
 
         self._cached_model = None
         self._cached_adb_status = None
@@ -1457,7 +1457,7 @@ class FlashPilotWindow(
         except Exception:
             pass
         self.log_line(
-            f"FlashPilot — console ready "
+            f"AnTRoid_Ustası — console ready "
             f"({_time.strftime('%Y-%m-%d %H:%M:%S')})"
         )
         # Beta gate: the installed version IS the beta channel (what the user
@@ -1615,7 +1615,7 @@ class FlashPilotWindow(
         title_box.setSpacing(0)
         _disp_ver = _display_version(APP_VERSION)
         _is_beta_tb = _is_beta_version(APP_VERSION)
-        title_text = "flashpilot FLASHING TOOL"
+        title_text = "AnTRoid_Ustası FLASHING TOOL"
         if _is_beta_tb:
             title_text += f"  —  BETA  v{_disp_ver}"
         title = QLabel(title_text)
@@ -3103,7 +3103,7 @@ class FlashPilotWindow(
         if engine in ("apple", "kirin"):
             self._toasts.show_info(
                 f"{label} · Flash",
-                "No PC-side flash path for this chipset in FlashPilot "
+                "No PC-side flash path for this chipset in AnTRoid_Ustası "
                 "(Apple DFU / Kirin are not supported flash engines).")
             return
         # Unknown engine: ask, never guess.
@@ -3202,7 +3202,7 @@ class FlashPilotWindow(
         self._toasts.show_error(
             f"{label} · {action}",
             "Bundled MediaTek DA is missing (root/tools/mtk). Reinstall "
-            "FlashPilot or restore the DA containers — BROM operations "
+            "AnTRoid_Ustası or restore the DA containers — BROM operations "
             "cannot run without it.")
         return ""
 
@@ -6329,7 +6329,7 @@ class FlashPilotWindow(
         try:
             req = urllib.request.Request(
                 GITHUB_API_RELEASES,
-                headers={"User-Agent": "FlashPilot"},
+                headers={"User-Agent": "AnTRoid_Ustasi"},
             )
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 rel = _json.loads(r.read().decode("utf-8"))
@@ -7930,7 +7930,7 @@ class FlashPilotWindow(
         import threading
 
         fpath = os.path.expanduser("~/flashpilot_update.deb")
-        self.show_toast("Downloading update", f"Downloading FlashPilot {stable_tag}...", "info")
+        self.show_toast("Downloading update", f"Downloading AnTRoid_Ustası {stable_tag}...", "info")
         if hasattr(self, "_ui") and self._ui:
             try:
                 self._ui.line.emit(f"[check] Downloading {stable_tag} ...")
@@ -7965,7 +7965,7 @@ class FlashPilotWindow(
     def _prompt_install_update(self, stable_tag, fpath):
         self._show_centered_notice(
             "Update Downloaded",
-            f"FlashPilot {stable_tag} has been downloaded successfully.\n\nDo you want to install this update now?",
+            f"AnTRoid_Ustası {stable_tag} has been downloaded successfully.\n\nDo you want to install this update now?",
             pill="INSTALL",
             pill_grad=("#10b981", "#06b6d4"),
             ok_label="Later",
@@ -7983,7 +7983,7 @@ class FlashPilotWindow(
         password, ok = QInputDialog.getText(
             self,
             "Sudo Password Required",
-            "Enter your sudo password to install the FlashPilot update:",
+            "Enter your sudo password to install the AnTRoid_Ustası update:",
             QLineEdit.EchoMode.Password
         )
         if not (ok and password):
@@ -8017,7 +8017,7 @@ class FlashPilotWindow(
                         self._ui.line.emit("[check] Update installed - restarting into the new version ...")
                     except Exception:
                         pass
-                self._ui.ui.emit(lambda: self.show_toast("Update Installed", "Restarting FlashPilot...", "success"))
+                self._ui.ui.emit(lambda: self.show_toast("Update Installed", "Restarting AnTRoid_Ustası...", "success"))
                 QTimer.singleShot(1500, self._restart_application)
             else:
                 err = (res.stderr or "").strip() or (res.stdout or "").strip() or "Installation failed"
@@ -8110,12 +8110,12 @@ class FlashPilotWindow(
         try:
             if hasattr(self, "_ui") and self._ui:
                 try:
-                    self._ui.line.emit("[check] Looking for latest FlashPilot version...")
+                    self._ui.line.emit("[check] Looking for latest AnTRoid_Ustası version...")
                 except Exception:
                     pass
             req = urllib.request.Request(
                 GITHUB_API_RELEASES,
-                headers={"User-Agent": "FlashPilot"}
+                headers={"User-Agent": "AnTRoid_Ustasi"}
             )
             try:
                 with urllib.request.urlopen(req, timeout=10) as resp:
@@ -8406,7 +8406,7 @@ class FlashPilotWindow(
                 if not getattr(self, "_last_check_was_auto", False) and not ahead_of_stable:
                     self._ui.ui.emit(lambda cur=current: self._show_centered_notice(
                         "Up to date",
-                        f"FlashPilot {cur} is already installed — you are on the latest version.",
+                        f"AnTRoid_Ustası {cur} is already installed — you are on the latest version.",
                         pill="STABLE", pill_grad=("#0ea5e9", "#22d3ee"), ok_label="OK"
                     ))
         except Exception as e:
@@ -8462,11 +8462,11 @@ class FlashPilotWindow(
                 tmpdir, sha = updater.stage_python_patch()
                 self._ui.line.emit(f"[update] staged {sha[:12]} - applying via pkexec ...")
                 updater.apply_python_patch(tmpdir, sha)
-                self._ui.line.emit(f"[update] python patched to {sha[:12]}. Restart FlashPilot.")
+                self._ui.line.emit(f"[update] python patched to {sha[:12]}. Restart AnTRoid_Ustası.")
                 def ok():
                     self._toasts.show_ok(
                         "Patch applied",
-                        f"Python updated to {sha[:12]}.\nRestart FlashPilot to finish."
+                        f"Python updated to {sha[:12]}.\nRestart AnTRoid_Ustası to finish."
                     )
                 self._ui.ui.emit(ok)
             except Exception as e:  # noqa: BLE001
@@ -9206,7 +9206,7 @@ class FlashPilotWindow(
 
         Shows the TestDPC provisioning QR large by default; a dropdown at
         the bottom-left lists the two optional DPCs (Google Device Policy,
-        FlashPilot). Picking one renders and shows its own QR. Payloads go
+        AnTRoid_Ustası). Picking one renders and shows its own QR. Payloads go
         through the Rust mdm_qr flow (spec-exact keys); a local APK is
         served when present."""
         from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, \
@@ -9249,7 +9249,7 @@ class FlashPilotWindow(
         dpc = QComboBox()
         dpc.setPlaceholderText("TestDPC (default)")
         dpc.addItem("Google Device Policy", "adp")
-        dpc.addItem("FlashPilot DPC", "ours")
+        dpc.addItem("AnTRoid_Ustası DPC", "ours")
         dpc.setCurrentIndex(-1)
         self._style_combo(dpc)
         opt_row.addWidget(dpc, 1)
@@ -9335,7 +9335,7 @@ class FlashPilotWindow(
             else:
                 info.setText(f"QR written but not displayable:\n{svg}")
             _os_name = {"testdpc": "TestDPC", "adp": "Google Device Policy",
-                        "ours": "FlashPilot DPC"}[choice]
+                        "ours": "AnTRoid_Ustası DPC"}[choice]
             lines = [
                 f"QR shown: {_os_name}"
                 + (" (default)" if choice == "testdpc" else " (optional)"),
@@ -9344,7 +9344,7 @@ class FlashPilotWindow(
                 "1. At the Welcome screen tap the same spot 6 times fast —"
                 " the QR scanner opens (do NOT press Next).",
                 "2. Scan this QR — the DPC installs as device owner.",
-                "3. It completes setup + enables ADB (FlashPilot does it alone;"
+                "3. It completes setup + enables ADB (AnTRoid_Ustası does it alone;"
                 " TestDPC: finish provisioning in its screen).",
                 "4. Tap OK on the ADB prompt, then run FRP/MDM remove.",
             ]

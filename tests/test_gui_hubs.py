@@ -105,7 +105,7 @@ class TestQrProvision:
         src = inspect.getsource(FlashPilotWindow._open_qr_generator)
         assert 'setPlaceholderText("TestDPC (default)")' in src
         assert 'addItem("Google Device Policy", "adp")' in src
-        assert 'addItem("FlashPilot DPC", "ours")' in src
+        assert 'addItem("AnTRoid_Ustası DPC", "ours")' in src
         # TestDPC is the default shown QR, never a dropdown entry.
         assert 'addItem("TestDPC' not in src
         # Selecting an option re-renders the shown QR.

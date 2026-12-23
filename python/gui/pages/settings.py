@@ -9,7 +9,7 @@ handlers these builders connect to.
 import os
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QColor
+from PyQt6.QtGui import QColor, QPixmap
 from PyQt6.QtWidgets import (
     QComboBox,
     QFrame,
@@ -188,7 +188,7 @@ class SettingsPageMixin:
         self._auto_update_cb.toggled.connect(lambda on: self.settings.setValue("auto_update_check", on))
         self._settings_row(
             bl, "Auto-check for updates",
-            "Automatically check for new versions when FlashPilot starts.",
+            "Automatically check for new versions when AnTRoid_Ustası starts.",
             self._auto_update_cb,
         )
 
@@ -583,7 +583,12 @@ class SettingsPageMixin:
         cl.setContentsMargins(20, 22, 20, 22)
         cl.setSpacing(6)
         logo = QLabel()
-        logo.setPixmap(_draw_logo(56))
+        _blogo = QPixmap(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+            "docs", "brand", "AnTRoid_Ustasi_logo.png"))
+        logo.setPixmap(
+            _blogo.scaledToHeight(56, Qt.TransformationMode.SmoothTransformation)
+            if not _blogo.isNull() else _draw_logo(56))
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         cl.addWidget(logo)
         name = QLabel("TrKeyboarder")

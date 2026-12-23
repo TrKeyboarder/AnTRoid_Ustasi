@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=FlashPilot
+Name=AnTRoid_Ustası
 GenericName=Android Flashing Suite
 Comment=FRP reset, flashing and repair for Samsung, MediaTek, Qualcomm and UNISOC devices
 Exec=flashpilot

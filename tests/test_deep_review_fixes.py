@@ -100,7 +100,7 @@ def test_report_diff(tmp_path):
                                after={"ro.build": "B"})
     assert "ro.build" in text and "A" in text and "B" in text
     p = report.write_report(tmp_path / "r.md", summary)
-    assert p.read_text(encoding="utf-8").startswith("# FlashPilot")
+    assert p.read_text(encoding="utf-8").startswith("# AnTRoid_Ustası")
 
 
 def test_job_queue_roundtrip(tmp_path):

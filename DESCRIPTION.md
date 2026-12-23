@@ -1,4 +1,4 @@
-# FlashPilot 1.3.2 — Stable
+# AnTRoid_Ustası 1.3.2 — Stable
 
 Open-source Linux flashing & repair workbench for Android devices — the free
 equivalent of commercial Windows flashing suites. **1.2.0 is a stability +

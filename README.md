@@ -1,4 +1,6 @@
-# 🔧 FlashPilot
+# 🔧 AnTRoid_Ustası
+
+<p align="center"><img src="docs/brand/AnTRoid_Ustasi_github_banner.webp" alt="AnTRoid_Ustası" width="100%"></p>
 
 > **An open-source Samsung firmware flashing & repair workbench for Linux — an Odin / Heimdall alternative for flashing Galaxy phones (Download/Odin mode), MediaTek (BROM/DA), Qualcomm (EDL) and Spreadtrum/UNISOC devices.**
 
@@ -122,7 +124,7 @@ The Samsung download-mode flashing is native (Rust Odin protocol) — no proprie
 
 ## 🖥️ Platform support — we want your words
 
-**Linux is the supported platform.** FlashPilot is deliberately *the Linux-native
+**Linux is the supported platform.** AnTRoid_Ustası is deliberately *the Linux-native
 answer to Windows-only flashing suites* — development, testing and releases
 target Linux, and that is not changing.
 
@@ -267,7 +269,7 @@ This tool talks directly to bootloaders and can wipe data or brick a device if m
 - Use it only on **devices you own or are authorized to service** (repair shops servicing customer phones with consent).
 - Always read the on-screen warnings and **back up partitions** before flashing.
 - Bypassing FRP/MDM on a device you don't own may be **illegal in your jurisdiction** — you are responsible for how you use this software.
-- FlashPilot bundles the protocol payloads operations need (MTK DA/BROM payloads, Qualcomm firehose programmers, Unisoc FDL1/FDL2, Samsung bootloaders), the same way commercial flashing suites do. Firmware images for a specific phone still come from the user or the vendor.
+- AnTRoid_Ustası bundles the protocol payloads operations need (MTK DA/BROM payloads, Qualcomm firehose programmers, Unisoc FDL1/FDL2, Samsung bootloaders), the same way commercial flashing suites do. Firmware images for a specific phone still come from the user or the vendor.
 
 ---
 

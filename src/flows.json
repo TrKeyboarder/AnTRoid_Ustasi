@@ -1726,5 +1726,17 @@
     "label": "Huawei oeminfo parse (backup image)",
     "job": "Flash Firmware",
     "mode": "FASTBOOT"
+  },
+  {
+    "key": "hu_dload_flash",
+    "label": "Huawei DLOAD flash UPDATE.APP (EXPERIMENTAL)",
+    "job": "Flash Firmware",
+    "mode": "DLOAD"
+  },
+  {
+    "key": "hu_vcom_upload",
+    "label": "Huawei VCOM loader upload (EXPERIMENTAL)",
+    "job": "Flash Firmware",
+    "mode": "FASTBOOT"
   }
 ]

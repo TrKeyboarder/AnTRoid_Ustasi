@@ -185,6 +185,8 @@ def _risk_banner(text):
 # the amber pill + mandatory checkbox before running.
 # ---------------------------------------------------------------------------
 _EXPERIMENTAL_FLOW_MAP = {
+    "hu_dload_flash": "huawei_dload_flash",
+    "hu_vcom_upload": "huawei_vcom_upload",
     "knox_check": "knox_warranty",
     "knox_bypass": "knox_bypass",
     "qcn_backup": "qcn_backup",

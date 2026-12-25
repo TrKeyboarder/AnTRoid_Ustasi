@@ -4117,6 +4117,12 @@ struct FlowArgs {
     dpc: String,
     firmware_dir: String,
     allow_wipe: bool,
+    base: String,
+    cust: String,
+    preload: String,
+    chip: String,
+    skip_verlist: bool,
+    skip_gpt: bool,
 }
 
 fn parse_flow_args(args: &[String]) -> FlowArgs {
@@ -4132,6 +4138,12 @@ fn parse_flow_args(args: &[String]) -> FlowArgs {
             "--dpc" => parsed.dpc = it.next().cloned().unwrap_or_default(),
             "--firmware-dir" => parsed.firmware_dir = it.next().cloned().unwrap_or_default(),
             "--allow-wipe" => parsed.allow_wipe = true,
+            "--base" => parsed.base = it.next().cloned().unwrap_or_default(),
+            "--cust" => parsed.cust = it.next().cloned().unwrap_or_default(),
+            "--preload" => parsed.preload = it.next().cloned().unwrap_or_default(),
+            "--chip" => parsed.chip = it.next().cloned().unwrap_or_default(),
+            "--skip-verlist" => parsed.skip_verlist = true,
+            "--skip-gpt" => parsed.skip_gpt = true,
             other if parsed.target.is_empty() && !other.starts_with("--") => {
                 parsed.target = other.to_string()
             }
@@ -4150,6 +4162,12 @@ pub fn flow_run_cli(key: &str, args: &[String]) -> Result<String> {
         dpc,
         firmware_dir,
         allow_wipe,
+        base,
+        cust,
+        preload,
+        chip,
+        skip_verlist,
+        skip_gpt,
     } = parse_flow_args(args);
     let mut out: Vec<String> = Vec::new();
     let result = match key {
@@ -4222,6 +4240,16 @@ pub fn flow_run_cli(key: &str, args: &[String]) -> Result<String> {
             &mut out,
         ),
         "hu_oeminfo_parse" => crate::huawei::flow_hu_oeminfo(&file, &mut out),
+        "hu_dload_flash" => crate::huawei_dload::flow_hu_dload_flash(
+            if base.is_empty() { &file } else { &base },
+            &cust,
+            &preload,
+            skip_verlist,
+            skip_gpt,
+            crate::huawei_dload::HdlcMode::Modern,
+            &mut out,
+        ),
+        "hu_vcom_upload" => crate::huawei_vcom::flow_hu_vcom_upload(&chip, &firmware_dir, &mut out),
         "fix_adb_auth" => flow_fix_adb_auth(&mut out),
         "screen_lock_csc" => flow_screen_lock_csc(&target, &mut out),
         "screen_lock_comprehensive" => flow_screen_lock_comprehensive(&target, allow_wipe, &mut out),

@@ -29,6 +29,10 @@ pub struct UpdateEntry {
     pub name: String,
     /// Absolute offset of the partition data in the file.
     pub offset: u64,
+    /// Absolute offset of this block's header in the file.
+    pub header_offset: u64,
+    /// Declared block header length (fixed part + checksum table).
+    pub header_len: u32,
     pub length: u64,
     pub date: String,
     pub time: String,
@@ -91,6 +95,8 @@ pub fn parse_update_app(data: &[u8]) -> Result<Vec<UpdateEntry>> {
         }
         entries.push(UpdateEntry {
             index: entries.len(),
+            header_offset: pos as u64,
+            header_len: header_len as u32,
             name: field_str(&block[60..76]),
             offset: data_start,
             length: data_len,

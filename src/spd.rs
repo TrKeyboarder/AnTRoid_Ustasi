@@ -1136,7 +1136,7 @@ pub struct FlashPlan {
     pub partition: String,
     pub entry_name: String,
     pub index: usize,
-    pub size: u32,
+    pub size: u64,
 }
 
 /// Present-only, non-zero-size selection of `wanted` from a device partition
@@ -3722,7 +3722,7 @@ mod magic64_safety_tests {
 
     // ---------------------- spd-flash-pac (one-PAC session) ----------------
 
-    fn pac_entry(index: usize, name: &str, size: u32, is_nv: bool) -> crate::pac::PacEntry {
+    fn pac_entry(index: usize, name: &str, size: u64, is_nv: bool) -> crate::pac::PacEntry {
         crate::pac::PacEntry {
             index,
             name: name.to_string(),
@@ -3740,6 +3740,7 @@ mod magic64_safety_tests {
             flash_size: 0,
             entries,
             total_payload: 0,
+            crc_ok: None,
         }
     }
 

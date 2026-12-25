@@ -35,7 +35,7 @@
  "gated_count": 434,
  "gated_triples_sha256": "669d5f7aa17526999e95bc45017c2ade7c29062b48818d6ddc4fb88cf3645086",
  "gated_unique_triples": 61,
- "core_flows": 124,
+ "core_flows": 126,
  "action_meta": 62,
  "pages": {
   "samsung": {

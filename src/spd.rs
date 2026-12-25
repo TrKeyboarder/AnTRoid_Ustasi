@@ -284,6 +284,12 @@ impl SpdSession {
 
     /// Build + transmit one BSL frame.
     pub fn send_msg(&self, cmd: u16, payload: &[u8]) -> std::result::Result<(), String> {
+        // CHECK_BAUD is a raw autobaud burst (just HDLC_HEADER bytes on the
+        // wire, no framing) — the BootROM measures the byte timing, replies
+        // with BSL_REP_VER. Framing it like a normal command gets no answer.
+        if cmd == BSL_CMD_CHECK_BAUD {
+            return self.write_all(payload);
+        }
         let mut raw = Vec::with_capacity(payload.len() + 6);
         raw.extend_from_slice(&be16(cmd));
         raw.extend_from_slice(&be16(payload.len() as u16));
@@ -496,7 +502,7 @@ impl SpdSession {
         self.crc16 = false; // FDL1 uses the sum checksum
         self.flush();
         eprintln!("[spd] resync on iface {} after FDL1", self.iface);
-        self.send_msg(BSL_CMD_CHECK_BAUD, &[0u8; 4])?;
+        self.send_msg(BSL_CMD_CHECK_BAUD, &[HDLC_HEADER; 4])?;
         let (resp, payload) = self.recv_msg(Duration::from_secs(8))?;
         if resp != BSL_REP_VER {
             return Err(format!("FDL1 resync: expected VER, got 0x{resp:04x}"));
